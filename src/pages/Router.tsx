@@ -2,6 +2,9 @@ import { useEffect } from "react";
 import { useRouter, type RoutePath } from "../lib/router";
 import { HomePage } from "./HomePage";
 import { AboutPage } from "./AboutPage";
+import { ServicesPage } from "./ServicesPage";
+import { WhoWeWorkWithPage } from "./who-we-work-with/WhoWeWorkWithPage";
+import { ContactPage } from "./ContactPage";
 import { PlaceholderPage } from "./PlaceholderPage";
 
 type RouteDefinition = {
@@ -29,11 +32,11 @@ const placeholder = (title: string) => () => <PlaceholderPage title={title} />;
 export const routeTable: RouteDefinition[] = [
   { path: "/", title: pageTitles["/"], render: () => <HomePage /> },
   { path: "/about", title: pageTitles["/about"], render: () => <AboutPage /> },
-  { path: "/services", title: pageTitles["/services"], render: placeholder("Services") },
+  { path: "/services", title: pageTitles["/services"], render: () => <ServicesPage /> },
   {
     path: "/who-we-work-with",
     title: pageTitles["/who-we-work-with"],
-    render: placeholder("Who We Work With"),
+    render: () => <WhoWeWorkWithPage />,
   },
   {
     path: "/case-studies",
@@ -41,7 +44,7 @@ export const routeTable: RouteDefinition[] = [
     render: placeholder("Case Studies"),
   },
   { path: "/blog", title: pageTitles["/blog"], render: placeholder("Blog") },
-  { path: "/contact", title: pageTitles["/contact"], render: placeholder("Contact") },
+  { path: "/contact", title: pageTitles["/contact"], render: () => <ContactPage /> },
   { path: "/support", title: pageTitles["/support"], render: placeholder("Support") },
   { path: "/privacy", title: pageTitles["/privacy"], render: placeholder("Privacy") },
   { path: "/terms", title: pageTitles["/terms"], render: placeholder("Terms") },
