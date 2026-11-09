@@ -74,7 +74,7 @@ const socialIcons = [
 
 const footerColumns = [footerNav.slice(0, 3), footerNav.slice(3, 6), footerNav.slice(6)];
 
-const SocialLinks = ({ className = "" }: { className?: string }) => (
+export const SocialLinks = ({ className = "" }: { className?: string }) => (
   <div className={`flex items-center gap-3 ${className}`}>
     {socialIcons.map(({ label, viewBox, children }) => (
       <a
