@@ -3,6 +3,8 @@ import { useRouter, type RoutePath } from "../lib/router";
 import { HomePage } from "./HomePage";
 import { AboutPage } from "./AboutPage";
 import { ServicesPage } from "./ServicesPage";
+import { ServiceDetailPage } from "./services/detail/ServiceDetailPage";
+import { serviceDetails } from "./services/detail/serviceDetailData";
 import { WhoWeWorkWithPage } from "./who-we-work-with/WhoWeWorkWithPage";
 import { ContactPage } from "./ContactPage";
 import { CaseStudiesPage } from "./CaseStudiesPage";
@@ -20,6 +22,12 @@ const pageTitles: Record<RoutePath, string> = {
   "/": "Smotiva — Branding & Web Agency",
   "/about": "About — Smotiva",
   "/services": "Services — Smotiva",
+  "/services/brand-strategy": "Brand Strategy — Smotiva",
+  "/services/brand-identity-design": "Brand Identity & Design — Smotiva",
+  "/services/website-design-development": "Website Design & Development — Smotiva",
+  "/services/content-creation-video-production": "Content Creation & Video Production — Smotiva",
+  "/services/content-brand-communication": "Content & Brand Communication — Smotiva",
+  "/services/social-media-digital-marketing": "Social Media & Digital Marketing — Smotiva",
   "/who-we-work-with": "Who We Work With — Smotiva",
   "/case-studies": "Case Studies — Smotiva",
   "/case-studies/rayto-prolog": "Rayto Prolog Case Study — Smotiva",
@@ -37,6 +45,10 @@ export const routeTable: RouteDefinition[] = [
   { path: "/", title: pageTitles["/"], render: () => <HomePage /> },
   { path: "/about", title: pageTitles["/about"], render: () => <AboutPage /> },
   { path: "/services", title: pageTitles["/services"], render: () => <ServicesPage /> },
+  ...serviceDetails.map((service) => {
+    const path = `/services/${service.slug}` as RoutePath;
+    return { path, title: pageTitles[path], render: () => <ServiceDetailPage service={service} /> };
+  }),
   {
     path: "/who-we-work-with",
     title: pageTitles["/who-we-work-with"],

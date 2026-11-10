@@ -22,6 +22,12 @@ export type RoutePath =
   | "/"
   | "/about"
   | "/services"
+  | "/services/brand-strategy"
+  | "/services/brand-identity-design"
+  | "/services/website-design-development"
+  | "/services/content-creation-video-production"
+  | "/services/content-brand-communication"
+  | "/services/social-media-digital-marketing"
   | "/who-we-work-with"
   | "/case-studies"
   | "/case-studies/rayto-prolog"
@@ -44,6 +50,12 @@ export const ROUTES: RoutePath[] = [
   "/",
   "/about",
   "/services",
+  "/services/brand-strategy",
+  "/services/brand-identity-design",
+  "/services/website-design-development",
+  "/services/content-creation-video-production",
+  "/services/content-brand-communication",
+  "/services/social-media-digital-marketing",
   "/who-we-work-with",
   "/case-studies",
   "/blog",
