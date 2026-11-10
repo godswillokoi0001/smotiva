@@ -24,6 +24,7 @@ export type RoutePath =
   | "/services"
   | "/who-we-work-with"
   | "/case-studies"
+  | "/case-studies/rayto-prolog"
   | "/blog"
   | "/contact"
   | "/support"

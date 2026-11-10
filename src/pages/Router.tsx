@@ -5,6 +5,9 @@ import { AboutPage } from "./AboutPage";
 import { ServicesPage } from "./ServicesPage";
 import { WhoWeWorkWithPage } from "./who-we-work-with/WhoWeWorkWithPage";
 import { ContactPage } from "./ContactPage";
+import { CaseStudiesPage } from "./CaseStudiesPage";
+import { RaytoPrologPage } from "./rayto-prolog/RaytoPrologPage";
+import { BlogPage } from "./blog/BlogPage";
 import { PlaceholderPage } from "./PlaceholderPage";
 
 type RouteDefinition = {
@@ -19,6 +22,7 @@ const pageTitles: Record<RoutePath, string> = {
   "/services": "Services — Smotiva",
   "/who-we-work-with": "Who We Work With — Smotiva",
   "/case-studies": "Case Studies — Smotiva",
+  "/case-studies/rayto-prolog": "Rayto Prolog Case Study — Smotiva",
   "/blog": "Blog — Smotiva",
   "/contact": "Contact — Smotiva",
   "/support": "Support — Smotiva",
@@ -41,9 +45,14 @@ export const routeTable: RouteDefinition[] = [
   {
     path: "/case-studies",
     title: pageTitles["/case-studies"],
-    render: placeholder("Case Studies"),
+    render: () => <CaseStudiesPage />,
   },
-  { path: "/blog", title: pageTitles["/blog"], render: placeholder("Blog") },
+  {
+    path: "/case-studies/rayto-prolog",
+    title: pageTitles["/case-studies/rayto-prolog"],
+    render: () => <RaytoPrologPage />,
+  },
+  { path: "/blog", title: pageTitles["/blog"], render: () => <BlogPage /> },
   { path: "/contact", title: pageTitles["/contact"], render: () => <ContactPage /> },
   { path: "/support", title: pageTitles["/support"], render: placeholder("Support") },
   { path: "/privacy", title: pageTitles["/privacy"], render: placeholder("Privacy") },
