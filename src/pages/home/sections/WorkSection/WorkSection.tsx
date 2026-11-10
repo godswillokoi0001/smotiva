@@ -15,7 +15,7 @@ export const WorkSection = (): JSX.Element => {
           </h2>
         </div>
 
-        <div className="flex w-full flex-col items-start gap-8 lg:max-w-[527px]">
+        <div className="flex w-full flex-col items-start gap-8 lg:max-w-[527px] lg:py-[10px]">
           <p className="w-full font-general text-base font-normal leading-[30px] text-ink lg:text-base lg:leading-7 xl:text-lg xl:leading-[30px]">
             Every business has a different story to tell. Our job is to
             understand that story and help bring it to life through thoughtful
