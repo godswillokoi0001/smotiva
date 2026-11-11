@@ -7,9 +7,9 @@ type HeroScrimProps = {
 
 /**
  * The navy gradient Figma lays over every hero photo. It is a 1409x1751
- * rectangle rotated -3.13deg, running from #02050d to transparent 91.1% down
- * its own height, so it darkens the top of the card and lets the photo show
- * through towards the bottom.
+ * rectangle rotated -3.13deg that is transparent at the top and fades into
+ * solid #02050d towards the bottom, so the photo reads at the top of the card
+ * and the headline sits on the dark end.
  */
 export const HeroScrim = ({ top, height }: HeroScrimProps): JSX.Element => (
   <div
@@ -22,7 +22,7 @@ export const HeroScrim = ({ top, height }: HeroScrimProps): JSX.Element => (
       height,
       transform: "rotate(-3.13deg)",
       background:
-        "linear-gradient(180.2deg, #02050d 15.58%, rgba(6,16,38,0) 91.1%)",
+        "linear-gradient(180.2deg, rgba(6,16,38,0) 8.9%, #02050d 84.42%)",
     }}
   />
 );

@@ -10,12 +10,12 @@ export const AboutSection = (): JSX.Element => {
     >
       <SectionBackgroundGraphics
         tone="paleBlue"
-        className="left-[36.944vw] top-[38.059vw]"
+        className="left-[-64.583vw] top-[21.181vw] hidden lg:block"
         positions={[
-          { left: 2526, top: 90 },
-          { left: 2454, top: 170 },
-          { left: 2310, top: 440 },
-          { left: 2170, top: 590 },
+          { left: 198, top: 0 },
+          { left: 140, top: 76 },
+          { left: 70, top: 167 },
+          { left: 0, top: 258 },
         ]}
       />
 

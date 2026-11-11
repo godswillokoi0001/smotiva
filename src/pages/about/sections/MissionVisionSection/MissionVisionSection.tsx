@@ -1,0 +1,56 @@
+const pillars = [
+  {
+    title: "Our mission",
+    icon: "/images/icons/brand-building 1.svg",
+    description:
+      "To help businesses communicate their value, reach more customers and make it easier for those customers to connect with them through thoughtful strategy, creative work and practical digital solutions.",
+  },
+  {
+    title: "Our vision",
+    icon: "/images/icons/print 1.svg",
+    description:
+      "To become a trusted digital partner for businesses looking to strengthen their brands, reach wider audiences and build more accessible, effective digital presences.",
+  },
+];
+
+export const MissionVisionSection = (): JSX.Element => {
+  return (
+    <section className="relative w-full overflow-hidden bg-ink">
+      <img
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+        alt=""
+        aria-hidden="true"
+        src="/images/meet-smotiva-desktop.jpg"
+      />
+
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 py-14 md:px-8 md:py-20 lg:px-12 lg:py-24">
+        {/* Figma gives this panel a glass effect: a 20% coral tint over a heavily blurred backdrop. */}
+        <div className="mx-auto flex w-full max-w-[1344px] items-center justify-center rounded-[32px] bg-coral/20 px-5 py-10 backdrop-blur-2xl md:px-10 md:py-16 lg:h-[502px] lg:rounded-[48px] lg:px-[10px] lg:py-24">
+          <div className="flex w-full max-w-[1324px] flex-col gap-8 sm:flex-row lg:items-stretch lg:gap-8 lg:px-24">
+            {pillars.map((pillar) => (
+              <article
+                key={pillar.title}
+                className="flex w-full flex-1 flex-col items-start gap-6 rounded-[11px] border border-[#d8d8d8] bg-blush p-6 md:p-8 lg:h-[290px]"
+              >
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-blush-deep">
+                  <img
+                    className="h-[38px] w-[38px] object-contain"
+                    alt=""
+                    aria-hidden="true"
+                    src={pillar.icon}
+                  />
+                </span>
+                <h3 className="font-lufga text-xl font-semibold leading-6 text-ink">
+                  {pillar.title}
+                </h3>
+                <p className="font-general text-base font-normal leading-6 text-ink">
+                  {pillar.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};

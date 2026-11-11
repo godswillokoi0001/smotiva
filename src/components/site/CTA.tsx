@@ -1,5 +1,6 @@
 import { Brush } from "./Brush";
 import { contactHref } from "../../lib/navigation";
+import { captureCtaClick } from "../../lib/posthog";
 import { Link } from "../../lib/router";
 
 export const CTA = (): JSX.Element => {
@@ -25,7 +26,7 @@ export const CTA = (): JSX.Element => {
               Let&apos;s make your business easier to{" "}
               <span className="relative inline-block">
                 understand.
-                <Brush className="hidden h-[6px] w-[220px] lg:block xl:w-[289px]" />
+                <Brush className="hidden h-[13px] w-[220px] lg:block xl:w-[289px]" />
               </span>
             </h2>
             <p className="w-full max-w-[270px] text-center font-general text-lg font-normal leading-[27px] text-white md:max-w-[570px]">
@@ -42,6 +43,7 @@ export const CTA = (): JSX.Element => {
             <Link
               className="inline-flex h-[60px] w-[170px] items-center justify-center rounded-xl bg-coral px-4 font-lufga text-base font-semibold leading-7 text-white shadow-effect-shadow-small transition-colors hover:bg-coral/90 md:w-[285px]"
               href={contactHref}
+              onClick={() => captureCtaClick("request_quote", "cta")}
             >
               <span className="md:hidden">Request Quote</span>
               <span className="hidden md:inline">
@@ -51,6 +53,7 @@ export const CTA = (): JSX.Element => {
             <Link
               className="inline-flex h-[63px] w-[200px] items-center justify-center rounded-xl border-[1.5px] border-white px-7 font-lufga text-base font-semibold leading-7 text-white shadow-effect-shadow-small transition-colors hover:bg-white/10"
               href={contactHref}
+              onClick={() => captureCtaClick("contact_team", "cta")}
             >
               Contact Our Team
             </Link>

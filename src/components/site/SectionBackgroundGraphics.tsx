@@ -14,6 +14,12 @@ type SectionBackgroundGraphicsProps = {
   positions: CirclePosition[];
   className?: string;
   transform?: string;
+  /** Cluster size in design pixels of the 1440px artboard. */
+  width?: number;
+  height?: number;
+  /** Ring size in design pixels. */
+  ringWidth?: number;
+  ringHeight?: number;
 };
 
 const tones: Record<CircleTone, string> = {
@@ -31,13 +37,17 @@ export const SectionBackgroundGraphics = ({
   positions,
   className = "",
   transform,
+  width = 1090,
+  height = 1150,
+  ringWidth = 892,
+  ringHeight,
 }: SectionBackgroundGraphicsProps): JSX.Element => (
   <div
     aria-hidden="true"
     className={cn("pointer-events-none absolute z-0", className)}
     style={{
-      width: "clamp(320px, 75.694vw, 1090px)",
-      height: "clamp(338px, 79.861vw, 1150px)",
+      width: `clamp(320px, ${((width / 1440) * 100).toFixed(3)}vw, ${width}px)`,
+      height: `clamp(338px, ${((height / 1440) * 100).toFixed(3)}vw, ${height}px)`,
       transform,
     }}
   >
@@ -46,9 +56,10 @@ export const SectionBackgroundGraphics = ({
         key={index}
         className="absolute aspect-square rounded-full"
         style={{
-          width: "81.834%",
-          left: `${(position.left / 1090) * 100}%`,
-          top: `${(position.top / 1150) * 100}%`,
+          width: `${((ringWidth / width) * 100).toFixed(3)}%`,
+          height: `${(((ringHeight ?? ringWidth) / height) * 100).toFixed(3)}%`,
+          left: `${((position.left / width) * 100).toFixed(3)}%`,
+          top: `${((position.top / height) * 100).toFixed(3)}%`,
           backgroundColor: tones[tone],
           border: "1px solid #FFF3DB",
           opacity: index === 0 ? 0.18 : 0.2,

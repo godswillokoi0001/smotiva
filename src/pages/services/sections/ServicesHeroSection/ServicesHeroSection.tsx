@@ -34,7 +34,7 @@ export const ServicesHeroSection = (): JSX.Element => {
             The right pieces. Working in the{" "}
             <span className="relative inline-block">
               same direction.
-              <Brush className="left-[calc(50%+36px)] w-[180px] lg:w-[230px] xl:w-[301px]" />
+              <Brush className="left-[calc(50%+36px)] h-[7px] w-[180px] lg:w-[230px] xl:w-[301px]" />
             </span>
           </h1>
 

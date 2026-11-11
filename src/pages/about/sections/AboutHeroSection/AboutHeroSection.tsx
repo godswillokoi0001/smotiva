@@ -34,7 +34,7 @@ export const AboutHeroSection = (): JSX.Element => {
             Good businesses deserve to be{" "}
             <span className="relative inline-block">
               understood.
-              <Brush className="w-[180px] lg:w-[230px] xl:w-[301px]" />
+              <Brush className="h-[7px] w-[180px] lg:w-[230px] xl:w-[301px]" />
             </span>
           </h1>
 

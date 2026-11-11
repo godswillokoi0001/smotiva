@@ -33,23 +33,29 @@ export const WhySmotivaSection = (): JSX.Element => {
     >
       <SectionBackgroundGraphics
         tone="blue"
-        className="left-[61.944vw] top-[-4.722vw]"
-        transform="matrix(-0.89, 0.46, 0.46, 0.89, 0, 0)"
+        className="left-[61.944vw] top-[-4.722vw] hidden lg:block"
+        transform="rotate(2.67deg)"
+        width={1494}
+        height={1521}
+        ringWidth={1201}
         positions={[
           { left: 0, top: 90 },
           { left: 86, top: 131 },
-          { left: 190, top: 180 },
+          { left: 190, top: 181 },
           { left: 294, top: 230 },
         ]}
       />
       <SectionBackgroundGraphics
         tone="blue"
-        className="left-[-66.944vw] top-[-10.903vw]"
-        transform="rotate(27.13deg)"
+        className="left-[-66.944vw] top-[-10.903vw] hidden lg:block"
+        transform="rotate(0.47deg)"
+        width={1494}
+        height={1521}
+        ringWidth={1201}
         positions={[
           { left: 294, top: 90 },
           { left: 208, top: 131 },
-          { left: 104, top: 180 },
+          { left: 104, top: 181 },
           { left: 0, top: 230 },
         ]}
       />

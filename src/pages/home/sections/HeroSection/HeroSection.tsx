@@ -1,6 +1,5 @@
 import { Button } from '../../../../components/ui/button';
 import { Brush } from '../../../../components/site/Brush';
-import { CircularText } from '../../../../components/site/CircularText';
 import { HeroScrim } from '../../../../components/site/HeroScrim';
 
 export const HeroSection = (): JSX.Element => {
@@ -20,12 +19,12 @@ export const HeroSection = (): JSX.Element => {
               Let&apos;s help the right people find your business and make it{" "}
               <span className="relative inline-block">
                 easier
-                <Brush className="hidden w-[150px] lg:block xl:w-[181px]" />
+                <Brush className="hidden h-[7px] w-[150px] lg:block xl:w-[181px]" />
               </span>{" "}
               for them to{" "}
               <span className="relative inline-block">
                 reach you.
-                <Brush className="mt-[0.04em] w-[150px] md:w-[160px] xl:w-[170px]" />
+                <Brush className="mt-[0.04em] h-[7px] w-[150px] md:w-[160px] xl:w-[170px]" />
               </span>
             </h1>
 
@@ -57,11 +56,21 @@ export const HeroSection = (): JSX.Element => {
                 alt="Business professionals examining information together"
                 src="/images/hero-home.jpg"
               />
-              <CircularText className="absolute left-[52%] top-[48%] w-[44%]" />
+              <img
+                aria-hidden="true"
+                alt=""
+                className="pointer-events-none absolute left-[62.8%] top-[18%] w-[24%] select-none"
+                src="/images/hero-badge.png"
+              />
             </div>
           </div>
 
-          <CircularText className="absolute bottom-[149px] right-[144px] z-10 hidden w-[168px] lg:block" />
+          <img
+            aria-hidden="true"
+            alt=""
+            className="pointer-events-none absolute bottom-[149px] right-[144px] z-10 hidden w-[168px] select-none lg:block"
+            src="/images/hero-badge.png"
+          />
         </div>
       </div>
     </section>

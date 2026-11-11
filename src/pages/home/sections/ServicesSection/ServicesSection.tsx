@@ -81,24 +81,30 @@ export const ServicesSection = (): JSX.Element => {
     >
       <SectionBackgroundGraphics
         tone="blue"
-        className="left-[-55.972vw] top-[-11.944vw]"
-        transform="rotate(-33.02deg)"
+        className="left-[-55.972vw] top-[-11.944vw] hidden lg:block"
+        transform="rotate(-0.58deg)"
+        width={1541}
+        height={1558}
+        ringWidth={1234}
         positions={[
           { left: 166, top: 0 },
           { left: 159, top: 95 },
-          { left: 149, top: 210 },
-          { left: 140, top: 324 },
+          { left: 150, top: 210 },
+          { left: 141, top: 324 },
         ]}
       />
       <SectionBackgroundGraphics
         tone="blue"
-        className="left-[30vw] top-[65.972vw]"
-        transform="rotate(-33.02deg)"
+        className="left-[30vw] top-[65.972vw] hidden lg:block"
+        transform="rotate(-0.58deg)"
+        width={1541}
+        height={1558}
+        ringWidth={1234}
         positions={[
           { left: 166, top: 0 },
           { left: 159, top: 95 },
-          { left: 149, top: 210 },
-          { left: 140, top: 324 },
+          { left: 150, top: 210 },
+          { left: 141, top: 324 },
         ]}
       />
 
