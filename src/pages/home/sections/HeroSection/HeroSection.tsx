@@ -19,12 +19,12 @@ export const HeroSection = (): JSX.Element => {
               Let&apos;s help the right people find your business and make it{" "}
               <span className="relative inline-block">
                 easier
-                <Brush className="hidden h-[7px] w-[150px] lg:block xl:w-[181px]" />
+                <Brush className="hidden h-[12px] w-[150px] lg:block xl:w-[181px]" />
               </span>{" "}
               for them to{" "}
               <span className="relative inline-block">
                 reach you.
-                <Brush className="mt-[0.04em] h-[7px] w-[150px] md:w-[160px] xl:w-[170px]" />
+                <Brush className="mt-[0.04em] h-[12px] w-[150px] md:w-[160px] xl:w-[170px]" />
               </span>
             </h1>
 

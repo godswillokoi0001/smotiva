@@ -17,10 +17,10 @@ export const MissionVisionSection = (): JSX.Element => {
   return (
     <section className="relative w-full overflow-hidden bg-ink">
       <img
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+        className="pointer-events-none absolute left-0 top-0 h-full w-full max-w-none object-cover lg:left-[-29.17%] lg:top-[-62.97%] lg:h-[258.21%] lg:w-[166.67%]"
         alt=""
         aria-hidden="true"
-        src="/images/meet-smotiva-desktop.jpg"
+        src="/images/about/mission-bg.jpg"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 py-14 md:px-8 md:py-20 lg:px-12 lg:py-24">

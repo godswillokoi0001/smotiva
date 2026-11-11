@@ -36,7 +36,7 @@ export const EditorialCta = ({
         <div className="flex max-w-[708px] flex-col items-center gap-6 pt-[10px] lg:gap-[37px]">
           <h2 className={`relative text-center font-lufga text-[32px] font-medium leading-[48px] text-white md:text-[44px] md:leading-[56px] xl:text-[56px] xl:leading-[72px] ${headingClassName}`}>
             {heading}
-            <Brush className="hidden h-[13px] w-[208px] md:block" />
+            <Brush className="hidden h-[18px] w-[208px] md:block" />
           </h2>
           <div className={`font-general text-base font-normal leading-[27px] text-white md:text-[18px] ${bodyClassName}`}>
             {body}

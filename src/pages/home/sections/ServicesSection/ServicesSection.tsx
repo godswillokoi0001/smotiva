@@ -114,7 +114,7 @@ export const ServicesSection = (): JSX.Element => {
           <br className="md:hidden" />
           <span className="relative inline-block">
             help
-            <Brush className="h-[6px] w-[129px]" />
+            <Brush className="h-[8px] w-[129px]" />
           </span>{" "}
           you with
         </h2>

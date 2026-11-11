@@ -36,7 +36,7 @@ export const ContactHeroSection = (): JSX.Element => {
             Tell us what you&apos;re{" "}
             <span className="relative inline-block">
               building.
-              <Brush className="h-[7px] w-[137px] md:w-[180px] lg:w-[217px]" />
+              <Brush className="h-[12px] w-[137px] md:w-[180px] lg:w-[217px]" />
             </span>
           </h1>
 

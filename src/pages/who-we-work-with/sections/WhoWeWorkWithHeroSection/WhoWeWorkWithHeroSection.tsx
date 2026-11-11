@@ -35,7 +35,7 @@ export const WhoWeWorkWithHeroSection = (): JSX.Element => {
             <span className="relative inline-block">
               One <span className="relative inline-block">
                 thing in common.
-                <Brush className="h-[7px] w-[148px] lg:left-[calc(50%+51px)] lg:w-[240px] xl:w-[301px]" />
+                <Brush className="h-[12px] w-[148px] lg:left-[calc(50%+51px)] lg:w-[240px] xl:w-[301px]" />
               </span>
             </span>
           </h1>

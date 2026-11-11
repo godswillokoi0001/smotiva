@@ -54,7 +54,7 @@ export const ServiceDetailPage = ({ service }: ServiceDetailPageProps): JSX.Elem
             alt=""
             aria-hidden="true"
             className="pointer-events-none absolute hidden select-none lg:block"
-            style={{ left: service.brushLeft, top: 344, width: 184 }}
+            style={{ left: service.brushLeft, top: 344, width: 184, height: 12 }}
             src={BRUSH_SRC}
           />
         </div>

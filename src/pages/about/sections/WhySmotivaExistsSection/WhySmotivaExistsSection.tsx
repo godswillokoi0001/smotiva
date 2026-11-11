@@ -65,7 +65,7 @@ export const WhySmotivaExistsSection = ({
               )}
             >
               Why Smotiva <span className="relative inline-block">exists
-                <Brush className="w-[140px] lg:w-[150px]" />
+                <Brush className="h-[6px] w-[152px]" />
               </span>
             </h2>
             <img

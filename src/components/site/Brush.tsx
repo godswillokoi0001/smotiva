@@ -13,7 +13,7 @@ export const Brush = ({ className }: BrushProps): JSX.Element => (
     alt=""
     aria-hidden="true"
     className={cn(
-      "pointer-events-none absolute left-1/2 top-full block -translate-x-1/2 select-none",
+      "pointer-events-none absolute left-1/2 top-[calc(100%+3px)] block -translate-x-1/2 select-none",
       className,
     )}
     src="/images/Brush%20underline%20%E2%80%94%20reach.svg"

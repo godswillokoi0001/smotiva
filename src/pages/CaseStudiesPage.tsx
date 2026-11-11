@@ -66,7 +66,7 @@ export const CaseStudiesPage = (): JSX.Element => (
         />
         <div className="relative z-10 mx-auto mt-[128px] flex h-[468px] w-[370px] max-w-full flex-col justify-center gap-12 px-5 py-12 lg:h-[366px] lg:w-[1040px] lg:max-w-[1040px] lg:px-0 lg:py-12">
           <h1 className="w-[264px] max-w-[264px] font-lufga text-[30px] font-medium leading-8 tracking-[-0.05em] text-cream md:text-[48px] md:leading-[56px] lg:w-[1040px] lg:max-w-none lg:text-[64px] lg:leading-[72px]">
-            The thinking behind the <span className="relative inline-block">work.<Brush className="h-[7px] w-[140px] md:w-[180px] lg:w-[217px]" /></span>
+            The thinking behind the <span className="relative inline-block">work.<Brush className="h-[12px] w-[140px] md:w-[180px] lg:w-[217px]" /></span>
           </h1>
           <p className="w-[291px] max-w-[291px] font-general text-[15px] font-normal leading-[26px] text-cream md:text-[17px] lg:w-[616px] lg:max-w-[616px] lg:text-[18px] lg:font-medium lg:leading-[30px]">
             Every project starts with a need. A business wants to present itself better, communicate more clearly or build a stronger digital presence. Our job is to understand that need and turn it into work that makes sense for the business. Explore our projects to see the thinking, creative decisions and deliverables behind the finished work.
@@ -175,7 +175,7 @@ export const CaseStudiesPage = (): JSX.Element => (
         <div className="absolute inset-0 bg-ink/45" aria-hidden="true" />
         <div className="relative z-10 flex max-w-[708px] flex-col items-center gap-10 px-5 text-white">
           <h2 className="font-lufga text-[32px] font-medium leading-[48px] md:text-[44px] lg:text-[56px] lg:leading-[72px]">
-            Have a project in <span className="relative inline-block">mind?<Brush className="hidden h-[13px] w-[208px] md:block" /></span>
+            Have a project in <span className="relative inline-block">mind?<Brush className="hidden h-[18px] w-[208px] md:block" /></span>
           </h2>
           <p className="max-w-[570px] font-general text-base leading-[27px] md:text-lg">You don&apos;t need to have the perfect brief or know all the right technical terms. You just need to tell us what you&apos;re trying to do.</p>
           <Link className="inline-flex h-[60px] items-center justify-center rounded-xl bg-coral px-7 font-lufga text-base font-semibold leading-7 text-white" href="/contact">Let&apos;s start there</Link>
