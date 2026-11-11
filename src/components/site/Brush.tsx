@@ -16,6 +16,6 @@ export const Brush = ({ className }: BrushProps): JSX.Element => (
       "pointer-events-none absolute left-1/2 top-full block -translate-x-1/2 select-none",
       className,
     )}
-    src="/images/brush-underline-reach.svg"
+    src="/images/Brush%20underline%20%E2%80%94%20reach.svg"
   />
 );

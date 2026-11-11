@@ -32,5 +32,5 @@ export const footerNav: NavItem[] = [
   { label: "Terms", path: "/terms" },
 ];
 
-/** Where "Contact Us" points. Swap for a real address when one is available. */
-export const contactHref = "mailto:hello@smotiva.com";
+/** The primary contact action opens the dedicated contact page. */
+export const contactHref = "/contact";

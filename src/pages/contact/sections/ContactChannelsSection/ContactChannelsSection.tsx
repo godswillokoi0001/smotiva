@@ -34,15 +34,15 @@ const ChannelRow = ({
       {label}
     </p>
     <a
-      className="mt-5 flex w-fit items-center gap-3 rounded-full py-[9px] pl-6 pr-[9px] ring-1 ring-inset ring-ink transition-colors hover:bg-ink/5"
+      className="mt-5 flex w-full min-w-0 max-w-full items-center gap-2 rounded-full py-[9px] pl-3 pr-[6px] ring-1 ring-inset ring-ink transition-colors hover:bg-ink/5 lg:w-fit lg:gap-3 lg:pl-6 lg:pr-[9px]"
       href={href}
     >
-      <Icon className="h-5 w-5 shrink-0 text-ink" aria-hidden="true" />
-      <span className="font-general text-sm font-normal leading-7 text-ink md:text-base">
+      <Icon className="h-4 w-4 shrink-0 text-ink lg:h-5 lg:w-5" aria-hidden="true" />
+      <span className="min-w-0 flex-1 truncate font-general text-[10px] font-normal leading-5 text-ink sm:text-xs md:text-base lg:flex-none lg:leading-7">
         {value}
       </span>
-      <span className="ml-2 flex h-[50px] w-[50px] shrink-0 items-center justify-center rounded-full bg-ink text-white">
-        <ArrowRight className="h-5 w-5" aria-hidden="true" />
+      <span className="ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-white lg:ml-2 lg:h-[50px] lg:w-[50px]">
+        <ArrowRight className="h-4 w-4 lg:h-5 lg:w-5" aria-hidden="true" />
       </span>
     </a>
   </div>
@@ -110,15 +110,15 @@ export const ContactChannelsSection = (): JSX.Element => {
               Office Address
             </p>
             <a
-              className="flex w-fit items-center gap-3 rounded-full py-[9px] pl-6 pr-[9px] ring-1 ring-inset ring-ink transition-colors hover:bg-ink/5"
+              className="flex w-full max-w-full items-center gap-2 rounded-full py-[9px] pl-3 pr-[6px] ring-1 ring-inset ring-ink transition-colors hover:bg-ink/5 lg:w-fit lg:gap-3 lg:pl-6 lg:pr-[9px]"
               href="https://maps.google.com/?q=Imo,Nigeria"
             >
               <Mail className="h-5 w-5 shrink-0 text-ink" aria-hidden="true" />
-              <span className="font-general text-sm font-normal leading-7 text-ink md:text-base">
+              <span className="font-general text-[10px] font-normal leading-5 text-ink sm:text-xs md:text-base lg:leading-7">
                 Imo, Nigeria
               </span>
-              <span className="ml-2 flex h-[50px] w-[50px] shrink-0 items-center justify-center rounded-full bg-ink text-white">
-                <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              <span className="ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-white lg:ml-2 lg:h-[50px] lg:w-[50px]">
+                <ArrowRight className="h-4 w-4 lg:h-5 lg:w-5" aria-hidden="true" />
               </span>
             </a>
           </div>

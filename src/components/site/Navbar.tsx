@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { cn } from "../../lib/utils";
 import { contactHref, primaryNav } from "../../lib/navigation";
+import { captureCtaClick } from "../../lib/posthog";
 import { Link, useRouter } from "../../lib/router";
 
 export const Navbar = (): JSX.Element => {
@@ -32,14 +33,13 @@ export const Navbar = (): JSX.Element => {
         </Link>
 
         <div className="flex items-center gap-8">
-          <nav aria-label="Main navigation" className="hidden xl:block">
+          <nav aria-label="Main navigation" className="hidden xl:block xl:pr-[58px]">
             <ul className="flex items-center gap-[50px]">
               {primaryNav.map((item) => (
                 <li key={item.path}>
                   <Link
                     className={cn(
                       "whitespace-nowrap font-lufga text-lg font-medium leading-[30px] text-[#292828] transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-cream",
-                      path === item.path && "underline decoration-brand decoration-2 underline-offset-8",
                     )}
                     href={item.path}
                     aria-current={path === item.path ? "page" : undefined}
@@ -54,6 +54,7 @@ export const Navbar = (): JSX.Element => {
           <Link
             className="hidden h-[60px] shrink-0 items-center justify-center rounded-xl bg-brand px-7 font-lufga text-base font-semibold leading-7 text-white shadow-effect-shadow-small transition-colors hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-cream md:inline-flex"
             href={contactHref}
+            onClick={() => captureCtaClick("contact_us", "navbar")}
           >
             Contact Us
           </Link>
@@ -113,7 +114,10 @@ export const Navbar = (): JSX.Element => {
           <Link
             className="mt-6 inline-flex h-[60px] w-full items-center justify-center rounded-xl bg-brand font-lufga text-base font-semibold leading-7 text-white shadow-effect-shadow-small md:hidden"
             href={contactHref}
-            onClick={() => setMenuOpen(false)}
+            onClick={() => {
+              captureCtaClick("contact_us", "navbar_mobile");
+              setMenuOpen(false);
+            }}
           >
             Contact Us
           </Link>
