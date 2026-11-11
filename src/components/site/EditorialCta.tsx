@@ -26,7 +26,7 @@ export const EditorialCta = ({
   <section className={`flex w-full items-center justify-center bg-cream px-3 py-[18px] md:px-8 md:py-5 lg:px-[42px] ${sectionClassName}`}>
     <div className={`relative mx-auto min-h-[490px] w-full max-w-[1356px] overflow-hidden rounded-[24px] md:rounded-[32px] lg:rounded-[48px] ${cardClassName}`}>
       <img
-        className="absolute left-0 top-0 h-full w-full max-w-none object-cover lg:left-[-1.33%] lg:top-[1.4%] lg:h-[144.06%] lg:w-[108.85%]"
+        className="absolute left-0 top-0 h-full w-full max-w-none object-cover lg:left-[-4.42%] lg:top-[-7%] lg:h-[144.06%] lg:w-[108.85%]"
         src="/images/cta-warehouse.jpg"
         alt="Illustration of people talking about a business"
       />

@@ -8,7 +8,7 @@ export const HeroSection = (): JSX.Element => {
       <div className="mx-auto w-full max-w-[1440px] px-5 md:px-8 lg:px-12">
         <div className="relative mx-auto w-full max-w-[1344px] lg:flex lg:min-h-[720px] lg:flex-col lg:justify-end lg:overflow-hidden lg:rounded-[48px] xl:min-h-[1038px]">
           <img
-            className="absolute left-0 top-0 hidden h-full w-full max-w-none object-cover lg:block xl:left-[-21.95%] xl:top-[-84.1%] xl:h-[231.21%] xl:w-[133.33%]"
+            className="absolute left-0 top-0 hidden h-full w-full max-w-none object-cover lg:block xl:left-[-25.52%] xl:top-[-84.1%] xl:h-[231.21%] xl:w-[133.33%]"
             alt="Business professionals examining information together"
             src="/images/hero-home.jpg"
           />

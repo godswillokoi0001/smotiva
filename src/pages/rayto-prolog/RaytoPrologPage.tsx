@@ -44,7 +44,7 @@ export const RaytoPrologPage = (): JSX.Element => (
     <EditorialHero
       image="/images/hero-rayto.jpg"
       imageAlt="A woman working at a desk"
-      imageClassName="left-[-24.78%] top-[-71.22%] h-[181.03%] w-[150.07%]"
+      imageClassName="left-[-28.35%] top-[-73.15%] h-[181.03%] w-[150.07%]"
       headingClassName="lg:max-w-[800px]"
       bodyClassName="lg:max-w-[662px]"
       heading={

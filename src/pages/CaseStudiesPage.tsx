@@ -49,7 +49,7 @@ export const CaseStudiesPage = (): JSX.Element => (
     <section className="w-full bg-cream px-0 pb-6 pt-3 md:px-8 md:pb-12 md:pt-3 lg:px-12">
       <div className="relative mx-auto flex h-[724px] w-full max-w-[1344px] overflow-hidden rounded-none bg-ink md:rounded-[32px] lg:h-[622px] lg:rounded-[48px]">
         <img
-          className="absolute left-0 top-0 h-full w-full max-w-none object-cover lg:left-[-22.77%] lg:top-[-47.59%] lg:h-[181.03%] lg:w-[150.07%]"
+          className="absolute left-0 top-0 h-full w-full max-w-none object-cover lg:left-[-26.34%] lg:top-[-49.52%] lg:h-[181.03%] lg:w-[150.07%]"
           src="/images/hero-case.jpg"
           alt="A team discussing a project"
         />
@@ -168,7 +168,7 @@ export const CaseStudiesPage = (): JSX.Element => (
     <section className="flex w-full items-center justify-center bg-cream px-3 py-[18px] md:px-8 md:py-5 lg:h-[596px] lg:px-[42px]">
       <div className="relative mx-auto flex min-h-[234px] w-full max-w-[1356px] items-center justify-center overflow-hidden rounded-[24px] bg-ink text-center md:min-h-[400px] md:rounded-[32px] lg:h-[500px] lg:rounded-[48px]">
         <img
-          className="absolute left-0 top-0 h-full w-full max-w-none object-cover lg:left-[-1.33%] lg:top-[1.6%] lg:h-[164.8%] lg:w-[108.85%]"
+          className="absolute left-0 top-0 h-full w-full max-w-none object-cover lg:left-[-4.42%] lg:top-[-8%] lg:h-[164.8%] lg:w-[108.85%]"
           src="/images/cta-warehouse.jpg"
           alt="Illustration of people talking about a business"
         />

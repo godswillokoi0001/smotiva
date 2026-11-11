@@ -7,7 +7,7 @@ export const AboutHeroSection = (): JSX.Element => {
     <section className="w-full bg-cream px-5 pb-8 pt-3 md:px-8 lg:px-12 lg:pb-12">
       <div className="relative mx-auto flex w-full max-w-[1344px] flex-col overflow-hidden rounded-[32px] bg-ink lg:h-[682px] lg:rounded-[48px]">
         <img
-          className="absolute left-0 top-0 h-full w-full max-w-none object-cover lg:left-[2.38%] lg:top-[-67.3%] lg:h-[270.09%] lg:w-[102.38%]"
+          className="absolute left-0 top-0 h-full w-full max-w-none object-cover lg:left-[-1.19%] lg:top-[-69.06%] lg:h-[270.09%] lg:w-[102.38%]"
           alt="Business professionals examining a website together"
           src="/images/hero-about.jpg"
         />

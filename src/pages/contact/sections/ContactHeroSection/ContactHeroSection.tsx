@@ -9,7 +9,7 @@ export const ContactHeroSection = (): JSX.Element => {
     <section className="w-full bg-cream md:mt-5 md:px-8 md:pb-8 md:pt-3 lg:px-12 lg:pb-12">
       <div className="relative mx-auto flex h-[872px] w-full max-w-[1344px] flex-col overflow-hidden rounded-none bg-ink md:rounded-[32px] lg:h-[790px] lg:rounded-[48px]">
         <img
-          className="absolute left-0 top-0 h-full w-full max-w-none object-cover object-[74%_center] lg:left-[-6.55%] lg:top-[-4.3%] lg:h-[110.38%] lg:w-[116.22%] lg:object-center"
+          className="absolute left-0 top-0 h-full w-full max-w-none object-cover object-[74%_center] lg:left-[-10.12%] lg:top-[-5.82%] lg:h-[110.38%] lg:w-[116.22%] lg:object-center"
           alt="Smotiva team member ready to talk about your project"
           src="/images/hero-contact.jpg"
         />
