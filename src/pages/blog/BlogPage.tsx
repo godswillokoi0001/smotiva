@@ -21,7 +21,7 @@ export const BlogPage = (): JSX.Element => (
       heading={
         <>
           Ideas to help you build with <span className="relative inline-block">direction
-            <Brush className="h-[12px] w-[150px] md:w-[190px] lg:w-[217px]" />
+            <Brush className=" w-[150px] md:w-[190px] lg:w-[217px]" size="lg" />
           </span>
         </>
       }
@@ -58,7 +58,7 @@ export const BlogPage = (): JSX.Element => (
       heading={
         <>
           Have a question about your <span className="relative inline-block">business?
-            <Brush className="hidden h-[18px] w-[208px] md:block" />
+            <Brush className="hidden w-[208px] md:block" size="md" />
           </span>
         </>
       }

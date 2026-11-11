@@ -7,11 +7,15 @@ export const WhoWeWorkWithHeroSection = (): JSX.Element => {
     <section className="w-full bg-cream md:px-8 md:pb-8 md:pt-3 lg:px-12 lg:pb-12">
       <div className="relative mx-auto flex h-[624px] w-full max-w-[1344px] flex-col overflow-hidden rounded-none bg-ink md:rounded-[32px] lg:h-[856px] lg:rounded-[48px]">
         <img
-          className="absolute left-0 top-0 h-full w-full max-w-none object-cover lg:left-[-15.18%] lg:top-[-8.64%] lg:h-[110.05%] lg:w-[125.6%]"
+          className="absolute left-[-90.26%] top-[-21.47%] h-[103.04%] w-[295.13%] max-w-none object-cover lg:left-[-15.18%] lg:top-[-8.64%] lg:h-[110.05%] lg:w-[125.6%]"
           alt="Entrepreneurs having an informal discussion around a table"
           src="/images/hero-who.jpg"
         />
-        <HeroScrim top="-48.25%" height="204.56%" />
+        <HeroScrim
+          top="-48.25%"
+          height="204.56%"
+          mobile={{ left: "-56.41%", top: "-156.25%", width: "207.69%", height: "279.49%" }}
+        />
 
         <RingCluster
           tone="#0053FA"
@@ -35,7 +39,7 @@ export const WhoWeWorkWithHeroSection = (): JSX.Element => {
             <span className="relative inline-block">
               One <span className="relative inline-block">
                 thing in common.
-                <Brush className="h-[12px] w-[148px] lg:left-[calc(50%+51px)] lg:w-[240px] xl:w-[301px]" />
+                <Brush className=" w-[148px] lg:left-[calc(50%+51px)] lg:w-[240px] xl:w-[301px]" size="lg" />
               </span>
             </span>
           </h1>

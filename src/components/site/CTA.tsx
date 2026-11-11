@@ -26,7 +26,7 @@ export const CTA = (): JSX.Element => {
               Let&apos;s make your business easier to{" "}
               <span className="relative inline-block">
                 understand.
-                <Brush className="hidden h-[8px] w-[220px] lg:block xl:w-[289px]" />
+                <Brush className="hidden w-[220px] lg:block xl:w-[289px]" size="lg" />
               </span>
             </h2>
             <p className="w-full max-w-[270px] text-center font-general text-lg font-normal leading-[27px] text-white md:max-w-[570px]">

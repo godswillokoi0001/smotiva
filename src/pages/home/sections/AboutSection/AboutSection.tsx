@@ -26,7 +26,7 @@ export const AboutSection = (): JSX.Element => {
           </h2>
           <h3 className="relative w-full font-lufga text-xl font-medium leading-8 text-cream lg:max-w-[366px] lg:text-2xl lg:leading-8">
             A digital agency that looks beyond the design.
-            <Brush className="absolute right-0 top-[97%] h-[6px] w-[152px] lg:w-[170px]" />
+            <Brush className="absolute right-0 top-[97%] w-[152px] lg:w-[170px]" size="md" />
           </h3>
           <div className="relative flex w-full flex-col gap-6 font-general text-base font-normal leading-[30px] text-sky lg:max-w-[500px] lg:text-[17px] lg:leading-[28px] xl:text-lg xl:leading-[30px]">
             <p>

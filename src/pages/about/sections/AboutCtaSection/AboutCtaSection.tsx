@@ -26,7 +26,7 @@ export const AboutCtaSection = (): JSX.Element => {
               Let&apos;s talk about{" "}
               <span className="relative inline-block whitespace-nowrap">
                 your business
-                <Brush className="h-[8px] w-[210px] xl:w-[289px]" />
+                <Brush className=" w-[210px] xl:w-[289px]" size="lg" />
               </span>
             </h2>
             <p className="max-w-[570px] font-general text-base font-normal leading-[27px] text-white md:text-lg">

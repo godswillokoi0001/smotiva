@@ -51,7 +51,7 @@ export const RaytoPrologPage = (): JSX.Element => (
         <>
           Rayto Prolog: <br />
           Bringing the brand <span className="relative inline-block">together.
-            <Brush className="h-[12px] w-[150px] md:w-[190px] lg:w-[217px]" />
+            <Brush className=" w-[150px] md:w-[190px] lg:w-[217px]" size="lg" />
           </span>
         </>
       }
@@ -156,7 +156,7 @@ export const RaytoPrologPage = (): JSX.Element => (
       heading={
         <>
           Have a project of your <span className="relative inline-block">own?
-            <Brush className="hidden h-[18px] w-[208px] md:block" />
+            <Brush className="hidden w-[208px] md:block" size="md" />
           </span>
         </>
       }

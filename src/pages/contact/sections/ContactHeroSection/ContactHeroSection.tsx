@@ -9,11 +9,15 @@ export const ContactHeroSection = (): JSX.Element => {
     <section className="w-full bg-cream md:mt-5 md:px-8 md:pb-8 md:pt-3 lg:px-12 lg:pb-12">
       <div className="relative mx-auto flex h-[872px] w-full max-w-[1344px] flex-col overflow-hidden rounded-none bg-ink md:rounded-[32px] lg:h-[790px] lg:rounded-[48px]">
         <img
-          className="absolute left-0 top-0 h-full w-full max-w-none object-cover object-[74%_center] lg:left-[-10.12%] lg:top-[-5.82%] lg:h-[110.38%] lg:w-[116.22%] lg:object-center"
+          className="absolute left-[-284.62%] top-[-27.41%] h-[120.87%] w-[484.1%] max-w-none object-cover lg:left-[-10.12%] lg:top-[-5.82%] lg:h-[110.38%] lg:w-[116.22%]"
           alt="Smotiva team member ready to talk about your project"
           src="/images/hero-contact.jpg"
         />
-        <HeroScrim top="-57.59%" height="221.65%" />
+        <HeroScrim
+          top="-57.59%"
+          height="221.65%"
+          mobile={{ left: "-76.67%", top: "-80.16%", width: "361.28%", height: "200.8%" }}
+        />
 
         <RingCluster
           tone="#E6AD00"
@@ -36,7 +40,7 @@ export const ContactHeroSection = (): JSX.Element => {
             Tell us what you&apos;re{" "}
             <span className="relative inline-block">
               building.
-              <Brush className="h-[12px] w-[137px] md:w-[180px] lg:w-[217px]" />
+              <Brush className=" w-[137px] md:w-[180px] lg:w-[217px]" size="lg" />
             </span>
           </h1>
 

@@ -22,7 +22,7 @@ export const WhatWeBelieveSection = (): JSX.Element => {
               What we{" "}
               <span className="relative inline-block">
                 believe
-                <Brush className="h-[6px] w-[150px] lg:w-[170px]" />
+                <Brush className=" w-[150px] lg:w-[170px]" size="md" />
               </span>
             </h2>
             <h3 className="font-lufga text-xl font-medium leading-8 text-cream lg:text-2xl">

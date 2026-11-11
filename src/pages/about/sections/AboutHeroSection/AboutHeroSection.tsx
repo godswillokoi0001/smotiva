@@ -4,14 +4,18 @@ import { RingCluster } from "../../../services/components/RingCluster";
 
 export const AboutHeroSection = (): JSX.Element => {
   return (
-    <section className="w-full bg-cream px-5 pb-8 pt-3 md:px-8 lg:px-12 lg:pb-12">
-      <div className="relative mx-auto flex w-full max-w-[1344px] flex-col overflow-hidden rounded-[32px] bg-ink lg:h-[682px] lg:rounded-[48px]">
+    <section className="w-full bg-cream lg:px-12 lg:pb-12 lg:pt-3">
+      <div className="relative mx-auto flex h-[719px] w-full max-w-[1344px] flex-col overflow-hidden bg-ink lg:h-[682px] lg:rounded-[48px]">
         <img
-          className="absolute left-0 top-0 h-full w-full max-w-none object-cover lg:left-[-1.19%] lg:top-[-69.06%] lg:h-[270.09%] lg:w-[102.38%]"
+          className="absolute left-[-10.77%] top-[-21.97%] h-[135.19%] w-[147.69%] max-w-none object-cover lg:left-[-1.19%] lg:top-[-69.06%] lg:h-[270.09%] lg:w-[102.38%]"
           alt="Business professionals examining a website together"
           src="/images/hero-about.jpg"
         />
-        <HeroScrim top="-107.48%" height="256.74%" />
+        <HeroScrim
+          top="-107.48%"
+          height="256.74%"
+          mobile={{ left: "-52.31%", top: "-32.68%", width: "214.87%", height: "144.65%", rotate: "0deg" }}
+        />
 
         <RingCluster
           tone="#FF5757"
@@ -29,12 +33,12 @@ export const AboutHeroSection = (): JSX.Element => {
           ]}
         />
 
-        <div className="relative z-10 flex w-full flex-col items-start gap-8 px-5 pb-10 pt-12 md:px-8 md:pb-12 md:pt-14 lg:gap-12 lg:px-[138px] lg:pb-0 lg:pt-[206px]">
+        <div className="relative z-10 flex w-full flex-col items-start gap-12 px-5 pb-10 pt-[128px] lg:px-[138px] lg:pb-0 lg:pt-[206px]">
           <h1 className="max-w-[778px] font-lufga text-[32px] font-medium leading-[43px] tracking-[-0.05em] text-cream md:text-[44px] md:leading-[54px] lg:text-[52px] lg:leading-[62px] xl:text-[64px] xl:leading-[72px]">
             Good businesses deserve to be{" "}
             <span className="relative inline-block">
               understood.
-              <Brush className="h-[12px] w-[180px] lg:w-[230px] xl:w-[301px]" />
+              <Brush className=" w-[180px] lg:w-[230px] xl:w-[301px]" size="lg" />
             </span>
           </h1>
 

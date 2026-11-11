@@ -10,7 +10,7 @@ export const WorkSection = (): JSX.Element => {
             Work that brings{" "}
             <span className="relative inline-block">
               ideas to life
-              <Brush className="h-[6px] w-[152px]" />
+              <Brush className=" w-[152px]" size="md" />
             </span>
           </h2>
         </div>

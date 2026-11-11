@@ -4,14 +4,25 @@ import { RingCluster } from "../../components/RingCluster";
 
 export const ServicesHeroSection = (): JSX.Element => {
   return (
-    <section className="w-full bg-cream px-5 pb-8 pt-3 md:px-8 lg:px-12 lg:pb-12">
-      <div className="relative mx-auto flex w-full max-w-[1344px] flex-col overflow-hidden rounded-[32px] bg-ink lg:h-[766px] lg:rounded-[48px]">
+    <section className="w-full bg-cream lg:px-12 lg:pb-12 lg:pt-3">
+      <div className="relative mx-auto flex h-[818px] w-full max-w-[1344px] flex-col overflow-hidden bg-ink lg:h-[766px] lg:rounded-[48px]">
         <img
-          className="absolute left-0 top-0 h-full w-full max-w-none object-cover lg:left-[-1.19%] lg:top-[-54.18%] lg:h-[240.47%] lg:w-[102.38%]"
+          className="absolute left-[-98.72%] top-[-17.6%] h-[134.6%] w-[237.95%] max-w-none object-cover lg:left-[-1.19%] lg:top-[-54.18%] lg:h-[240.47%] lg:w-[102.38%]"
           alt="Creative team collaborating around a table in a studio"
           src="/images/hero-services.jpg"
         />
-        <HeroScrim top="-81.85%" height="228.59%" />
+        <HeroScrim
+          top="-81.85%"
+          height="228.59%"
+          mobile={{
+            left: "-10.26%",
+            top: "-2.93%",
+            width: "114.36%",
+            height: "105.26%",
+            rotate: "180deg",
+            tint: "rgba(6,16,38,0.6)",
+          }}
+        />
 
         <RingCluster
           tone="#0053FA"
@@ -29,12 +40,12 @@ export const ServicesHeroSection = (): JSX.Element => {
           ]}
         />
 
-        <div className="relative z-10 flex w-full flex-col items-start gap-12 px-5 pb-10 pt-12 md:px-8 md:pb-12 md:pt-14 lg:px-[157px] lg:pb-0 lg:pt-[174px]">
+        <div className="relative z-10 flex w-full flex-col items-start gap-12 px-5 pb-10 pt-[128px] lg:px-[157px] lg:pb-0 lg:pt-[174px]">
           <h1 className="max-w-[778px] font-lufga text-[32px] font-medium leading-[43px] tracking-[-0.05em] text-cream md:text-[44px] md:leading-[54px] lg:text-[52px] lg:leading-[62px] xl:text-[64px] xl:leading-[72px]">
             The right pieces. Working in the{" "}
             <span className="relative inline-block">
               same direction.
-              <Brush className="left-[calc(50%+36px)] h-[12px] w-[180px] lg:w-[230px] xl:w-[301px]" />
+              <Brush className="left-[calc(50%+36px)] w-[180px] lg:w-[230px] xl:w-[301px]" size="lg" />
             </span>
           </h1>
 

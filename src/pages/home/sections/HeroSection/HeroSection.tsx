@@ -19,12 +19,12 @@ export const HeroSection = (): JSX.Element => {
               Let&apos;s help the right people find your business and make it{" "}
               <span className="relative inline-block">
                 easier
-                <Brush className="hidden h-[12px] w-[150px] lg:block xl:w-[181px]" />
+                <Brush className="hidden w-[150px] lg:block xl:w-[181px]" size="md" />
               </span>{" "}
               for them to{" "}
               <span className="relative inline-block">
                 reach you.
-                <Brush className="mt-[0.04em] h-[12px] w-[150px] md:w-[160px] xl:w-[170px]" />
+                <Brush className="mt-[0.04em] w-[150px] md:w-[160px] xl:w-[170px]" size="md" />
               </span>
             </h1>
 
@@ -55,6 +55,11 @@ export const HeroSection = (): JSX.Element => {
                 className="h-full w-full object-cover"
                 alt="Business professionals examining information together"
                 src="/images/hero-home.jpg"
+              />
+              {/* Same navy fade the 390px frame layers over this hero photo. */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent from-[17%] via-[#061026]/35 to-[#061026]/85"
               />
               <img
                 aria-hidden="true"

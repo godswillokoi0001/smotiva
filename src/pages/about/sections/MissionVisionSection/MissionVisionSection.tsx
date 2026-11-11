@@ -16,16 +16,18 @@ const pillars = [
 export const MissionVisionSection = (): JSX.Element => {
   return (
     <section className="relative w-full overflow-hidden bg-ink">
+      {/* Figma darkens this photo with an exposure filter of -0.57 on the image fill itself. */}
       <img
         className="pointer-events-none absolute left-0 top-0 h-full w-full max-w-none object-cover lg:left-[-29.17%] lg:top-[-62.97%] lg:h-[258.21%] lg:w-[166.67%]"
+        style={{ filter: "brightness(0.674)" }}
         alt=""
         aria-hidden="true"
         src="/images/about/mission-bg.jpg"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 py-14 md:px-8 md:py-20 lg:px-12 lg:py-24">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 py-10 md:px-8 md:py-20 lg:px-12 lg:py-24">
         {/* Figma gives this panel a glass effect: a 20% coral tint over a heavily blurred backdrop. */}
-        <div className="mx-auto flex w-full max-w-[1344px] items-center justify-center rounded-[32px] bg-coral/20 px-5 py-10 backdrop-blur-2xl md:px-10 md:py-16 lg:h-[502px] lg:rounded-[48px] lg:px-[10px] lg:py-24">
+        <div className="mx-auto flex w-full max-w-[1344px] items-center justify-center rounded-[24px] bg-coral/20 px-5 py-10 backdrop-blur-2xl md:px-10 md:py-16 lg:h-[502px] lg:rounded-[48px] lg:px-[10px] lg:py-24">
           <div className="flex w-full max-w-[1324px] flex-col gap-8 sm:flex-row lg:items-stretch lg:gap-8 lg:px-24">
             {pillars.map((pillar) => (
               <article

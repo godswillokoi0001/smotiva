@@ -21,7 +21,7 @@ export const ContactCtaSection = (): JSX.Element => {
             <h2 className="relative max-w-[306px] text-center font-lufga text-[32px] font-medium leading-[48px] text-white md:max-w-[526px] md:text-[44px] md:leading-[56px] xl:text-[56px] xl:leading-[72px]">
               Not sure what your business{" "}
               <span className="relative inline-block">needs?</span>
-              <Brush className="hidden w-[210px] md:block xl:w-[289px]" />
+              <Brush className="hidden w-[210px] md:block xl:w-[289px]" size="lg" />
             </h2>
             <p className="max-w-[306px] font-general text-base font-normal leading-[27px] text-white md:max-w-[570px] md:text-[18px]">
               You don&apos;t need to have the perfect brief or know all the

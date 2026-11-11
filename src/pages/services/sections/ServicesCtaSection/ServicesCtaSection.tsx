@@ -22,7 +22,7 @@ export const ServicesCtaSection = (): JSX.Element => {
               Not sure what your{" "}
               <span className="relative inline-block whitespace-nowrap">
                 business needs?
-                <Brush className="w-[210px] xl:w-[289px]" />
+                <Brush className="w-[210px] xl:w-[289px]" size="lg" />
               </span>
             </h2>
             <p className="max-w-[570px] font-general text-base font-normal leading-[27px] text-white md:text-lg">

@@ -69,7 +69,7 @@ export const WhySmotivaSection = (): JSX.Element => {
             Why work with{" "}
             <span className="relative inline-block">
               Smotiva?
-              <Brush className="h-[8px] w-[188px]" />
+              <Brush className=" w-[188px]" size="md" />
             </span>
           </h2>
           <p className="w-full max-w-[556px] text-center font-general text-base font-normal leading-[30px] text-ink lg:text-lg lg:leading-7 xl:text-xl xl:leading-[30px]">

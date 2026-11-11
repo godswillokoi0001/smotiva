@@ -49,7 +49,7 @@ export const WhatGuidesUsSection = (): JSX.Element => {
             What guides our{" "}
             <span className="relative inline-block">
               work
-              <Brush className="h-[6px] w-[130px] lg:w-[152px]" />
+              <Brush className=" w-[130px] lg:w-[152px]" size="md" />
             </span>
           </h2>
 
