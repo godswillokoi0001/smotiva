@@ -1,4 +1,5 @@
 import { Brush } from "../../../../components/site/Brush";
+import { HeroScrim } from "../../../../components/site/HeroScrim";
 import { RingCluster } from "../../../services/components/RingCluster";
 
 export const WhoWeWorkWithHeroSection = (): JSX.Element => {
@@ -6,23 +7,20 @@ export const WhoWeWorkWithHeroSection = (): JSX.Element => {
     <section className="w-full bg-cream md:px-8 md:pb-8 md:pt-3 lg:px-12 lg:pb-12">
       <div className="relative mx-auto flex h-[624px] w-full max-w-[1344px] flex-col overflow-hidden rounded-none bg-ink md:rounded-[32px] lg:h-[856px] lg:rounded-[48px]">
         <img
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute left-0 top-0 h-full w-full max-w-none object-cover lg:left-[-11.61%] lg:top-[-7.24%] lg:h-[110.05%] lg:w-[125.6%]"
           alt="Entrepreneurs having an informal discussion around a table"
-          src="/images/hero-bg.jpg"
+          src="/images/hero-who.jpg"
         />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(2,5,13,0.96)_0%,rgba(3,9,22,0.9)_36%,rgba(4,11,24,0.66)_66%,rgba(6,16,38,0.36)_100%)]"
-        />
+        <HeroScrim top="-48.25%" height="204.56%" />
 
         <RingCluster
           tone="#0053FA"
-          className="left-[64%] top-[42%] hidden lg:block"
-          rotation="rotate(-69.05deg)"
-          width={713}
-          height={752}
-          ringWidth={583}
-          ringHeight={583}
+          className="left-[64.36%] top-[55.49%] hidden lg:block"
+          rotation="rotate(-1.21deg)"
+          width={957}
+          height={935}
+          ringWidth={754}
+          ringHeight={754}
           rings={[
             { left: 46, top: 0 },
             { left: 79, top: 53 },

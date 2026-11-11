@@ -1,12 +1,13 @@
 import type { ReactNode } from "react";
 import { cn } from "../../lib/utils";
+import { HeroScrim } from "./HeroScrim";
 import { RingCluster } from "../../pages/services/components/RingCluster";
 
 const heroRings = [
   { left: 46, top: 0 },
   { left: 79, top: 53 },
   { left: 118, top: 117 },
-  { left: 157, top: 181 },
+  { left: 158, top: 181 },
 ];
 
 type EditorialHeroProps = {
@@ -45,19 +46,16 @@ export const EditorialHero = ({
         src={image}
         alt={imageAlt}
       />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(180deg,#02050D_17%,rgba(6,16,38,0)_100%)]"
-      />
+      <HeroScrim top="-66.88%" height="233.76%" />
       <RingCluster
         tone="#0053FA"
-        className="left-[64.36%] top-[57.72%] z-[1]"
+        className="left-[64.36%] top-[70.26%] z-[1]"
         width={957}
         height={935}
         ringWidth={754}
         ringHeight={754}
         rings={heroRings}
-        rotation="rotate(-1deg)"
+        rotation="rotate(-1.21deg)"
       />
 
       <div className="relative z-10 flex h-full w-full flex-col justify-center px-5 py-12 md:px-8 lg:px-[152px] lg:py-[128px]">

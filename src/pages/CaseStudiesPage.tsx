@@ -2,6 +2,7 @@ import { Brush } from "../components/site/Brush";
 import { Footer } from "../components/site/Footer";
 import { Navbar } from "../components/site/Navbar";
 import { Link } from "../lib/router";
+import { HeroScrim } from "../components/site/HeroScrim";
 import { RingCluster } from "./services/components/RingCluster";
 
 const rings = [
@@ -9,6 +10,13 @@ const rings = [
   { left: 140, top: 76 },
   { left: 70, top: 167 },
   { left: 0, top: 258 },
+];
+
+const heroRings = [
+  { left: 46, top: 0 },
+  { left: 79, top: 53 },
+  { left: 118, top: 117 },
+  { left: 158, top: 181 },
 ];
 
 const caseImages = [
@@ -29,23 +37,20 @@ export const CaseStudiesPage = (): JSX.Element => (
     <section className="w-full bg-cream px-0 pb-6 pt-3 md:px-8 md:pb-12 md:pt-3 lg:px-12">
       <div className="relative mx-auto flex h-[724px] w-full max-w-[1344px] overflow-hidden rounded-none bg-ink md:rounded-[32px] lg:h-[622px] lg:rounded-[48px]">
         <img
-          className="absolute left-[-222px] top-[-96px] h-[576px] w-[1032px] max-w-none object-fill lg:left-[-354px] lg:top-[-308px] lg:h-[1126px] lg:w-[2017px]"
-          src="/images/meet-smotiva-desktop.jpg"
+          className="absolute left-0 top-0 h-full w-full max-w-none object-cover lg:left-[-22.77%] lg:top-[-47.59%] lg:h-[181.03%] lg:w-[150.07%]"
+          src="/images/hero-case.jpg"
           alt="A team discussing a project"
         />
-        <div
-          aria-hidden="true"
-          className="absolute left-[-126px] top-[-852px] z-[1] h-[1633.43px] w-[675.45px] rotate-[-179.37deg] bg-[linear-gradient(181.56deg,#02050D_16.48%,rgba(6,16,38,0)_90.04%)] lg:left-[-10px] lg:top-[-455px] lg:h-[1735.6px] lg:w-[1390px]"
-        />
+        <HeroScrim top="-73.15%" height="281.51%" />
         <RingCluster
           tone="#0053FA"
-          className="left-[-70px] top-[290px] lg:left-[64%] lg:top-[58%]"
-          width={1090}
-          height={1150}
-          ringWidth={892}
-          ringHeight={892}
-          rings={rings}
-          rotation="rotate(-69.05deg)"
+          className="hidden lg:block lg:left-[64.36%] lg:top-[70.26%]"
+          width={957}
+          height={935}
+          ringWidth={754}
+          ringHeight={754}
+          rings={heroRings}
+          rotation="rotate(-1.21deg)"
         />
         <div className="relative z-10 mx-auto mt-[128px] flex h-[468px] w-[370px] max-w-full flex-col justify-center gap-12 px-5 py-12 lg:h-[366px] lg:w-[1040px] lg:max-w-[1040px] lg:px-0 lg:py-12">
           <h1 className="w-[264px] max-w-[264px] font-lufga text-[30px] font-medium leading-8 tracking-[-0.05em] text-cream md:text-[48px] md:leading-[56px] lg:w-[1040px] lg:max-w-none lg:text-[64px] lg:leading-[72px]">
@@ -104,7 +109,11 @@ export const CaseStudiesPage = (): JSX.Element => (
 
     <section className="px-3 py-[18px] md:px-8 md:py-5 lg:px-[42px]">
       <div className="relative mx-auto flex min-h-[234px] max-w-[1356px] items-center justify-center overflow-hidden rounded-[24px] bg-ink text-center md:min-h-[400px] md:rounded-[32px] lg:min-h-[500px] lg:rounded-[48px]">
-        <img className="absolute inset-0 h-full w-full object-cover" src="/images/hero-bg.jpg" alt="Illustration of people working together" />
+        <img
+          className="absolute left-0 top-0 h-full w-full max-w-none object-cover lg:left-[-1.33%] lg:top-[1.6%] lg:h-[164.8%] lg:w-[108.85%]"
+          src="/images/cta-warehouse.jpg"
+          alt="Illustration of people talking about a business"
+        />
         <div className="absolute inset-0 bg-ink/45" aria-hidden="true" />
         <div className="relative z-10 flex max-w-[708px] flex-col items-center gap-10 px-5 text-white">
           <h2 className="font-lufga text-[32px] font-medium leading-[48px] md:text-[44px] lg:text-[56px] lg:leading-[72px]">Have a project in mind?</h2>

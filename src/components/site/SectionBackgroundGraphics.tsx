@@ -50,6 +50,7 @@ export const SectionBackgroundGraphics = ({
           left: `${(position.left / 1090) * 100}%`,
           top: `${(position.top / 1150) * 100}%`,
           backgroundColor: tones[tone],
+          border: "1px solid #FFF3DB",
           opacity: index === 0 ? 0.18 : 0.2,
         }}
       />

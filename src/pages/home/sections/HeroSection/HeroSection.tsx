@@ -1,6 +1,7 @@
 import { Button } from '../../../../components/ui/button';
 import { Brush } from '../../../../components/site/Brush';
 import { CircularText } from '../../../../components/site/CircularText';
+import { HeroScrim } from '../../../../components/site/HeroScrim';
 
 export const HeroSection = (): JSX.Element => {
   return (
@@ -8,26 +9,23 @@ export const HeroSection = (): JSX.Element => {
       <div className="mx-auto w-full max-w-[1440px] px-5 md:px-8 lg:px-12">
         <div className="relative mx-auto w-full max-w-[1344px] lg:flex lg:min-h-[720px] lg:flex-col lg:justify-end lg:overflow-hidden lg:rounded-[48px] xl:min-h-[1038px]">
           <img
-            className="absolute inset-0 hidden h-full w-full object-cover lg:block"
+            className="absolute left-0 top-0 hidden h-full w-full max-w-none object-cover lg:block xl:left-[-21.95%] xl:top-[-84.1%] xl:h-[231.21%] xl:w-[133.33%]"
             alt="Business professionals examining information together"
-            src="/images/hero-bg.jpg"
+            src="/images/hero-home.jpg"
           />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 hidden bg-[linear-gradient(0deg,rgba(2,5,13,0.94)_0%,rgba(3,9,22,0.72)_38%,rgba(6,16,38,0.16)_100%)] lg:block"
-          />
+          <HeroScrim top="-40.37%" height="168.69%" />
 
           <div className="relative z-10 flex w-full flex-col items-center gap-8 text-center lg:items-start lg:gap-8 lg:px-16 lg:pb-20 lg:text-left xl:px-[124px] xl:pb-[110px]">
             <h1 className="relative w-full max-w-[326px] font-lufga text-[32px] font-medium leading-[43px] tracking-[-0.05em] text-ink md:max-w-[620px] md:text-[44px] md:leading-[54px] lg:max-w-[760px] lg:text-[52px] lg:leading-[62px] lg:text-cream xl:max-w-[941px] xl:text-[64px] xl:leading-[72px]">
               Let&apos;s help the right people find your business and make it{" "}
               <span className="relative inline-block">
                 easier
-                <Brush className="hidden h-[6px] w-[150px] lg:block xl:w-[181px]" />
+                <Brush className="hidden w-[150px] lg:block xl:w-[181px]" />
               </span>{" "}
               for them to{" "}
               <span className="relative inline-block">
                 reach you.
-                <Brush className="mt-[0.04em] h-[6px] w-[170px]" />
+                <Brush className="mt-[0.04em] w-[150px] md:w-[160px] xl:w-[170px]" />
               </span>
             </h1>
 
@@ -57,7 +55,7 @@ export const HeroSection = (): JSX.Element => {
               <img
                 className="h-full w-full object-cover"
                 alt="Business professionals examining information together"
-                src="/images/hero-bg.jpg"
+                src="/images/hero-home.jpg"
               />
               <CircularText className="absolute left-[52%] top-[48%] w-[44%]" />
             </div>

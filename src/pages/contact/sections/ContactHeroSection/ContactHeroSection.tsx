@@ -1,6 +1,7 @@
 import { Brush } from "../../../../components/site/Brush";
 import { Link } from "../../../../lib/router";
 import { contactHref } from "../../../../lib/navigation";
+import { HeroScrim } from "../../../../components/site/HeroScrim";
 import { RingCluster } from "../../../services/components/RingCluster";
 
 export const ContactHeroSection = (): JSX.Element => {
@@ -8,18 +9,16 @@ export const ContactHeroSection = (): JSX.Element => {
     <section className="w-full bg-cream md:mt-5 md:px-8 md:pb-8 md:pt-3 lg:px-12 lg:pb-12">
       <div className="relative mx-auto flex h-[872px] w-full max-w-[1344px] flex-col overflow-hidden rounded-none bg-ink md:rounded-[32px] lg:h-[790px] lg:rounded-[48px]">
         <img
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute left-0 top-0 h-full w-full max-w-none object-cover object-[74%_center] lg:left-[-6.55%] lg:top-[-4.3%] lg:h-[110.38%] lg:w-[116.22%] lg:object-center"
           alt="Smotiva team member ready to talk about your project"
-          src="/images/contact-hero.jpg"
+          src="/images/hero-contact.jpg"
         />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(2,5,13,0.96)_0%,rgba(3,9,22,0.9)_36%,rgba(4,11,24,0.66)_66%,rgba(6,16,38,0.36)_100%)]"
-        />
+        <HeroScrim top="-57.59%" height="221.65%" />
 
         <RingCluster
           tone="#E6AD00"
-          className="left-[64%] top-[45%] hidden lg:block"
+          className="left-[64.36%] top-[57.85%] hidden lg:block"
+          rotation="rotate(-1.21deg)"
           width={957}
           height={935}
           ringWidth={754}

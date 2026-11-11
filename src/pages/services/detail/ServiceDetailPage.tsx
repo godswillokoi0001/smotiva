@@ -22,8 +22,8 @@ export const ServiceDetailPage = ({ service }: ServiceDetailPageProps): JSX.Elem
         >
           <RingCluster
             tone="#DBE7FF"
-            className="left-[59.6%] top-[295px] hidden lg:block"
-            rotation="rotate(-1deg)"
+            className="left-[56.03%] top-[283px] hidden lg:block"
+            rotation="rotate(-1.21deg)"
             width={957}
             height={935}
             ringWidth={754}

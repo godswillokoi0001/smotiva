@@ -13,9 +13,9 @@ export const BlogPage = (): JSX.Element => (
     <Navbar />
 
     <EditorialHero
-      image="/images/blog/hero.jpg"
+      image="/images/hero-blog.jpg"
       imageAlt="A woman working at a desk"
-      imageClassName="left-[-1.41%] top-[-9.32%] h-[134.08%] w-[111.24%]"
+      imageClassName="left-[2.16%] top-[-7.4%] h-[134.08%] w-[111.24%]"
       headingClassName="lg:max-w-[612px]"
       bodyClassName="lg:max-w-[662px] lg:gap-[30px]"
       heading={
