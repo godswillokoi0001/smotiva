@@ -58,7 +58,7 @@ export const HeroSection = (): JSX.Element => {
               to connect with your business.
             </p>
 
-            <div className="mt-[68px] flex w-full flex-col items-stretch gap-[66px] lg:mt-0 lg:flex-row lg:items-start lg:gap-12">
+            <div className="mt-[68px] flex w-full flex-col items-stretch gap-8 lg:mt-0 lg:flex-row lg:items-start lg:gap-12">
               <Button
                 type="button"
                 className="h-[60px] w-full rounded-xl bg-coral px-7 font-lufga text-base font-semibold leading-7 text-white shadow-effect-shadow-small hover:bg-coral/90 lg:max-w-[285px]"
