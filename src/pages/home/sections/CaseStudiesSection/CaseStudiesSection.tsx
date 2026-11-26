@@ -13,14 +13,15 @@ export const CaseStudiesSection = (): JSX.Element => {
     <section className="relative w-full bg-cream py-14 lg:py-[72px]">
       <div className="mx-auto flex w-full max-w-[1280px] flex-col items-center px-5 md:px-8 lg:px-[10px]">
         <Stagger className="grid w-full grid-cols-1 gap-5 py-0 sm:grid-cols-2 lg:gap-x-[32px] lg:gap-y-[20px] lg:py-[10px]">
-          {cards.map((card) => (
+          {cards.map((card, index) => (
             <StaggerItem key={card.src}>
               <Link
                 className="group relative block h-[280px] w-full overflow-hidden rounded-[24px] bg-sky md:h-[380px] lg:h-[465px]"
                 href="/case-studies"
               >
                 <img
-                  className="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]"
+                  className="h-full w-full animate-kenburns object-cover"
+                  style={{ animationDelay: `${index * 1.6}s` }}
                   src={card.src}
                   alt={card.alt}
                   loading="lazy"

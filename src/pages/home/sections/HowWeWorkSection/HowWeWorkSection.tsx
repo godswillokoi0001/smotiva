@@ -94,9 +94,14 @@ export const HowWeWorkSection = (): JSX.Element => {
             className="absolute left-[45px] top-6 hidden h-px w-[calc(100%-90px)] bg-cream lg:top-10 lg:block"
           />
           <Stagger className="grid w-full grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-[32px]">
-            {steps.map((step) => (
+            {steps.map((step, index) => (
               <StaggerItem key={step.number} className="flex flex-col items-start">
                 <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-ink font-lufga text-[20px] font-semibold leading-10 text-white ring-1 ring-cream/30">
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 animate-ping rounded-full ring-1 ring-cream/40"
+                    style={{ animationDuration: "3.4s", animationDelay: `${index * 0.55}s` }}
+                  />
                   {step.number}
                 </span>
                 <h3 className="mt-6 font-lufga text-[20px] font-semibold leading-8 text-cream lg:mt-3">

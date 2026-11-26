@@ -1,12 +1,11 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { cn } from "../../lib/utils";
 
 /**
  * The hand-drawn arrow Figma pairs with "Does any of this sound familiar?"
- * (layer "Blinking brush arrow"). It draws itself on, then keeps a slow bob with
- * the occasional blink so it reads as a live annotation.
+ * (layer "Blinking brush arrow"). It loops forever: it draws itself on, blinks
+ * twice, un-draws, then starts again, while a slow bob keeps it lively.
  */
 export const BrushArrow = ({ className }: { className?: string }): JSX.Element => {
   const ref = useRef<HTMLImageElement | null>(null);
@@ -19,40 +18,43 @@ export const BrushArrow = ({ className }: { className?: string }): JSX.Element =
     const hidden = "inset(-20% 100% -20% -8%)";
     const shown = "inset(-20% -20% -20% -8%)";
 
-    // Drawn by scroll position, so it draws and un-draws with the page.
-    const draw = gsap.fromTo(
-      element,
-      { clipPath: hidden },
-      {
-        clipPath: shown,
-        ease: "none",
-        scrollTrigger: {
-          trigger: element,
-          start: "top bottom-=20",
-          end: "top 66%",
-          scrub: reduce ? 0.2 : 0.4,
-        },
-      },
-    );
-
     const loop = gsap
-      .timeline({ repeat: -1, yoyo: true, defaults: { ease: "sine.inOut" } })
-      .to(element, { y: -7, x: 3, rotation: 2, duration: 1.7 })
+      .timeline({ repeat: -1, delay: 0.4 })
+      .fromTo(
+        element,
+        { clipPath: hidden, opacity: 1 },
+        { clipPath: shown, duration: reduce ? 0.5 : 0.9, ease: "power2.inOut" },
+      )
       .to(
         element,
-        {
-          keyframes: [{ opacity: 1 }, { opacity: 0.15, duration: 0.14 }, { opacity: 1, duration: 0.14 }],
-          duration: 0.28,
-          ease: "power2.inOut",
-        },
-        "+=1.5",
-      );
+        { opacity: 0.15, duration: 0.12, yoyo: true, repeat: 1, ease: "power1.inOut" },
+        "+=1.1",
+      )
+      .to(
+        element,
+        { opacity: 0.15, duration: 0.12, yoyo: true, repeat: 1, ease: "power1.inOut" },
+        "+=0.7",
+      )
+      .to(
+        element,
+        { clipPath: hidden, duration: reduce ? 0.4 : 0.65, ease: "power2.inOut" },
+        "+=1",
+      )
+      .set(element, { opacity: 1 });
+
+    const bob = gsap.to(element, {
+      y: -6,
+      x: 3,
+      rotation: 1.8,
+      duration: 2.2,
+      ease: "sine.inOut",
+      yoyo: true,
+      repeat: -1,
+    });
 
     return () => {
-      draw.scrollTrigger?.kill();
-      draw.kill();
       loop.kill();
-      gsap.killTweensOf(element);
+      bob.kill();
     };
   }, []);
 

@@ -32,19 +32,21 @@ const RingGroup = ({ className }: { className: string }) => (
     aria-hidden="true"
     className={`pointer-events-none absolute hidden h-[min(1521px,105.63vw)] w-[min(1494px,103.75vw)] lg:block ${className}`}
   >
-    {ringPositions.map((ring, index) => (
-      <span
-        key={index}
-        className="absolute rounded-full border border-[#fff3db] bg-azure"
-        style={{
-          width: "80.39%",
-          height: "78.96%",
-          left: `${(ring.left / 1494) * 100}%`,
-          top: `${(ring.top / 1521) * 100}%`,
-          opacity: index === 0 ? 0.18 : 0.2,
-        }}
-      />
-    ))}
+    <div className="absolute inset-0 animate-orbit" style={{ animationDuration: "130s" }}>
+      {ringPositions.map((ring, index) => (
+        <span
+          key={index}
+          className="absolute rounded-full border border-[#fff3db] bg-azure"
+          style={{
+            width: "80.39%",
+            height: "78.96%",
+            left: `${(ring.left / 1494) * 100}%`,
+            top: `${(ring.top / 1521) * 100}%`,
+            opacity: index === 0 ? 0.18 : 0.2,
+          }}
+        />
+      ))}
+    </div>
   </div>
 );
 
@@ -59,11 +61,8 @@ export const WhySmotivaSection = (): JSX.Element => {
       <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-col items-center px-5 md:px-8">
         <Reveal className="flex max-w-[700px] flex-col items-center text-center">
           <h2 className="relative font-lufga text-[32px] font-semibold leading-10 text-ink lg:text-[48px] lg:leading-[56px]">
-            Why work with{" "}
-            <span className="relative inline-block">
-              Smotiva?
-              <Brush size={188} className="w-[126px] lg:w-[188px]" />
-            </span>
+            Why work with Smotiva?
+            <Brush size={188} x={360} className="w-[126px] lg:w-[188px]" />
           </h2>
           <p className="mt-6 max-w-[556px] font-general text-base font-normal leading-7 text-ink lg:mt-[32px] lg:text-[20px] lg:leading-[30px]">
             We go beyond individual services to bring clarity, strategy, and
@@ -77,9 +76,12 @@ export const WhySmotivaSection = (): JSX.Element => {
         >
           <div className="rounded-[32px] bg-ink px-5 py-8 md:px-10 lg:flex lg:h-[406px] lg:flex-col lg:justify-center lg:rounded-[48px] lg:px-[42px] lg:py-[38px]">
             <Stagger className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:mx-auto lg:max-w-[1112px] lg:grid-cols-4 lg:gap-[24px]">
-              {reasons.map((reason) => (
+              {reasons.map((reason, index) => (
                 <StaggerItem key={reason.title}>
-                  <article className="flex h-full min-h-[300px] flex-col gap-6 rounded-[11px] border border-[#d8d8d8] bg-ink p-6 transition-colors duration-300 hover:border-azure/70 lg:min-h-[330px] lg:p-8">
+                  <article
+                    className="flex h-full min-h-[300px] animate-breathe flex-col gap-6 rounded-[11px] border border-[#d8d8d8] bg-ink p-6 transition-colors duration-300 hover:border-azure/70 lg:min-h-[330px] lg:p-8"
+                    style={{ animationDelay: `${index * 0.7}s` }}
+                  >
                     <h3 className="font-lufga text-[20px] font-semibold leading-6 text-cream">
                       {reason.title}
                     </h3>

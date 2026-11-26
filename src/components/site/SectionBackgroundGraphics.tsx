@@ -51,20 +51,22 @@ export const SectionBackgroundGraphics = ({
       transform,
     }}
   >
-    {positions.map((position, index) => (
-      <div
-        key={index}
-        className="absolute aspect-square rounded-full"
-        style={{
-          width: `${((ringWidth / width) * 100).toFixed(3)}%`,
-          height: `${(((ringHeight ?? ringWidth) / height) * 100).toFixed(3)}%`,
-          left: `${((position.left / width) * 100).toFixed(3)}%`,
-          top: `${((position.top / height) * 100).toFixed(3)}%`,
-          backgroundColor: tones[tone],
-          border: "1px solid #FFF3DB",
-          opacity: index === 0 ? 0.18 : 0.2,
-        }}
-      />
-    ))}
+    <div className="absolute inset-0 animate-orbit" style={{ animationDuration: "170s" }}>
+      {positions.map((position, index) => (
+        <div
+          key={index}
+          className="absolute aspect-square rounded-full"
+          style={{
+            width: `${((ringWidth / width) * 100).toFixed(3)}%`,
+            height: `${(((ringHeight ?? ringWidth) / height) * 100).toFixed(3)}%`,
+            left: `${((position.left / width) * 100).toFixed(3)}%`,
+            top: `${((position.top / height) * 100).toFixed(3)}%`,
+            backgroundColor: tones[tone],
+            border: "1px solid #FFF3DB",
+            opacity: index === 0 ? 0.18 : 0.2,
+          }}
+        />
+      ))}
+    </div>
   </div>
 );

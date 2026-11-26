@@ -1,16 +1,16 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { cn } from "../../lib/utils";
 
 /**
  * Figma's gold brush underline is a 5px #E6AD00 stroke. Each of these files is
- * an export of the exact vector at that length, so an instance uses its own
- * artwork instead of stretching one shape to every size.
+ * the vector exactly as Figma exports it at that length, so an instance uses its
+ * own artwork instead of stretching one shape to every size.
  *
- * The artwork is used as a mask over a gold gradient that flows in from the
- * left, so the stroke fills the way a loaded brush would. The fill is tied to
- * scroll, which means it also plays backwards when the page is scrolled up.
+ * The artwork masks a gold gradient that paints in from the left on a loop: the
+ * stroke draws, holds, fades out and draws again, so it is always alive whether
+ * or not the page is being scrolled. Each instance starts at a slightly
+ * different point in the loop.
  */
 type BrushSize =
   | "sm"
@@ -44,61 +44,67 @@ const files: Record<string, string> = {
 type BrushProps = {
   className?: string;
   size?: BrushSize;
-  /** Disable the paint-on animation (e.g. for decorative repeats). */
+  /**
+   * Distance in design pixels from the left edge of the parent heading, as
+   * placed in the Figma frame. Applied from lg upwards; below that the stroke
+   * stays centred.
+   */
+  x?: number;
+  /** Disable the paint-on loop (e.g. for decorative repeats). */
   still?: boolean;
 };
 
 const PAINT =
   "linear-gradient(90deg,#e6ad00 0%,#e6ad00 84%,#f5c94b 94%,rgba(245,201,75,0) 100%)";
 
-export const Brush = ({ className, size = "lg", still }: BrushProps): JSX.Element => {
+export const Brush = ({ className, size = "lg", x, still }: BrushProps): JSX.Element => {
   const boxRef = useRef<HTMLSpanElement | null>(null);
   const paintRef = useRef<HTMLSpanElement | null>(null);
   const src = `/images/brushes/${files[String(size)] ?? "brush-170"}.svg`;
   const box = cn(
     "pointer-events-none absolute left-1/2 top-[calc(100%+2px)] block max-w-none -translate-x-1/2 select-none",
+    x !== undefined && "lg:left-[var(--brush-x)] lg:translate-x-0",
     className,
   );
+  const style =
+    x !== undefined ? ({ ["--brush-x" as string]: `${x}px` } as CSSProperties) : undefined;
 
   useEffect(() => {
     const boxElement = boxRef.current;
     const paint = paintRef.current;
     if (!boxElement || !paint || still) return;
 
-    gsap.registerPlugin(ScrollTrigger);
-    const tween = gsap.fromTo(
-      paint,
-      { width: "0%" },
-      {
-        width: "104%",
-        ease: "none",
-        scrollTrigger: {
-          trigger: boxElement,
-          start: "top bottom-=40",
-          end: "top 62%",
-          scrub: 0.5,
-        },
-      },
-    );
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const draw = reduce ? 0.55 : 1.05;
+    const hold = reduce ? 1.1 : 1.9;
+
+    const loop = gsap
+      .timeline({ repeat: -1, delay: gsap.utils.random(0, 1.6) })
+      .fromTo(
+        paint,
+        { width: "0%", opacity: 1 },
+        { width: "104%", duration: draw, ease: "power2.inOut" },
+      )
+      .to(paint, { opacity: 0, duration: 0.35, ease: "power1.out" }, `+=${hold}`)
+      .set(paint, { width: "0%", opacity: 1 });
 
     return () => {
-      tween.scrollTrigger?.kill();
-      tween.kill();
+      loop.kill();
     };
   }, [still]);
 
   if (still) {
     return (
-      <span aria-hidden="true" className={box} ref={boxRef}>
+      <span aria-hidden="true" className={box} ref={boxRef} style={style}>
         <img alt="" className="block w-full max-w-none" src={src} />
       </span>
     );
   }
 
   return (
-    <span aria-hidden="true" className={box} ref={boxRef}>
-      {/* Invisible copy gives the box the artwork's exact proportions. */}
-      <img alt="" className="block w-full max-w-none opacity-0" src={src} />
+    <span aria-hidden="true" className={box} ref={boxRef} style={style}>
+      {/* Pale base keeps the underline present while the loop repaints it. */}
+      <img alt="" className="block w-full max-w-none opacity-40" src={src} />
       <span
         className="absolute inset-0"
         style={{

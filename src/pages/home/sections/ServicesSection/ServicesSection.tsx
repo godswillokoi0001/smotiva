@@ -59,19 +59,21 @@ const RingGroup = ({ className }: { className: string }) => (
     aria-hidden="true"
     className={`pointer-events-none absolute hidden h-[min(1558px,108.19vw)] w-[min(1541px,107.01vw)] lg:block ${className}`}
   >
-    {rings.map((ring, index) => (
-      <span
-        key={index}
-        className="absolute rounded-full border border-[#fff3db] bg-azure"
-        style={{
-          width: "80.08%",
-          height: "79.2%",
-          left: `${(ring.left / 1541) * 100}%`,
-          top: `${(ring.top / 1558) * 100}%`,
-          opacity: index === 0 ? 0.18 : 0.2,
-        }}
-      />
-    ))}
+    <div className="absolute inset-0 animate-orbit" style={{ animationDuration: "150s" }}>
+      {rings.map((ring, index) => (
+        <span
+          key={index}
+          className="absolute rounded-full border border-[#fff3db] bg-azure"
+          style={{
+            width: "80.08%",
+            height: "79.2%",
+            left: `${(ring.left / 1541) * 100}%`,
+            top: `${(ring.top / 1558) * 100}%`,
+            opacity: index === 0 ? 0.18 : 0.2,
+          }}
+        />
+      ))}
+    </div>
   </div>
 );
 
@@ -86,11 +88,8 @@ export const ServicesSection = (): JSX.Element => {
       <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-col items-center px-5 md:px-8">
         <Reveal className="flex max-w-[625px] flex-col items-center text-center">
           <h2 className="relative font-lufga text-[32px] font-semibold leading-10 text-ink lg:text-[48px] lg:leading-[56px]">
-            What we can help you{" "}
-            <span className="relative inline-block">
-              with
-              <Brush size={129} className="w-[86px] lg:w-[129px]" />
-            </span>
+            What we can help you with
+            <Brush size={129} x={294} className="w-[86px] lg:w-[129px]" />
           </h2>
           <p className="mt-6 max-w-[556px] font-general text-base font-normal leading-6 text-ink md:text-[18px] md:leading-[30px] lg:mt-[32px]">
             From branding and web design to content and digital marketing, we
@@ -105,13 +104,16 @@ export const ServicesSection = (): JSX.Element => {
         >
           <div className="rounded-[32px] bg-ink px-5 py-8 md:px-10 lg:flex lg:h-[1008px] lg:flex-col lg:justify-center lg:rounded-[48px] lg:px-[42px] lg:py-[96px]">
             <Stagger className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-[32px] lg:gap-y-[50px]">
-              {services.map((service) => (
+              {services.map((service, index) => (
                 <StaggerItem key={service.href}>
                   <Link
                     className="group flex h-full min-h-[300px] flex-col items-start gap-6 rounded-[11px] border border-[#d8d8d8] bg-sky p-8 transition-transform duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_rgba(0,0,0,0.18)] lg:min-h-[383px]"
                     href={service.href}
                   >
-                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-sky">
+                    <span
+                      className="flex h-14 w-14 shrink-0 animate-float items-center justify-center rounded-full bg-sky"
+                      style={{ animationDelay: `${index * 0.45}s` }}
+                    >
                       <img
                         className="h-[34px] w-[34px] object-contain"
                         alt=""

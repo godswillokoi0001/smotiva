@@ -19,7 +19,8 @@ export const CTA = ({
   <section className="flex w-full justify-center bg-cream px-3 py-6 md:px-8 lg:px-[42px] lg:py-[72px]">
     <div className="relative flex min-h-[420px] w-full max-w-[1356px] items-center justify-center overflow-hidden rounded-[32px] bg-ink text-center lg:h-[599px] lg:rounded-[48px]">
       <img
-        className="absolute left-0 top-0 h-full w-full max-w-none object-cover opacity-90 lg:left-[-1.33%] lg:top-[-0.83%] lg:h-[137.56%] lg:w-[108.85%]"
+        className="absolute left-0 top-0 h-full w-full max-w-none animate-kenburns object-cover opacity-90 lg:left-[-1.33%] lg:top-[-0.83%] lg:h-[137.56%] lg:w-[108.85%]"
+        style={{ animationDuration: "36s" }}
         src="/images/v2/cta-warehouse.jpg"
         alt=""
         aria-hidden="true"
@@ -32,14 +33,11 @@ export const CTA = ({
 
       <div className="relative z-10 flex max-w-[708px] flex-col items-center px-5 py-12 text-white lg:-mt-[20px]">
         <Reveal>
-          <h2 className="font-lufga text-[32px] font-medium leading-[44px] md:text-[44px] md:leading-[56px] lg:text-[56px] lg:leading-[72px]">
+          <h2 className="relative font-lufga text-[32px] font-medium leading-[44px] md:text-[44px] md:leading-[56px] lg:text-[56px] lg:leading-[72px]">
             {heading.includes("understand") ? (
               <>
-                Let’s make your business easier to{" "}
-                <span className="relative inline-block">
-                  understand.
-                  <Brush size={289} className="w-[200px] lg:w-[289px]" />
-                </span>
+                Let’s make your business easier to understand.
+                <Brush size={289} x={318} className="w-[200px] lg:w-[289px]" />
               </>
             ) : (
               heading

@@ -103,7 +103,7 @@ export const Footer = (): JSX.Element => {
       {/* Figma places the transparent pattern at its natural 2100x1200 size,
           starting 195px left of and 48px above the footer edge. */}
       <img
-        className="pointer-events-none absolute -left-[195px] -top-[48px] h-[1200px] w-[2100px] max-w-none select-none"
+        className="pointer-events-none absolute -left-[195px] -top-[48px] h-[1200px] w-[2100px] max-w-none animate-drift select-none"
         alt=""
         aria-hidden="true"
         src="/images/v2/brand-pattern.png"

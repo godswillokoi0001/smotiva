@@ -24,18 +24,15 @@ export const AboutSection = (): JSX.Element => {
       <div className="relative z-10 mx-auto grid w-full max-w-[1156px] grid-cols-1 items-center gap-12 px-5 py-16 md:px-8 lg:grid-cols-[500px_minmax(0,570px)] lg:px-0 lg:justify-between lg:gap-[86px] lg:py-[75px]">
         <div className="flex w-full max-w-[500px] flex-col items-start">
           <Reveal>
-            <h2 className="font-lufga text-[32px] font-semibold leading-10 text-cream lg:text-[48px] lg:leading-[56px]">
+            <h2 className="relative font-lufga text-[32px] font-semibold leading-10 text-cream lg:text-[48px] lg:leading-[56px]">
               Meet Smotiva
+              <Brush size={170} x={140} className="w-[130px] lg:w-[170px]" />
             </h2>
           </Reveal>
 
           <Reveal delay={0.08}>
             <h3 className="relative mt-4 max-w-[366px] font-lufga text-xl font-medium leading-8 text-cream lg:mt-[48px] lg:text-[24px] lg:leading-[32px]">
-              A digital agency that looks beyond the{" "}
-              <span className="relative inline-block">
-                design.
-                <Brush size={170} className="w-[130px] lg:w-[170px]" />
-              </span>
+              A digital agency that looks beyond the design.
             </h3>
           </Reveal>
 
