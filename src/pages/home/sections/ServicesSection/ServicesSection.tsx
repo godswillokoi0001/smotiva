@@ -92,20 +92,23 @@ export const ServicesSection = (): JSX.Element => {
               <Brush size={129} className="w-[86px] lg:w-[129px]" />
             </span>
           </h2>
-          <p className="mt-6 max-w-[556px] font-general text-base font-normal leading-6 text-ink md:text-[18px] md:leading-[30px]">
+          <p className="mt-6 max-w-[556px] font-general text-base font-normal leading-6 text-ink md:text-[18px] md:leading-[30px] lg:mt-[32px]">
             From branding and web design to content and digital marketing, we
             bring the right pieces together to help your business communicate
             clearly and grow with direction.
           </p>
         </Reveal>
 
-        <div ref={parallax} className="relative mt-12 w-full max-w-[1514px] lg:mt-[74px]">
-          <div className="rounded-[32px] bg-ink px-5 py-8 md:px-10 lg:rounded-[48px] lg:px-[42px] lg:py-12">
-            <Stagger className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-[32px]">
+        <div
+          ref={parallax}
+          className="relative mt-12 w-full max-w-[1514px] lg:mt-[96px] lg:w-[1514px] lg:max-w-none lg:shrink-0"
+        >
+          <div className="rounded-[32px] bg-ink px-5 py-8 md:px-10 lg:flex lg:h-[1008px] lg:flex-col lg:justify-center lg:rounded-[48px] lg:px-[42px] lg:py-[96px]">
+            <Stagger className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-[32px] lg:gap-y-[50px]">
               {services.map((service) => (
                 <StaggerItem key={service.href}>
                   <Link
-                    className="group flex h-full min-h-[300px] flex-col items-start gap-4 rounded-[11px] border border-[#d8d8d8] bg-sky p-8 transition-transform duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_rgba(0,0,0,0.18)] lg:min-h-[383px]"
+                    className="group flex h-full min-h-[300px] flex-col items-start gap-6 rounded-[11px] border border-[#d8d8d8] bg-sky p-8 transition-transform duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_rgba(0,0,0,0.18)] lg:min-h-[383px]"
                     href={service.href}
                   >
                     <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-sky">
@@ -122,7 +125,7 @@ export const ServicesSection = (): JSX.Element => {
                     <p className="font-general text-[16px] font-normal leading-6 text-ink">
                       {service.description}
                     </p>
-                    <span className="mt-auto inline-flex items-center gap-1 font-general text-[16px] font-medium leading-6 text-ink">
+                    <span className="inline-flex items-center gap-1 font-general text-[16px] font-medium leading-6 text-ink">
                       Learn More
                       <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
                         →

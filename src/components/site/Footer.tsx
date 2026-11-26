@@ -100,8 +100,10 @@ export const SocialLinks = ({ className = "" }: { className?: string }) => (
 export const Footer = (): JSX.Element => {
   return (
     <footer className="relative w-full overflow-hidden bg-ink">
+      {/* Figma places the transparent pattern at its natural 2100x1200 size,
+          starting 195px left of and 48px above the footer edge. */}
       <img
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-90"
+        className="pointer-events-none absolute -left-[195px] -top-[48px] h-[1200px] w-[2100px] max-w-none select-none"
         alt=""
         aria-hidden="true"
         src="/images/v2/brand-pattern.png"
@@ -111,7 +113,7 @@ export const Footer = (): JSX.Element => {
         <div className="mx-auto flex w-full max-w-[1176px] flex-col xl:min-h-[683px]">
           <div className="hidden h-px w-full bg-[#2a3839] xl:block" />
 
-          <div className="flex w-full items-start border-b border-[#a4a9a9]/60 pb-6 md:pb-8 xl:mt-[77px] xl:border-none xl:pb-0">
+          <div className="flex w-full items-start border-b border-[#a4a9a9]/60 pb-6 md:pb-8 xl:mt-[88px] xl:border-none xl:pb-0">
             <img
               className="h-[62px] w-auto max-w-full md:h-[80px] xl:h-[123px]"
               alt="Smotiva"

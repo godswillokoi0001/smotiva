@@ -11,8 +11,8 @@ const cards = [
 export const CaseStudiesSection = (): JSX.Element => {
   return (
     <section className="relative w-full bg-cream py-14 lg:py-[72px]">
-      <div className="mx-auto flex w-full max-w-[1280px] flex-col items-center px-5 md:px-8">
-        <Stagger className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2">
+      <div className="mx-auto flex w-full max-w-[1280px] flex-col items-center px-5 md:px-8 lg:px-[10px]">
+        <Stagger className="grid w-full grid-cols-1 gap-5 py-0 sm:grid-cols-2 lg:gap-x-[32px] lg:gap-y-[20px] lg:py-[10px]">
           {cards.map((card) => (
             <StaggerItem key={card.src}>
               <Link
@@ -30,7 +30,7 @@ export const CaseStudiesSection = (): JSX.Element => {
           ))}
         </Stagger>
 
-        <Reveal delay={0.1} className="mt-12 flex w-full flex-col items-center gap-4 lg:mt-[55px]">
+        <Reveal delay={0.1} className="mt-12 flex w-full flex-col items-center gap-4 lg:mt-[48px] lg:gap-[28px]">
           <p className="font-lufga text-[20px] font-medium leading-8 text-ink lg:text-[24px] lg:leading-[32px]">
             Featured project: Rayto Prolog
           </p>

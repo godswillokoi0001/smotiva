@@ -65,15 +65,18 @@ export const WhySmotivaSection = (): JSX.Element => {
               <Brush size={188} className="w-[126px] lg:w-[188px]" />
             </span>
           </h2>
-          <p className="mt-6 max-w-[556px] font-general text-base font-normal leading-7 text-ink lg:text-[20px] lg:leading-[30px]">
+          <p className="mt-6 max-w-[556px] font-general text-base font-normal leading-7 text-ink lg:mt-[32px] lg:text-[20px] lg:leading-[30px]">
             We go beyond individual services to bring clarity, strategy, and
             consistency to every part of your brand’s digital presence.
           </p>
         </Reveal>
 
-        <div ref={parallax} className="relative mt-12 w-full max-w-[1500px] lg:mt-[80px]">
-          <div className="rounded-[32px] bg-ink px-5 py-8 md:px-10 lg:rounded-[48px] lg:px-[42px] lg:py-[28px]">
-            <Stagger className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-[24px]">
+        <div
+          ref={parallax}
+          className="relative mt-12 w-full max-w-[1500px] lg:mt-[96px] lg:w-[1500px] lg:max-w-none lg:shrink-0"
+        >
+          <div className="rounded-[32px] bg-ink px-5 py-8 md:px-10 lg:flex lg:h-[406px] lg:flex-col lg:justify-center lg:rounded-[48px] lg:px-[42px] lg:py-[38px]">
+            <Stagger className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:mx-auto lg:max-w-[1112px] lg:grid-cols-4 lg:gap-[24px]">
               {reasons.map((reason) => (
                 <StaggerItem key={reason.title}>
                   <article className="flex h-full min-h-[300px] flex-col gap-6 rounded-[11px] border border-[#d8d8d8] bg-ink p-6 transition-colors duration-300 hover:border-azure/70 lg:min-h-[330px] lg:p-8">

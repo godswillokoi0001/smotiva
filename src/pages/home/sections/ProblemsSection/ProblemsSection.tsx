@@ -29,7 +29,7 @@ export const ProblemsSection = (): JSX.Element => {
         />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 py-12 md:px-8 lg:py-[58px]">
+      <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 py-12 md:px-8 lg:max-w-[1120px] lg:px-0 lg:py-[58px]">
         <div className="grid w-full grid-cols-1 gap-8 lg:grid-cols-[450px_minmax(0,500px)] lg:justify-between lg:gap-10">
           <div className="relative">
             <Reveal>
@@ -40,7 +40,7 @@ export const ProblemsSection = (): JSX.Element => {
                 Does any of this sound familiar?
               </h2>
             </Reveal>
-            <BrushArrow className="absolute left-[88%] top-2 hidden w-[130px] lg:block" />
+            <BrushArrow className="absolute left-[88%] top-[17px] hidden w-[130px] lg:block" />
           </div>
           <Reveal delay={0.1} className="flex flex-col gap-6 text-sm font-medium leading-6 text-ink md:text-base md:leading-7 lg:gap-[30px] lg:text-[18px] lg:leading-[30px]">
             {copy.map((paragraph) => (

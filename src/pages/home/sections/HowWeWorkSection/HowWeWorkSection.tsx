@@ -82,16 +82,16 @@ export const HowWeWorkSection = (): JSX.Element => {
           <h2 className="font-lufga text-[32px] font-semibold leading-10 text-cream lg:text-[48px] lg:leading-[56px]">
             How we work
           </h2>
-          <p className="mt-3 font-general text-base font-normal leading-7 text-sky lg:text-[18px] lg:leading-[30px]">
+          <p className="mt-3 font-general text-base font-normal leading-7 text-sky lg:mt-[8px] lg:text-[18px] lg:leading-[30px]">
             Understand. Direct. Connect. Execute.
           </p>
         </Reveal>
 
-        <div className="relative mt-14 w-full lg:mt-[54px]">
-          <div className="absolute left-[45px] top-6 hidden h-px w-[calc(100%-90px)] bg-cream/25 lg:block" />
+        <div className="relative mt-14 w-full lg:mt-[32px] lg:min-h-[240px] lg:pt-4">
+          <div className="absolute left-[45px] top-6 hidden h-px w-[calc(100%-90px)] bg-cream/25 lg:top-10 lg:block" />
           <div
             ref={lineRef}
-            className="absolute left-[45px] top-6 hidden h-px w-[calc(100%-90px)] bg-cream lg:block"
+            className="absolute left-[45px] top-6 hidden h-px w-[calc(100%-90px)] bg-cream lg:top-10 lg:block"
           />
           <Stagger className="grid w-full grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-[32px]">
             {steps.map((step) => (
@@ -99,10 +99,10 @@ export const HowWeWorkSection = (): JSX.Element => {
                 <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-ink font-lufga text-[20px] font-semibold leading-10 text-white ring-1 ring-cream/30">
                   {step.number}
                 </span>
-                <h3 className="mt-6 font-lufga text-[20px] font-semibold leading-8 text-cream">
+                <h3 className="mt-6 font-lufga text-[20px] font-semibold leading-8 text-cream lg:mt-3">
                   {step.title}
                 </h3>
-                <p className="mt-3 font-general text-base font-normal leading-6 text-sky">
+                <p className="mt-3 font-general text-base font-normal leading-6 text-sky lg:mt-4">
                   {step.description}
                 </p>
               </StaggerItem>
@@ -111,7 +111,7 @@ export const HowWeWorkSection = (): JSX.Element => {
         </div>
 
         <Reveal delay={0.15}>
-          <p className="mt-14 max-w-[556px] text-center font-general text-base font-normal leading-7 text-sky lg:mt-[52px] lg:text-[18px] lg:leading-[30px]">
+          <p className="mt-14 max-w-[556px] text-center font-general text-base font-normal leading-7 text-sky lg:mt-[32px] lg:text-[18px] lg:leading-[30px]">
             The process may vary depending on the project, but the aim stays the
             same: work that has a clear purpose.
           </p>

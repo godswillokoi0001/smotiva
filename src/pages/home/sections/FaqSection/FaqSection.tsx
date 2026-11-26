@@ -54,7 +54,9 @@ const FaqItem = ({
       type="button"
       onClick={onToggle}
       aria-expanded={open}
-      className="group flex w-full items-center justify-between gap-6 py-6 text-left"
+      className={`group flex w-full items-center justify-between gap-6 text-left ${
+        open ? "pb-0 pt-6 lg:pt-[30px]" : "py-6 lg:py-[29.5px]"
+      }`}
     >
       <span className="font-general text-[17px] font-semibold leading-7 text-ink lg:text-[18px] lg:leading-[27px]">
         {item.question}
@@ -83,7 +85,7 @@ const FaqItem = ({
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           className="overflow-hidden"
         >
-          <p className="pb-6 pr-16 font-general text-[16px] font-normal leading-6 text-brand">
+          <p className="pb-6 pr-16 font-general text-[16px] font-normal leading-6 text-brand lg:pb-[29px] lg:pt-[6px]">
             {item.answer}
           </p>
         </motion.div>
@@ -97,12 +99,12 @@ export const FaqSection = (): JSX.Element => {
 
   return (
     <section className="relative w-full bg-cream py-16 lg:py-[80px]">
-      <div className="mx-auto flex w-full max-w-[1280px] flex-col items-center px-5 md:px-8">
+      <div className="mx-auto flex w-full max-w-[1280px] flex-col items-center px-5 md:px-8 lg:px-0">
         <Reveal className="flex flex-col items-center text-center">
           <h2 className="font-lufga text-[32px] font-semibold leading-10 text-ink lg:text-[38px] lg:leading-[57px]">
             Frequently Asked Questions
           </h2>
-          <p className="mt-4 max-w-[980px] font-general text-base font-normal leading-7 text-ink lg:text-[18px] lg:leading-[27px]">
+          <p className="mt-4 max-w-[980px] font-general text-base font-normal leading-7 text-ink lg:mt-[14px] lg:text-[18px] lg:leading-[27px]">
             Got questions? We&apos;ve got answers. Check out our frequently asked
             questions section to find valuable insights into our processes,
             pricing, and more. Transparency is at the core of our client
@@ -110,7 +112,7 @@ export const FaqSection = (): JSX.Element => {
           </p>
         </Reveal>
 
-        <div className="mt-12 grid w-full grid-cols-1 gap-x-[94px] lg:grid-cols-2 lg:border-t lg:border-ink">
+        <div className="mt-12 grid w-full grid-cols-1 gap-x-[94px] lg:mt-[86px] lg:grid-cols-2">
           {[faqs.slice(0, 4), faqs.slice(4)].map((column, columnIndex) => (
             <div key={columnIndex} className="w-full">
               {column.map((item, index) => {

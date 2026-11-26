@@ -21,7 +21,7 @@ export const AboutSection = (): JSX.Element => {
         />
       </div>
 
-      <div className="relative z-10 mx-auto grid w-full max-w-[1156px] grid-cols-1 items-center gap-12 px-5 py-16 md:px-8 lg:grid-cols-[500px_minmax(0,570px)] lg:justify-between lg:gap-[86px] lg:py-[96px]">
+      <div className="relative z-10 mx-auto grid w-full max-w-[1156px] grid-cols-1 items-center gap-12 px-5 py-16 md:px-8 lg:grid-cols-[500px_minmax(0,570px)] lg:px-0 lg:justify-between lg:gap-[86px] lg:py-[75px]">
         <div className="flex w-full max-w-[500px] flex-col items-start">
           <Reveal>
             <h2 className="font-lufga text-[32px] font-semibold leading-10 text-cream lg:text-[48px] lg:leading-[56px]">
@@ -30,7 +30,7 @@ export const AboutSection = (): JSX.Element => {
           </Reveal>
 
           <Reveal delay={0.08}>
-            <h3 className="relative mt-4 max-w-[366px] font-lufga text-xl font-medium leading-8 text-cream lg:mt-6 lg:text-[24px] lg:leading-[32px]">
+            <h3 className="relative mt-4 max-w-[366px] font-lufga text-xl font-medium leading-8 text-cream lg:mt-[48px] lg:text-[24px] lg:leading-[32px]">
               A digital agency that looks beyond the{" "}
               <span className="relative inline-block">
                 design.
@@ -40,7 +40,7 @@ export const AboutSection = (): JSX.Element => {
           </Reveal>
 
           <Reveal delay={0.14}>
-            <p className="mt-6 max-w-[500px] font-general text-base font-normal leading-[30px] text-sky lg:mt-8 lg:text-[18px] lg:leading-[30px]">
+            <p className="mt-6 max-w-[500px] font-general text-base font-normal leading-[30px] text-sky lg:mt-[48px] lg:text-[18px] lg:leading-[30px]">
               <span className="font-semibold text-cream">Smotiva Digital Ltd</span>{" "}
               is a digital agency helping businesses strengthen their brands,
               improve their online presence and connect with more customers
@@ -55,7 +55,7 @@ export const AboutSection = (): JSX.Element => {
 
           <Reveal delay={0.2}>
             <Link
-              className="mt-8 inline-flex h-[59px] w-fit items-center justify-center rounded-xl border-[1.5px] border-cream px-7 font-general text-base font-medium leading-6 text-cream transition-colors duration-300 hover:bg-cream hover:text-ink"
+              className="mt-8 inline-flex h-[59px] w-fit items-center justify-center rounded-xl border-[1.5px] border-cream px-7 lg:mt-[48px] font-general text-base font-medium leading-6 text-cream transition-colors duration-300 hover:bg-cream hover:text-ink"
               href="/about"
             >
               Get to Know Smotiva→
@@ -66,7 +66,7 @@ export const AboutSection = (): JSX.Element => {
         <Reveal delay={0.12} className="w-full">
           <div className="relative w-full overflow-hidden rounded-[24px] lg:h-[464px] lg:rounded-[32px]">
             <img
-              className="h-full w-full object-cover lg:absolute lg:left-[-1.75%] lg:top-[-18.97%] lg:h-[110.34%] lg:w-[120.35%] lg:max-w-none"
+              className="h-full w-full object-cover lg:absolute lg:left-[-1.75%] lg:top-[-7.97%] lg:h-[110.34%] lg:w-[120.35%] lg:max-w-none"
               src="/images/v2/meet-smotiva.jpg"
               alt="Illustration of the Smotiva team talking through a project"
             />

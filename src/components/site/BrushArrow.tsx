@@ -1,11 +1,12 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { cn } from "../../lib/utils";
 
 /**
- * The hand-drawn arrow Figma pairs with "Does any of this sound familiar?".
- * It is a 130x79 #061026 stroke exported from the design file, nudged in a
- * slow loop so it reads as a live annotation.
+ * The hand-drawn arrow Figma pairs with "Does any of this sound familiar?"
+ * (layer "Blinking brush arrow"). It draws itself on, then keeps a slow bob with
+ * the occasional blink so it reads as a live annotation.
  */
 export const BrushArrow = ({ className }: { className?: string }): JSX.Element => {
   const ref = useRef<HTMLImageElement | null>(null);
@@ -13,20 +14,45 @@ export const BrushArrow = ({ className }: { className?: string }): JSX.Element =
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const tween = gsap.to(element, {
-      y: -8,
-      x: 4,
-      rotation: 2.5,
-      duration: 1.6,
-      ease: "sine.inOut",
-      yoyo: true,
-      repeat: -1,
-      transformOrigin: "30% 80%",
-    });
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const hidden = "inset(-20% 100% -20% -8%)";
+    const shown = "inset(-20% -20% -20% -8%)";
+
+    // Drawn by scroll position, so it draws and un-draws with the page.
+    const draw = gsap.fromTo(
+      element,
+      { clipPath: hidden },
+      {
+        clipPath: shown,
+        ease: "none",
+        scrollTrigger: {
+          trigger: element,
+          start: "top bottom-=20",
+          end: "top 66%",
+          scrub: reduce ? 0.2 : 0.4,
+        },
+      },
+    );
+
+    const loop = gsap
+      .timeline({ repeat: -1, yoyo: true, defaults: { ease: "sine.inOut" } })
+      .to(element, { y: -7, x: 3, rotation: 2, duration: 1.7 })
+      .to(
+        element,
+        {
+          keyframes: [{ opacity: 1 }, { opacity: 0.15, duration: 0.14 }, { opacity: 1, duration: 0.14 }],
+          duration: 0.28,
+          ease: "power2.inOut",
+        },
+        "+=1.5",
+      );
+
     return () => {
-      tween.kill();
+      draw.scrollTrigger?.kill();
+      draw.kill();
+      loop.kill();
+      gsap.killTweensOf(element);
     };
   }, []);
 

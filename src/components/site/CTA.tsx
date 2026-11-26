@@ -30,7 +30,7 @@ export const CTA = ({
         className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/50 to-ink/80"
       />
 
-      <div className="relative z-10 flex max-w-[708px] flex-col items-center px-5 py-12 text-white">
+      <div className="relative z-10 flex max-w-[708px] flex-col items-center px-5 py-12 text-white lg:-mt-[20px]">
         <Reveal>
           <h2 className="font-lufga text-[32px] font-medium leading-[44px] md:text-[44px] md:leading-[56px] lg:text-[56px] lg:leading-[72px]">
             {heading.includes("understand") ? (
@@ -51,7 +51,7 @@ export const CTA = ({
             {body}
           </p>
         </Reveal>
-        <Reveal delay={0.18} className="mt-10 flex w-full flex-col items-center gap-4 md:flex-row md:justify-center md:gap-8">
+        <Reveal delay={0.18} className="mt-10 flex w-full flex-col items-center gap-4 md:flex-row md:justify-center md:gap-8 lg:mt-[58px]">
           <Link
             className="inline-flex h-[60px] w-full items-center justify-center rounded-xl bg-coral px-7 font-lufga text-base font-semibold leading-7 text-white transition-transform duration-300 hover:-translate-y-0.5 md:w-[285px]"
             href={contactHref}
