@@ -28,7 +28,7 @@ export const Navbar = (): JSX.Element => {
           <img
             className="h-5 w-auto md:h-[30px] xl:h-[37px]"
             alt="Smotiva"
-            src="/images/smotiva-logo-dark.png"
+            src="/images/v2/logo-primary.png"
           />
         </Link>
 

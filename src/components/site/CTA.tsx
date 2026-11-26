@@ -1,65 +1,71 @@
 import { Brush } from "./Brush";
-import { contactHref } from "../../lib/navigation";
-import { captureCtaClick } from "../../lib/posthog";
+import { Reveal } from "./anim";
 import { Link } from "../../lib/router";
+import { contactHref } from "../../lib/navigation";
 
-export const CTA = (): JSX.Element => {
-  return (
-    <section
-      id="contact"
-      className="flex w-full justify-center bg-cream px-5 pb-16 pt-6 md:px-8 md:py-[72px] lg:px-12"
-    >
-      <div className="relative mx-auto w-full max-w-[1356px] overflow-hidden rounded-[48px]">
-        <img
-          className="absolute inset-0 h-full w-full object-cover"
-          src="/images/cta-bg.jpg"
-          alt="Illustration of a team planning a brand and website project"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[#061026]/45"
-        />
-
-        <div className="relative z-10 flex flex-col items-center justify-center gap-12 px-5 py-12 md:px-12 md:py-20">
-          <div className="flex w-full max-w-[708px] flex-col items-center justify-center gap-6">
-            <h2 className="relative w-full max-w-[270px] text-center font-lufga text-[32px] font-medium leading-10 text-white md:max-w-[620px] md:text-[44px] md:leading-[56px] lg:max-w-[688px] lg:text-[52px] lg:leading-[64px] xl:text-[56px] xl:leading-[72px]">
-              Let&apos;s make your business easier to{" "}
-              <span className="relative inline-block">
-                understand.
-                <Brush className="hidden w-[220px] lg:block xl:w-[289px]" size="lg" />
-              </span>
-            </h2>
-            <p className="w-full max-w-[270px] text-center font-general text-lg font-normal leading-[27px] text-white md:max-w-[570px]">
-              You&apos;ve put work into building your business. Let&apos;s make
-              sure people can see its value, find what they need and know how to
-              reach you.
-              <br />
-              Tell us what you&apos;re working toward, and let&apos;s figure out
-              how your brand, website or digital presence can better support it.
-            </p>
-          </div>
-
-          <div className="flex w-full flex-col items-center justify-center gap-8 py-0 md:flex-row md:items-start">
-            <Link
-              className="inline-flex h-[60px] w-[170px] items-center justify-center rounded-xl bg-coral px-4 font-lufga text-base font-semibold leading-7 text-white shadow-effect-shadow-small transition-colors hover:bg-coral/90 md:w-[285px]"
-              href={contactHref}
-              onClick={() => captureCtaClick("request_quote", "cta")}
-            >
-              <span className="md:hidden">Request Quote</span>
-              <span className="hidden md:inline">
-                Let&apos;s Talk About Your Business
-              </span>
-            </Link>
-            <Link
-              className="inline-flex h-[63px] w-[200px] items-center justify-center rounded-xl border-[1.5px] border-white px-7 font-lufga text-base font-semibold leading-7 text-white shadow-effect-shadow-small transition-colors hover:bg-white/10"
-              href={contactHref}
-              onClick={() => captureCtaClick("contact_team", "cta")}
-            >
-              Contact Our Team
-            </Link>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+type CTAProps = {
+  heading?: string;
+  body?: string;
 };
+
+/**
+ * The closing call to action used across the site: a 1356x599 rounded card over
+ * the warehouse photo, darkened the way Figma's image fill is (-1 exposure).
+ */
+export const CTA = ({
+  heading = "Let’s make your business easier to understand.",
+  body = "You’ve put work into building your business. Let’s make sure people can see its value, find what they need and know how to reach you. Tell us what you’re working toward, and let’s figure out how your brand, website or digital presence can better support it.",
+}: CTAProps): JSX.Element => (
+  <section className="flex w-full justify-center bg-cream px-3 py-6 md:px-8 lg:px-[42px] lg:py-[72px]">
+    <div className="relative flex min-h-[420px] w-full max-w-[1356px] items-center justify-center overflow-hidden rounded-[32px] bg-ink text-center lg:h-[599px] lg:rounded-[48px]">
+      <img
+        className="absolute left-0 top-0 h-full w-full max-w-none object-cover opacity-90 lg:left-[-1.33%] lg:top-[-0.83%] lg:h-[137.56%] lg:w-[108.85%]"
+        src="/images/v2/cta-warehouse.jpg"
+        alt=""
+        aria-hidden="true"
+        style={{ filter: "brightness(0.5) contrast(0.9)" }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/50 to-ink/80"
+      />
+
+      <div className="relative z-10 flex max-w-[708px] flex-col items-center px-5 py-12 text-white">
+        <Reveal>
+          <h2 className="font-lufga text-[32px] font-medium leading-[44px] md:text-[44px] md:leading-[56px] lg:text-[56px] lg:leading-[72px]">
+            {heading.includes("understand") ? (
+              <>
+                Let’s make your business easier to{" "}
+                <span className="relative inline-block">
+                  understand.
+                  <Brush size={289} className="w-[200px] lg:w-[289px]" />
+                </span>
+              </>
+            ) : (
+              heading
+            )}
+          </h2>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <p className="mt-6 max-w-[570px] font-general text-base font-normal leading-7 text-white/90 lg:text-[18px] lg:leading-[27px]">
+            {body}
+          </p>
+        </Reveal>
+        <Reveal delay={0.18} className="mt-10 flex w-full flex-col items-center gap-4 md:flex-row md:justify-center md:gap-8">
+          <Link
+            className="inline-flex h-[60px] w-full items-center justify-center rounded-xl bg-coral px-7 font-lufga text-base font-semibold leading-7 text-white transition-transform duration-300 hover:-translate-y-0.5 md:w-[285px]"
+            href={contactHref}
+          >
+            Let’s Talk About Your Business
+          </Link>
+          <Link
+            className="inline-flex h-[63px] w-full items-center justify-center rounded-xl border-[1.5px] border-white px-7 font-lufga text-base font-semibold leading-7 text-white transition-colors duration-300 hover:bg-white hover:text-ink md:w-[200px]"
+            href={contactHref}
+          >
+            Contact Our Team
+          </Link>
+        </Reveal>
+      </div>
+    </div>
+  </section>
+);

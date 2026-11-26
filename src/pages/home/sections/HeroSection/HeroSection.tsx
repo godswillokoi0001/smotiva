@@ -1,85 +1,126 @@
-import { Button } from '../../../../components/ui/button';
-import { Brush } from '../../../../components/site/Brush';
-import { HeroScrim } from '../../../../components/site/HeroScrim';
+import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { Link } from "../../../../lib/router";
+import { contactHref } from "../../../../lib/navigation";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+const headline = ["Get", "discovered", "by", "the", "people", "who", "matter", "most."];
 
 export const HeroSection = (): JSX.Element => {
+  const photoRef = useRef<HTMLImageElement | null>(null);
+  const ringRef = useRef<HTMLImageElement | null>(null);
+  const reduce = useReducedMotion();
+
+  useEffect(() => {
+    if (reduce) return;
+    const photo = photoRef.current;
+    const ring = ringRef.current;
+
+    const zoom = photo
+      ? gsap.fromTo(
+          photo,
+          { scale: 1.12 },
+          { scale: 1, duration: 2.4, ease: "power3.out" },
+        )
+      : undefined;
+    const spin = ring
+      ? gsap.to(ring, { rotation: 360, duration: 40, repeat: -1, ease: "none" })
+      : undefined;
+
+    return () => {
+      zoom?.kill();
+      spin?.kill();
+    };
+  }, [reduce]);
+
   return (
-    <section className="w-full bg-cream lg:pb-12 lg:pt-0">
+    <section className="w-full bg-cream lg:pb-0">
       <div className="mx-auto w-full max-w-[1440px] lg:px-12">
-        <div className="relative mx-auto w-full max-w-[1344px] overflow-hidden bg-ink lg:flex lg:min-h-[720px] lg:flex-col lg:justify-end lg:rounded-[48px] xl:min-h-[1038px]">
-          {/* 390px frame: the photo runs edge to edge behind the copy. */}
+        <div className="relative mx-auto flex w-full max-w-[1344px] flex-col overflow-hidden bg-ink lg:h-[1104px] lg:rounded-[48px]">
           <img
             className="absolute left-[-20.77%] top-[-23.94%] h-[87.53%] w-[131.79%] max-w-none object-cover lg:hidden"
             alt=""
             aria-hidden="true"
-            src="/images/hero-home.jpg"
+            src="/images/v2/hero-mobile.jpg"
           />
           <img
-            className="absolute left-0 top-0 hidden h-full w-full max-w-none object-cover lg:block xl:left-[-25.52%] xl:top-[-84.1%] xl:h-[231.21%] xl:w-[133.33%]"
-            alt="Business professionals examining information together"
-            src="/images/hero-home.jpg"
+            ref={photoRef}
+            className="absolute left-[-9.23%] top-[-35.69%] hidden h-[191.85%] w-[117.71%] max-w-none object-cover lg:block"
+            alt="Business professionals reviewing work together"
+            src="/images/v2/hero-desktop.jpg"
           />
-          <HeroScrim
-            top="-40.37%"
-            height="168.69%"
-            mobile={{
-              left: "-201.79%",
-              top: "-134.06%",
-              width: "625.38%",
-              height: "245.53%",
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-[-201.79%] top-[-134.06%] z-[1] h-[245.53%] w-[625.38%] rotate-[-3.13deg] lg:left-[0.15%] lg:top-[-30.89%] lg:h-[158.6%] lg:w-[104.84%]"
+            style={{
+              background:
+                "linear-gradient(180.2deg, rgba(2,5,13,0.17) 0%, #061026 84%)",
             }}
           />
+
           <img
+            ref={ringRef}
             aria-hidden="true"
             alt=""
-            className="pointer-events-none absolute left-[67.95%] top-[18%] w-[77px] select-none lg:hidden"
-            src="/images/hero-badge.png"
+            className="pointer-events-none absolute left-[67.95%] top-[18%] w-[77px] select-none lg:left-[80.36%] lg:top-[64.4%] lg:w-[168px]"
+            src="/images/v2/badge.png"
           />
 
-          <div className="relative z-10 flex w-full flex-col items-start gap-0 px-10 pb-[177px] pt-[341px] text-left lg:gap-8 lg:px-16 lg:pb-20 lg:pt-0 xl:px-[124px] xl:pb-[110px]">
-            <h1 className="relative w-full max-w-[310px] font-lufga text-[32px] font-medium leading-[43px] tracking-[-0.05em] text-cream md:max-w-[620px] md:text-[44px] md:leading-[54px] lg:max-w-[760px] lg:text-[52px] lg:leading-[62px] xl:max-w-[941px] xl:text-[64px] xl:leading-[72px]">
-              Let&apos;s help the right people find your business and make it{" "}
-              <span className="relative inline-block">
-                easier
-                <Brush className="hidden w-[150px] lg:block xl:w-[181px]" size="md" />
-              </span>{" "}
-              for them to{" "}
-              <span className="relative inline-block">
-                reach you.
-                <Brush className="w-[82px] lg:hidden" size="sm" />
-                <Brush className="hidden w-[150px] md:w-[160px] lg:block xl:w-[170px]" size="md" />
-              </span>
-            </h1>
+          <div className="relative z-10 flex w-full flex-col items-start px-10 pb-[120px] pt-[341px] text-left lg:px-[172px] lg:pb-[15px] lg:pt-[438px]">
+            <motion.h1
+              className="max-w-[895px] font-lufga text-[32px] font-medium leading-[43px] tracking-[-0.05em] text-cream md:text-[64px] md:leading-[76px] lg:text-[96px] lg:leading-[108px]"
+              initial="hidden"
+              animate="show"
+              variants={{ show: { transition: { staggerChildren: 0.055 } } }}
+            >
+              {headline.map((word) => (
+                <motion.span
+                  key={word}
+                  className="inline-block"
+                  variants={{
+                    hidden: { opacity: 0, y: 38, rotate: 2 },
+                    show: { opacity: 1, y: 0, rotate: 0, transition: { duration: 0.85, ease: EASE } },
+                  }}
+                >
+                  {word}&nbsp;
+                </motion.span>
+              ))}
+            </motion.h1>
 
-            <p className="mt-[119px] w-full max-w-[250px] font-general text-base font-medium leading-7 text-cream md:max-w-[560px] lg:mt-0 lg:max-w-[525px] lg:text-[17px] lg:leading-[28px] xl:text-lg xl:leading-[30px]">
+            <motion.p
+              className="mt-6 max-w-[647px] font-general text-base font-medium leading-7 text-cream md:text-[18px] md:leading-[30px] lg:mt-[40px]"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.65, duration: 0.8, ease: EASE }}
+            >
               You&apos;ve built something valuable. Smotiva aligns your branding,
               website, and content to communicate your value clearly, strengthen
               your online presence, and make it easier for potential customers
               to connect with your business.
-            </p>
+            </motion.p>
 
-            <div className="mt-[68px] flex w-full flex-col items-stretch gap-8 lg:mt-0 lg:flex-row lg:items-start lg:gap-12">
-              <Button
-                type="button"
-                className="h-[60px] w-full rounded-xl bg-coral px-7 font-lufga text-base font-semibold leading-7 text-white shadow-effect-shadow-small hover:bg-coral/90 lg:max-w-[285px]"
+            <motion.div
+              className="mt-10 flex w-full flex-col items-stretch gap-4 md:flex-row md:items-start md:gap-12 lg:mt-[37px]"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.8, duration: 0.8, ease: EASE }}
+            >
+              <Link
+                className="inline-flex h-[60px] w-full items-center justify-center rounded-xl bg-coral px-7 font-lufga text-base font-semibold leading-7 text-white shadow-effect-shadow-small transition-transform duration-300 hover:-translate-y-0.5 hover:bg-coral/90 md:w-[285px]"
+                href={contactHref}
               >
                 Let&apos;s Talk About Your Business
-              </Button>
-              <Button
-                type="button"
-                className="inline-flex h-[63px] w-full rounded-xl border-[1.5px] border-cream bg-transparent px-7 font-lufga text-base font-semibold leading-7 text-cream shadow-effect-shadow-small hover:bg-cream/10 hover:text-cream lg:w-auto"
+              </Link>
+              <Link
+                className="inline-flex h-[63px] w-full items-center justify-center rounded-xl border-[1.5px] border-cream px-7 font-lufga text-base font-semibold leading-7 text-cream transition-colors duration-300 hover:bg-cream hover:text-ink md:w-[192px]"
+                href="/case-studies"
               >
                 Explore Our Work
-              </Button>
-            </div>
+              </Link>
+            </motion.div>
           </div>
-
-          <img
-            aria-hidden="true"
-            alt=""
-            className="pointer-events-none absolute bottom-[149px] right-[144px] z-10 hidden w-[168px] select-none lg:block"
-            src="/images/hero-badge.png"
-          />
         </div>
       </div>
     </section>

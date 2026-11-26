@@ -9,6 +9,10 @@ module.exports = {
     extend: {
       colors: {
         cream: "#fffdf0",
+        ivory: "#fffaef",
+        azure: "#407ffe",
+        navy: "#02305f",
+        "navy-deep": "#03203e",
         ink: "#061026",
         brand: "#0053fa",
         sky: "#dbe7ff",

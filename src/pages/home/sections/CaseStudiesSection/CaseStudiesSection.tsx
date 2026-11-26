@@ -1,65 +1,46 @@
+import { Reveal, Stagger, StaggerItem } from "../../../../components/site/anim";
 import { Link } from "../../../../lib/router";
 
-const projectImages = [
-  {
-    alt: "Rayto Prolog packaging mockup",
-    src: "/images/rayto/gallery-6.jpg",
-    imageClass: "left-[-4.23%] top-0 h-full w-[108.47%]",
-    cardClass: "bg-sky",
-  },
-  {
-    alt: "Rayto Prolog branded collateral mockup",
-    src: "/images/rayto/brand-3.jpg",
-    imageClass: "left-[-5.54%] top-[-1.08%] h-[102.37%] w-[111.07%]",
-    cardClass: "bg-cream",
-  },
-  {
-    alt: "Rayto Prolog website mockup",
-    src: "/images/rayto/project.jpg",
-    imageClass: "left-[-6.84%] top-[-2.37%] h-[104.73%] w-[113.68%]",
-    cardClass: "",
-  },
-  {
-    alt: "Rayto Prolog brand application mockup",
-    src: "/images/rayto/brand-1.jpg",
-    imageClass: "left-[-6.84%] top-[-2.37%] h-[104.73%] w-[113.68%]",
-    cardClass: "",
-  },
+const cards = [
+  { src: "/images/v2/case-1.jpg", alt: "Brand and website mockup for a Smotiva client" },
+  { src: "/images/v2/case-2.jpg", alt: "Editorial brand presentation mockup" },
+  { src: "/images/v2/case-3.jpg", alt: "Packaging and print collateral mockup" },
+  { src: "/images/v2/case-4.jpg", alt: "Website design mockup on a laptop" },
 ];
 
 export const CaseStudiesSection = (): JSX.Element => {
   return (
-    <section
-      id="case-studies"
-      className="relative w-full bg-sky pb-10 pt-2 lg:bg-cream lg:py-12"
-    >
-      <div className="mx-auto w-full max-w-[1440px] px-5 md:px-8 lg:px-12">
-        <div className="mx-auto grid w-full max-w-[1280px] grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-x-8 lg:gap-x-[32px] lg:gap-y-[20px] lg:px-[10px] lg:py-[10px]">
-          {projectImages.map((project, index) => (
-            <figure
-              key={index}
-              className={`relative aspect-[614/465] w-full overflow-hidden rounded-[24px] ${project.cardClass}`}
-            >
-              <img
-                className={`absolute max-w-none object-cover ${project.imageClass}`}
-                src={project.src}
-                alt={project.alt}
-              />
-            </figure>
+    <section className="relative w-full bg-cream py-14 lg:py-[72px]">
+      <div className="mx-auto flex w-full max-w-[1280px] flex-col items-center px-5 md:px-8">
+        <Stagger className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2">
+          {cards.map((card) => (
+            <StaggerItem key={card.src}>
+              <Link
+                className="group relative block h-[280px] w-full overflow-hidden rounded-[24px] bg-sky md:h-[380px] lg:h-[465px]"
+                href="/case-studies"
+              >
+                <img
+                  className="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]"
+                  src={card.src}
+                  alt={card.alt}
+                  loading="lazy"
+                />
+              </Link>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
 
-        <div className="mx-auto mt-8 flex w-full flex-col items-center justify-center gap-7 text-center lg:mt-[10px] lg:gap-[28px]">
-          <p className="w-full max-w-[366px] font-lufga text-xl font-medium leading-8 text-ink lg:text-2xl">
+        <Reveal delay={0.1} className="mt-12 flex w-full flex-col items-center gap-4 lg:mt-[55px]">
+          <p className="font-lufga text-[20px] font-medium leading-8 text-ink lg:text-[24px] lg:leading-[32px]">
             Featured project: Rayto Prolog
           </p>
           <Link
-            className="group relative inline-flex h-[59px] w-fit items-center justify-center rounded-xl border-[1.5px] border-ink px-7 font-general text-base font-medium leading-6 text-ink shadow-effect-shadow-small transition-colors hover:bg-ink hover:text-cream"
+            className="inline-flex h-[59px] items-center justify-center rounded-xl border-[1.5px] border-ink px-7 font-general text-base font-medium leading-6 text-ink transition-colors duration-300 hover:bg-ink hover:text-cream"
             href="/case-studies/rayto-prolog"
           >
             View Case Study→
           </Link>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

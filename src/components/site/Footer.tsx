@@ -101,10 +101,10 @@ export const Footer = (): JSX.Element => {
   return (
     <footer className="relative w-full overflow-hidden bg-ink">
       <img
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-90"
         alt=""
         aria-hidden="true"
-        src="/images/Smotiva_brand_pattern_1_TRANSPARENT_solid_white 1.svg"
+        src="/images/v2/brand-pattern.png"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-16 pt-16 md:px-8 lg:px-12 xl:min-h-[773px] xl:px-[132px] xl:pb-0 xl:pt-[70px]">
@@ -115,7 +115,7 @@ export const Footer = (): JSX.Element => {
             <img
               className="h-[62px] w-auto max-w-full md:h-[80px] xl:h-[123px]"
               alt="Smotiva"
-              src="/images/smotiva-logo-light.png"
+              src="/images/v2/logo-light.png"
             />
           </div>
 

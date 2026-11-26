@@ -1,6 +1,10 @@
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Reveal, Stagger, StaggerItem, useParallax } from "../../../../components/site/anim";
 import { SectionBackgroundGraphics } from "../../../../components/site/SectionBackgroundGraphics";
 
-const processSteps = [
+const steps = [
   {
     number: "01",
     title: "Understand",
@@ -28,12 +32,42 @@ const processSteps = [
 ];
 
 export const HowWeWorkSection = (): JSX.Element => {
+  const lineRef = useRef<HTMLDivElement | null>(null);
+  const rings = useParallax<HTMLDivElement>(70);
+
+  useEffect(() => {
+    const line = lineRef.current;
+    if (!line) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    const tween = gsap.fromTo(
+      line,
+      { scaleX: 0 },
+      {
+        scaleX: 1,
+        transformOrigin: "left center",
+        ease: "none",
+        scrollTrigger: {
+          trigger: line,
+          start: "top 85%",
+          end: "bottom 55%",
+          scrub: 0.5,
+        },
+      },
+    );
+    return () => {
+      tween.scrollTrigger?.kill();
+      tween.kill();
+    };
+  }, []);
+
   return (
-    <section className="relative w-full overflow-hidden bg-brand py-12 md:py-20 lg:py-24 xl:py-32">
-      <div className="hidden lg:block">
+    <section className="relative w-full overflow-hidden bg-ink py-16 lg:py-[128px]">
+      <div ref={rings} className="hidden lg:block">
         <SectionBackgroundGraphics
           tone="paleBlue"
-          className="left-[56.736vw] top-[32.431vw]"
+          className="left-[56.736vw] top-[-3.958vw]"
           positions={[
             { left: 198, top: 0 },
             { left: 140, top: 76 },
@@ -43,48 +77,45 @@ export const HowWeWorkSection = (): JSX.Element => {
         />
       </div>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center gap-12 px-5 md:px-8 lg:px-12 xl:gap-8">
-        <header className="flex flex-col items-center justify-center gap-2 text-center">
-          <h2 className="font-lufga text-[32px] font-semibold leading-[56px] text-cream lg:text-[44px] lg:leading-[52px] xl:text-[48px] xl:leading-[56px]">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-col items-center px-5 md:px-8">
+        <Reveal className="flex flex-col items-center text-center">
+          <h2 className="font-lufga text-[32px] font-semibold leading-10 text-cream lg:text-[48px] lg:leading-[56px]">
             How we work
           </h2>
-          <p className="w-full max-w-[556px] font-lufga text-base font-normal leading-[30px] text-sky lg:text-lg">
+          <p className="mt-3 font-general text-base font-normal leading-7 text-sky lg:text-[18px] lg:leading-[30px]">
             Understand. Direct. Connect. Execute.
           </p>
-        </header>
+        </Reveal>
 
-        <div className="relative w-full max-w-[1200px]">
-          <span
-            aria-hidden="true"
-            className="absolute left-[24px] right-[24px] top-[40px] hidden border-t-2 border-cream/30 lg:block"
+        <div className="relative mt-14 w-full lg:mt-[54px]">
+          <div className="absolute left-[45px] top-6 hidden h-px w-[calc(100%-90px)] bg-cream/25 lg:block" />
+          <div
+            ref={lineRef}
+            className="absolute left-[45px] top-6 hidden h-px w-[calc(100%-90px)] bg-cream lg:block"
           />
-          <ol className="relative z-10 grid w-full grid-cols-1 gap-3 lg:grid-cols-4 lg:items-start lg:gap-8">
-            {processSteps.map((step) => (
-              <li
-                key={step.number}
-                className="flex flex-col items-center gap-4 p-2.5 text-center lg:items-start lg:text-left"
-              >
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#407ffe] font-general text-xl font-semibold leading-10 text-white">
+          <Stagger className="grid w-full grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-[32px]">
+            {steps.map((step) => (
+              <StaggerItem key={step.number} className="flex flex-col items-start">
+                <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-ink font-lufga text-[20px] font-semibold leading-10 text-white ring-1 ring-cream/30">
                   {step.number}
                 </span>
-                <h3 className="font-lufga text-base font-semibold leading-8 text-cream lg:text-xl">
+                <h3 className="mt-6 font-lufga text-[20px] font-semibold leading-8 text-cream">
                   {step.title}
                 </h3>
-                <p className="max-w-[310px] font-general text-sm font-normal leading-6 text-sky lg:max-w-none lg:text-base">
+                <p className="mt-3 font-general text-base font-normal leading-6 text-sky">
                   {step.description}
                 </p>
-              </li>
+              </StaggerItem>
             ))}
-          </ol>
+          </Stagger>
         </div>
 
-        <p className="relative z-10 w-full max-w-[556px] text-center font-lufga text-base font-normal leading-[30px] text-sky lg:text-lg">
-          The process may vary depending on the project, but the aim stays the
-          same:{" "}
-          <strong className="font-bold text-cream">
-            work that has a clear purpose.
-          </strong>
-        </p>
+        <Reveal delay={0.15}>
+          <p className="mt-14 max-w-[556px] text-center font-general text-base font-normal leading-7 text-sky lg:mt-[52px] lg:text-[18px] lg:leading-[30px]">
+            The process may vary depending on the project, but the aim stays the
+            same: work that has a clear purpose.
+          </p>
+        </Reveal>
       </div>
     </section>
   );

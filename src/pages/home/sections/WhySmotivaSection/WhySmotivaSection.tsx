@@ -1,97 +1,93 @@
 import { Brush } from "../../../../components/site/Brush";
-import { SectionBackgroundGraphics } from "../../../../components/site/SectionBackgroundGraphics";
+import { Reveal, Stagger, StaggerItem, useParallax } from "../../../../components/site/anim";
 
 const reasons = [
   {
     title: "We start with your business, not just the brief.",
-    description:
-      "A request for a logo, website or social media design may be the starting point. We also want to understand what you need that work to achieve.",
+    body: "A request for a logo, website or social media design may be the starting point. We also want to understand what you need that work to achieve.",
   },
   {
     title: "We look at the bigger picture.",
-    description:
-      "Your brand, website and communication influence how people experience your business. We consider how they fit together instead of treating every deliverable as a separate job.",
+    body: "Your brand, website and communication influence how people experience your business. We consider how they fit together instead of treating every deliverable as a separate job.",
   },
   {
     title: "We explain things clearly.",
-    description:
-      "You shouldn't need to understand design or technology jargon to make decisions about your own business. We keep the conversation practical and straightforward.",
+    body: "You shouldn’t need to understand design or technology jargon to make decisions about your own business. We keep the conversation practical and straightforward.",
   },
   {
     title: "We create with purpose.",
-    description:
-      "Every project should have a reason behind it. We want the work to make sense for your business, your audience and the direction you're heading.",
+    body: "Every project should have a reason behind it. We want the work to make sense for your business, your audience and the direction you’re heading.",
   },
 ];
 
-export const WhySmotivaSection = (): JSX.Element => {
-  return (
-    <section
-      id="who-we-work-with"
-      aria-labelledby="why-work-with-smotiva"
-      className="relative w-full shrink-0 overflow-hidden bg-sky py-[62px] md:py-24"
-    >
-      <SectionBackgroundGraphics
-        tone="blue"
-        className="left-[61.944vw] top-[-4.722vw] hidden lg:block"
-        transform="rotate(2.67deg)"
-        width={1494}
-        height={1521}
-        ringWidth={1201}
-        positions={[
-          { left: 0, top: 90 },
-          { left: 86, top: 131 },
-          { left: 190, top: 181 },
-          { left: 294, top: 230 },
-        ]}
-      />
-      <SectionBackgroundGraphics
-        tone="blue"
-        className="left-[-66.944vw] top-[-10.903vw] hidden lg:block"
-        transform="rotate(0.47deg)"
-        width={1494}
-        height={1521}
-        ringWidth={1201}
-        positions={[
-          { left: 294, top: 90 },
-          { left: 208, top: 131 },
-          { left: 104, top: 181 },
-          { left: 0, top: 230 },
-        ]}
-      />
+const ringPositions = [
+  { left: 198, top: 0 },
+  { left: 140, top: 76 },
+  { left: 70, top: 167 },
+  { left: 0, top: 258 },
+];
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center gap-6 px-5 md:gap-16 md:px-8 lg:gap-24 lg:px-12">
-        <header className="flex flex-col items-center justify-center gap-5 text-center md:gap-8">
-          <h2
-            id="why-work-with-smotiva"
-            className="relative font-lufga text-[32px] font-semibold leading-10 text-ink lg:text-[44px] lg:leading-[52px] xl:text-[48px] xl:leading-[56px]"
-          >
+const RingGroup = ({ className }: { className: string }) => (
+  <div
+    aria-hidden="true"
+    className={`pointer-events-none absolute hidden h-[min(1521px,105.63vw)] w-[min(1494px,103.75vw)] lg:block ${className}`}
+  >
+    {ringPositions.map((ring, index) => (
+      <span
+        key={index}
+        className="absolute rounded-full border border-[#fff3db] bg-azure"
+        style={{
+          width: "80.39%",
+          height: "78.96%",
+          left: `${(ring.left / 1494) * 100}%`,
+          top: `${(ring.top / 1521) * 100}%`,
+          opacity: index === 0 ? 0.18 : 0.2,
+        }}
+      />
+    ))}
+  </div>
+);
+
+export const WhySmotivaSection = (): JSX.Element => {
+  const parallax = useParallax<HTMLDivElement>(40);
+
+  return (
+    <section className="relative w-full overflow-hidden bg-sky py-16 lg:py-[96px]">
+      <RingGroup className="left-[-66.94vw] top-[-9.58vw]" />
+      <RingGroup className="left-[61.94vw] top-[-3.19vw]" />
+
+      <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-col items-center px-5 md:px-8">
+        <Reveal className="flex max-w-[700px] flex-col items-center text-center">
+          <h2 className="relative font-lufga text-[32px] font-semibold leading-10 text-ink lg:text-[48px] lg:leading-[56px]">
             Why work with{" "}
             <span className="relative inline-block">
               Smotiva?
-              <Brush className=" w-[188px]" size="md" />
+              <Brush size={188} className="w-[126px] lg:w-[188px]" />
             </span>
           </h2>
-          <p className="w-full max-w-[556px] text-center font-general text-base font-normal leading-[30px] text-ink lg:text-lg lg:leading-7 xl:text-xl xl:leading-[30px]">
+          <p className="mt-6 max-w-[556px] font-general text-base font-normal leading-7 text-ink lg:text-[20px] lg:leading-[30px]">
             We go beyond individual services to bring clarity, strategy, and
-            consistency to every part of your brand&apos;s digital presence.
+            consistency to every part of your brand’s digital presence.
           </p>
-        </header>
+        </Reveal>
 
-        <div className="grid w-full max-w-[1112px] grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
-          {reasons.map((reason) => (
-            <article
-              key={reason.title}
-              className="mx-auto flex h-full w-full max-w-[260px] flex-col items-start gap-6 rounded-[11px] border border-solid border-[#d8d8d8] bg-brand p-8 text-left md:max-w-none lg:h-[330px]"
-            >
-              <h3 className="w-full font-lufga text-xl font-semibold leading-6 text-cream">
-                {reason.title}
-              </h3>
-              <p className="w-full font-general text-base font-normal leading-6 text-sky">
-                {reason.description}
-              </p>
-            </article>
-          ))}
+        <div ref={parallax} className="relative mt-12 w-full max-w-[1500px] lg:mt-[80px]">
+          <div className="rounded-[32px] bg-ink px-5 py-8 md:px-10 lg:rounded-[48px] lg:px-[42px] lg:py-[28px]">
+            <Stagger className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-[24px]">
+              {reasons.map((reason) => (
+                <StaggerItem key={reason.title}>
+                  <article className="flex h-full min-h-[300px] flex-col gap-6 rounded-[11px] border border-[#d8d8d8] bg-ink p-6 transition-colors duration-300 hover:border-azure/70 lg:min-h-[330px] lg:p-8">
+                    <h3 className="font-lufga text-[20px] font-semibold leading-6 text-cream">
+                      {reason.title}
+                    </h3>
+                    <p className="font-general text-base font-normal leading-6 text-sky">
+                      {reason.body}
+                    </p>
+                  </article>
+                </StaggerItem>
+              ))}
+            </Stagger>
+          </div>
         </div>
       </div>
     </section>
