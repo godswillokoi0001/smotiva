@@ -1,5 +1,5 @@
 import { Brush } from "./Brush";
-import { Reveal } from "./anim";
+import { Reveal, TextReveal } from "./anim";
 import { Link } from "../../lib/router";
 import { contactHref } from "../../lib/navigation";
 
@@ -35,8 +35,12 @@ export const CTA = ({
           <h2 className="relative font-lufga text-[32px] font-medium leading-[44px] md:text-[44px] md:leading-[56px] lg:text-[56px] lg:leading-[72px]">
             {heading.includes("understand") ? (
               <>
-                Let’s make your business easier to understand.
-                <Brush size={289} x={318} className="w-[200px] lg:w-[289px]" />
+                <TextReveal text={heading} />
+                <Brush
+                  size={289}
+                  x={318}
+                  className="left-[98px] w-[130px] translate-x-0 lg:w-[289px]"
+                />
               </>
             ) : (
               heading

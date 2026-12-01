@@ -1,5 +1,5 @@
 import { Brush } from "../../../../components/site/Brush";
-import { Reveal } from "../../../../components/site/anim";
+import { Reveal, TextReveal } from "../../../../components/site/anim";
 import { Link } from "../../../../lib/router";
 
 export const AboutSection = (): JSX.Element => {
@@ -9,8 +9,12 @@ export const AboutSection = (): JSX.Element => {
         <div className="order-2 flex w-full max-w-[500px] flex-col items-start md:order-1">
           <Reveal>
             <h2 className="relative font-lufga text-[32px] font-semibold leading-10 text-cream lg:text-[48px] lg:leading-[56px]">
-              Meet Smotiva
-              <Brush size={170} x={140} className="w-[130px] lg:w-[170px]" />
+              <TextReveal text="Meet Smotiva" />
+              <Brush
+                size={170}
+                x={140}
+                className="left-[84px] w-[130px] translate-x-0 lg:w-[170px]"
+              />
             </h2>
           </Reveal>
 

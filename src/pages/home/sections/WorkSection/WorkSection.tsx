@@ -1,5 +1,5 @@
 import { Brush } from "../../../../components/site/Brush";
-import { Reveal } from "../../../../components/site/anim";
+import { Reveal, TextReveal } from "../../../../components/site/anim";
 import { Link } from "../../../../lib/router";
 
 export const WorkSection = (): JSX.Element => {
@@ -8,8 +8,8 @@ export const WorkSection = (): JSX.Element => {
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-10 px-5 py-14 md:px-8 lg:max-w-[1120px] lg:flex-row lg:px-0 lg:items-center lg:justify-between lg:gap-10 lg:py-[59px]">
         <Reveal>
           <h2 className="relative max-w-[450px] font-lufga text-[32px] font-semibold leading-10 text-cream lg:text-[48px] lg:leading-[56px]">
-            Work that brings ideas to life
-            <Brush size={152} x={0} className="w-[110px] lg:w-[152px]" />
+            <TextReveal text="Work that brings ideas to life" />
+            <Brush size={152} x={0} className="hidden w-[110px] md:block lg:w-[152px]" />
           </h2>
         </Reveal>
 

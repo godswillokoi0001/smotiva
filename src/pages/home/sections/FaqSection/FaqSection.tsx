@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
-import { Reveal } from "../../../../components/site/anim";
+import { Reveal, TextReveal } from "../../../../components/site/anim";
 
 const faqs = [
   {
@@ -99,7 +99,7 @@ export const FaqSection = (): JSX.Element => {
       <div className="mx-auto flex w-full max-w-[1280px] flex-col items-center px-5 md:px-8 lg:px-0">
         <Reveal className="flex flex-col items-start text-left md:items-center md:text-center">
           <h2 className="font-lufga text-[32px] font-semibold leading-10 text-ink lg:text-[38px] lg:leading-[57px]">
-            Frequently Asked Questions
+            <TextReveal text="Frequently Asked Questions" />
           </h2>
           <p className="mt-4 max-w-[980px] font-general text-base font-normal leading-7 text-ink lg:mt-[14px] lg:text-[18px] lg:leading-[27px]">
             Got questions? We&apos;ve got answers. Check out our frequently asked

@@ -1,5 +1,11 @@
 import { Brush } from "../../../../components/site/Brush";
-import { Reveal, Stagger, StaggerItem, useParallax } from "../../../../components/site/anim";
+import {
+  Reveal,
+  Stagger,
+  StaggerItem,
+  TextReveal,
+  useParallax,
+} from "../../../../components/site/anim";
 import { Link } from "../../../../lib/router";
 
 const services = [
@@ -88,8 +94,12 @@ export const ServicesSection = (): JSX.Element => {
       <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-col items-center px-5 md:px-8">
         <Reveal className="flex max-w-[625px] flex-col items-start text-left md:items-center md:text-center">
           <h2 className="relative font-lufga text-[32px] font-semibold leading-10 text-ink lg:text-[48px] lg:leading-[56px]">
-            What we can help you with
-            <Brush size={129} x={294} className="w-[86px] lg:w-[129px]" />
+            <TextReveal text="What we can help you with" />
+            <Brush
+              size={129}
+              x={294}
+              className="left-0 w-[86px] translate-x-0 lg:w-[129px]"
+            />
           </h2>
           <p className="mt-6 max-w-[556px] font-general text-base font-normal leading-6 text-ink md:text-[18px] md:leading-[30px] lg:mt-[32px]">
             From branding and web design to content and digital marketing, we

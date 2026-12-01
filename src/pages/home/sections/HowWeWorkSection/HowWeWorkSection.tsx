@@ -1,4 +1,4 @@
-import { Reveal, Stagger, StaggerItem } from "../../../../components/site/anim";
+import { Reveal, Stagger, StaggerItem, TextReveal } from "../../../../components/site/anim";
 
 const steps = [
   {
@@ -33,7 +33,7 @@ export const HowWeWorkSection = (): JSX.Element => {
       <div className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-col items-center px-5 md:px-8 lg:px-0">
         <Reveal className="flex flex-col items-center text-center">
           <h2 className="font-lufga text-[32px] font-semibold leading-10 text-cream lg:text-[48px] lg:leading-[56px]">
-            How we work
+            <TextReveal text="How we work" />
           </h2>
           <p className="mt-3 font-general text-base font-normal leading-7 text-sky lg:mt-[8px] lg:text-[18px] lg:leading-[30px]">
             Understand. Direct. Connect. Execute.

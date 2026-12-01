@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { BackToTop } from "../components/site/BackToTop";
+import { usePageSectionMotion } from "../components/site/anim";
 import { useRouter, type RoutePath } from "../lib/router";
 import { HomePage } from "./HomePage";
 import { AboutPage } from "./AboutPage";
@@ -78,6 +79,30 @@ const setMeta = (selector: string, attribute: string, value: string) => {
   if (element) element.setAttribute(attribute, value);
 };
 
+const AnimatedRoute = ({
+  path,
+  reduce,
+  children,
+}: {
+  path: string;
+  reduce: boolean | null;
+  children: JSX.Element;
+}): JSX.Element => {
+  const pageMotionRef = usePageSectionMotion<HTMLDivElement>(path !== "/", path);
+
+  return (
+    <motion.div
+      ref={pageMotionRef}
+      initial={reduce ? false : { opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={reduce ? undefined : { opacity: 0, y: -4 }}
+      transition={{ duration: reduce ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+};
+
 export const Router = (): JSX.Element => {
   const { path } = useRouter();
   const match = routeTable.find((route) => route.path === path);
@@ -94,15 +119,9 @@ export const Router = (): JSX.Element => {
   return (
     <>
       <AnimatePresence mode="wait">
-        <motion.div
-          key={path}
-          initial={reduce ? false : { opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={reduce ? undefined : { opacity: 0, y: -4 }}
-          transition={{ duration: reduce ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
-        >
+        <AnimatedRoute key={path} path={path} reduce={reduce}>
           {pageContent}
-        </motion.div>
+        </AnimatedRoute>
       </AnimatePresence>
       <BackToTop />
     </>

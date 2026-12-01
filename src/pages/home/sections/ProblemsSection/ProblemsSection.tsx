@@ -1,5 +1,5 @@
 import { BrushArrow } from "../../../../components/site/BrushArrow";
-import { Reveal } from "../../../../components/site/anim";
+import { Reveal, TextReveal } from "../../../../components/site/anim";
 
 const copy = [
   "Your business has grown, but your brand still looks like it did when you started. Your website, social media and other materials don’t feel like they belong to the same business.",
@@ -21,7 +21,7 @@ export const ProblemsSection = (): JSX.Element => {
                 id="familiar-heading"
                 className="max-w-[450px] font-lufga text-[32px] font-semibold leading-10 text-ink lg:text-[48px] lg:leading-[56px]"
               >
-                Does any of this sound familiar?
+                <TextReveal text="Does any of this sound familiar?" />
               </h2>
             </Reveal>
             <BrushArrow className="absolute left-[88%] top-[17px] hidden w-[130px] lg:block" />
