@@ -19,9 +19,9 @@ const faqs = [
       "Yes! We handle both the design and development of websites, from business websites and landing pages to more advanced web applications. We focus on creating websites that look great, work smoothly, and make it easier for your customers to connect with your business.",
   },
   {
-    question: "Who do you work with?",
+    question: "Who can we help?",
     answer:
-      "We work with startups, small businesses, growing brands, established companies, and organisations across different industries. Whether you're just getting started or looking to take your business further, we'd love to work with you.",
+      "We offer our services to startups, small businesses, growing brands, established companies, and organisations across different industries. Whether you're just starting out or looking to take your business further, we're here to help you build, improve, and grow.",
   },
   {
     question: "How much do your services cost?",
