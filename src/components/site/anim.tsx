@@ -1,8 +1,9 @@
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+// Site motion intentionally runs regardless of the reduced-motion preference.
 let registered = false;
 const ensureGsap = () => {
   if (!registered) {
@@ -25,22 +26,21 @@ export const Reveal = ({
   delay?: number;
   y?: number;
 }): JSX.Element => {
-  const reduce = useReducedMotion();
   return (
     <motion.div
       className={className}
       data-motion-reveal=""
-      initial={reduce ? false : "hidden"}
+      initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.18, margin: "0px 0px -72px 0px" }}
       variants={{
-        hidden: reduce ? {} : { opacity: 0, y, scale: 0.99, filter: "blur(6px)" },
+        hidden: { opacity: 0, y, scale: 0.99, filter: "blur(6px)" },
         visible: {
           opacity: 1,
           y: 0,
           scale: 1,
           filter: "blur(0px)",
-          transition: { duration: reduce ? 0 : 0.85, delay: reduce ? 0 : delay, ease: EASE },
+          transition: { duration: 0.85, delay, ease: EASE },
         },
       }}
     >
@@ -67,20 +67,19 @@ export const TextReveal = ({
   text: string;
   delay?: number;
 }): JSX.Element => {
-  const reduce = useReducedMotion();
   const parts = text.split(/(\s+)/);
 
   return (
     <motion.span
-      initial={reduce ? false : "hidden"}
-      whileInView={reduce ? undefined : "visible"}
+      initial="hidden"
+      whileInView="visible"
       viewport={{ once: true, amount: 0.8, margin: "0px 0px -24px 0px" }}
       variants={{
         hidden: {},
         visible: {
           transition: {
-            delayChildren: reduce ? 0 : delay,
-            staggerChildren: reduce ? 0 : 0.055,
+            delayChildren: delay,
+            staggerChildren: 0.055,
           },
         },
       }}
@@ -121,12 +120,11 @@ export const Stagger = ({
   children: ReactNode;
   className?: string;
 }): JSX.Element => {
-  const reduce = useReducedMotion();
   return (
     <motion.div
       className={className}
-      variants={reduce ? { hidden: {}, show: { transition: { duration: 0 } } } : container}
-      initial={reduce ? false : "hidden"}
+      variants={container}
+      initial="hidden"
       whileInView="show"
       viewport={{ once: true, amount: 0.12, margin: "0px 0px -64px 0px" }}
     >
@@ -144,24 +142,16 @@ export const StaggerItem = ({
   className?: string;
   interactive?: boolean;
 }): JSX.Element => {
-  const reduce = useReducedMotion();
   return (
     <motion.div
       className={className}
-      variants={
-        reduce
-          ? {
-              hidden: { opacity: 1, y: 0 },
-              show: { opacity: 1, y: 0, transition: { duration: 0 } },
-            }
-          : item
-      }
+      variants={item}
       whileHover={
-        interactive && !reduce
+        interactive
           ? { y: -3, scale: 1.006, transition: { duration: 0.25, ease: EASE } }
           : undefined
       }
-      whileTap={interactive && !reduce ? { scale: 0.99 } : undefined}
+      whileTap={interactive ? { scale: 0.99 } : undefined}
     >
       {children}
     </motion.div>
@@ -171,11 +161,10 @@ export const StaggerItem = ({
 /** Slow vertical drift for the oversized ring artwork as the page scrolls. */
 export const useParallax = <T extends HTMLElement>(strength = 70) => {
   const ref = useRef<T | null>(null);
-  const reduce = useReducedMotion();
 
   useEffect(() => {
     const element = ref.current;
-    if (!element || reduce) return;
+    if (!element) return;
     ensureGsap();
     const context = gsap.context(() => {
       gsap.fromTo(
@@ -194,7 +183,7 @@ export const useParallax = <T extends HTMLElement>(strength = 70) => {
       );
     }, element);
     return () => context.revert();
-  }, [strength, reduce]);
+  }, [strength]);
 
   return ref;
 };
@@ -205,11 +194,10 @@ export const usePageSectionMotion = <T extends HTMLElement>(
   routeKey: string,
 ) => {
   const ref = useRef<T | null>(null);
-  const reduce = useReducedMotion();
 
   useLayoutEffect(() => {
     const root = ref.current;
-    if (!enabled || reduce || !root) return;
+    if (!enabled || !root) return;
 
     ensureGsap();
     const context = gsap.context(() => {
@@ -240,7 +228,7 @@ export const usePageSectionMotion = <T extends HTMLElement>(
     }, root);
 
     return () => context.revert();
-  }, [enabled, reduce, routeKey]);
+  }, [enabled, routeKey]);
 
   return ref;
 };

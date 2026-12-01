@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "../../lib/utils";
 import { contactHref, primaryNav } from "../../lib/navigation";
 import { captureCtaClick } from "../../lib/posthog";
@@ -8,7 +8,6 @@ import { Link, useRouter } from "../../lib/router";
 export const Navbar = (): JSX.Element => {
   const [menuOpen, setMenuOpen] = useState(false);
   const { path } = useRouter();
-  const reduce = useReducedMotion();
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -96,10 +95,10 @@ export const Navbar = (): JSX.Element => {
             id="mobile-navigation"
             aria-label="Mobile navigation"
             className="absolute left-0 top-full z-50 w-full border-t border-ink/10 bg-cream px-5 pb-8 pt-4 shadow-[0_16px_40px_rgba(6,16,38,0.12)] md:px-8 lg:px-12 xl:hidden"
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
-            transition={{ duration: reduce ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
           >
             <ul className="flex flex-col">
               {primaryNav.map((item) => (

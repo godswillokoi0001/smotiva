@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "react";
-import { useReducedMotion } from "framer-motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { cn } from "../../lib/utils";
@@ -10,11 +9,10 @@ const HIDDEN = "inset(-20% 100% -20% -8%)";
 
 export const BrushArrow = ({ className }: { className?: string }): JSX.Element => {
   const ref = useRef<HTMLImageElement | null>(null);
-  const reduce = useReducedMotion();
 
   useEffect(() => {
     const element = ref.current;
-    if (!element || reduce) return;
+    if (!element) return;
 
     const context = gsap.context(() => {
       gsap.set(element, { clipPath: HIDDEN });
@@ -50,7 +48,7 @@ export const BrushArrow = ({ className }: { className?: string }): JSX.Element =
     }, element);
 
     return () => context.revert();
-  }, [reduce]);
+  }, []);
 
   return (
     <img
