@@ -2,22 +2,38 @@ import { Reveal, Stagger, StaggerItem } from "../../../../components/site/anim";
 import { Link } from "../../../../lib/router";
 
 const cards = [
-  { src: "/images/v2/case-1.jpg", alt: "Brand and website mockup for a Smotiva client" },
-  { src: "/images/v2/case-2.jpg", alt: "Editorial brand presentation mockup" },
-  { src: "/images/v2/case-3.jpg", alt: "Packaging and print collateral mockup" },
-  { src: "/images/v2/case-4.jpg", alt: "Website design mockup on a laptop" },
+  {
+    src: "/images/v2/case-1.jpg",
+    alt: "Brand and website mockup for a Smotiva client",
+    href: "/case-studies/rayto-prolog",
+  },
+  {
+    src: "/images/v2/case-2.jpg",
+    alt: "Editorial brand presentation mockup",
+    href: "https://raytoprolog.com",
+  },
+  {
+    src: "/images/v2/case-3.jpg",
+    alt: "Packaging and print collateral mockup",
+    href: "https://raytoprolog.com",
+  },
+  {
+    src: "/images/v2/case-4.jpg",
+    alt: "Website design mockup on a laptop",
+    href: "/case-studies/rayto-prolog",
+  },
 ];
 
 export const CaseStudiesSection = (): JSX.Element => {
   return (
-    <section className="relative w-full bg-cream py-14 lg:py-[72px]">
+    <section className="relative w-full bg-cream py-16 md:py-14 lg:py-[72px]">
       <div className="mx-auto flex w-full max-w-[1280px] flex-col items-center px-5 md:px-8 lg:px-[10px]">
-        <Stagger className="grid w-full grid-cols-1 gap-5 py-0 sm:grid-cols-2 lg:gap-x-[32px] lg:gap-y-[20px] lg:py-[10px]">
+        <Stagger className="grid w-full grid-cols-1 gap-x-5 gap-y-[34px] py-0 sm:grid-cols-2 md:gap-y-5 lg:gap-x-[32px] lg:gap-y-[20px] lg:py-[10px]">
           {cards.map((card, index) => (
             <StaggerItem key={card.src} interactive>
               <Link
                 className="group relative mx-auto block aspect-square h-auto w-full max-w-[272px] overflow-hidden rounded-[24px] bg-sky md:aspect-auto md:h-[380px] md:max-w-none lg:h-[465px]"
-                href="/case-studies"
+                href={card.href}
               >
                 <img
                   className="h-full w-full animate-kenburns object-cover"

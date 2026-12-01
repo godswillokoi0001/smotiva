@@ -85,7 +85,7 @@ export const HeroSection = (): JSX.Element => {
             src="/images/v2/badge.png"
           />
 
-          <div className="relative z-10 flex w-full flex-col items-start px-10 pb-[120px] pt-[341px] text-left lg:px-[124px] lg:pb-[15px] lg:pt-[448px]">
+          <div className="relative z-10 flex w-full flex-col items-start px-10 pb-12 pt-[341px] text-left md:pb-[120px] lg:px-[124px] lg:pb-[15px] lg:pt-[448px]">
             <motion.h1
               className="max-w-[895px] font-lufga text-[32px] font-medium leading-[43px] tracking-[-0.05em] text-cream md:text-[64px] md:leading-[76px] lg:text-[96px] lg:leading-[108px]"
               initial={reduce ? false : "hidden"}

@@ -110,14 +110,14 @@ export const ServicesSection = (): JSX.Element => {
 
         <div
           ref={parallax}
-          className="relative mt-12 w-full max-w-[1514px] lg:mt-[96px] lg:w-[1514px] lg:max-w-none lg:shrink-0"
+          className="relative mt-10 w-full max-w-[1514px] md:mt-12 lg:mt-[96px] lg:w-[1514px] lg:max-w-none lg:shrink-0"
         >
           <div className="bg-transparent px-1.5 pb-0 pt-3 md:rounded-[32px] md:bg-ink md:px-10 md:py-8 lg:flex lg:h-[1008px] lg:flex-col lg:justify-center lg:rounded-[48px] lg:bg-ink lg:px-[42px] lg:py-[96px]">
-            <Stagger className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:mx-auto lg:max-w-[1120px] lg:grid-cols-3 lg:gap-x-[32px] lg:gap-y-[30px]">
+            <Stagger className="grid w-full grid-cols-1 gap-x-5 gap-y-[33px] sm:grid-cols-2 md:gap-y-5 lg:mx-auto lg:max-w-[1120px] lg:grid-cols-3 lg:gap-x-[32px] lg:gap-y-[30px]">
               {services.map((service, index) => (
                 <StaggerItem key={service.href}>
                   <Link
-                    className="group flex h-full min-h-[300px] flex-col items-start gap-6 rounded-[11px] border border-[#d8d8d8] bg-sky p-8 transition-transform duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_rgba(0,0,0,0.18)] lg:min-h-[383px]"
+                    className="group flex h-full min-h-[380px] flex-col items-start gap-6 rounded-[11px] border border-[#d8d8d8] bg-sky p-8 transition-transform duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_rgba(0,0,0,0.18)] md:min-h-[300px] lg:min-h-[383px]"
                     href={service.href}
                   >
                     <span

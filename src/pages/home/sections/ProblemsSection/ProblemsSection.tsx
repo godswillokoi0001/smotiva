@@ -13,7 +13,7 @@ export const ProblemsSection = (): JSX.Element => {
       aria-labelledby="familiar-heading"
       className="relative w-full overflow-hidden bg-cream"
     >
-      <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 py-12 md:px-8 lg:max-w-[1120px] lg:px-0 lg:py-[58px]">
+      <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 py-[60px] md:px-8 md:py-12 lg:max-w-[1120px] lg:px-0 lg:py-[58px]">
         <div className="grid w-full grid-cols-1 gap-8 lg:grid-cols-[450px_minmax(0,500px)] lg:justify-between lg:gap-10">
           <div className="relative">
             <Reveal>

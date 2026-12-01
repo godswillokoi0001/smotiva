@@ -29,7 +29,7 @@ const steps = [
 
 export const HowWeWorkSection = (): JSX.Element => {
   return (
-    <section className="relative w-full overflow-hidden bg-ink py-16 lg:py-[128px]">
+    <section className="relative w-full overflow-hidden bg-ink py-10 md:py-16 lg:py-[128px]">
       <div className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-col items-center px-5 md:px-8 lg:px-0">
         <Reveal className="flex flex-col items-center text-center">
           <h2 className="font-lufga text-[32px] font-semibold leading-10 text-cream lg:text-[48px] lg:leading-[56px]">
@@ -40,10 +40,10 @@ export const HowWeWorkSection = (): JSX.Element => {
           </p>
         </Reveal>
 
-        <div className="relative mt-14 w-full lg:mt-[32px] lg:min-h-[240px] lg:px-[10px] lg:pt-4">
+        <div className="relative mt-10 w-full md:mt-14 lg:mt-[32px] lg:min-h-[240px] lg:px-[10px] lg:pt-4">
           <div className="absolute left-[45px] top-6 hidden h-0.5 w-[calc(100%-90px)] bg-cream/35 lg:top-10 lg:block lg:w-[905px]" />
           <div className="absolute left-[45px] top-6 hidden h-0.5 w-[calc(100%-90px)] origin-left animate-rail bg-cream/35 lg:top-10 lg:block lg:w-[905px]" />
-          <Stagger className="grid w-full grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-[32px]">
+          <Stagger className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2 md:gap-10 lg:grid-cols-4 lg:gap-[32px]">
             {steps.map((step) => (
               <StaggerItem
                 key={step.number}
@@ -64,7 +64,7 @@ export const HowWeWorkSection = (): JSX.Element => {
         </div>
 
         <Reveal delay={0.15}>
-          <p className="mt-14 max-w-[556px] text-center font-general text-base font-normal leading-7 text-sky lg:mt-[32px] lg:text-[18px] lg:leading-[30px]">
+          <p className="mt-7 max-w-[556px] text-center font-general text-base font-normal leading-7 text-sky md:mt-14 lg:mt-[32px] lg:text-[18px] lg:leading-[30px]">
             The process may vary depending on the project, but the aim stays the
             same: work that has a clear purpose.
           </p>

@@ -5,7 +5,7 @@ import { Link } from "../../../../lib/router";
 export const AboutSection = (): JSX.Element => {
   return (
     <section id="about" className="relative w-full overflow-hidden bg-ink">
-      <div className="relative z-10 mx-auto grid w-full max-w-[1156px] grid-cols-1 items-center gap-12 px-5 py-16 md:px-8 lg:grid-cols-[500px_minmax(0,570px)] lg:px-0 lg:justify-between lg:gap-[86px] lg:py-[75px]">
+      <div className="relative z-10 mx-auto grid w-full max-w-[1156px] grid-cols-1 items-center gap-12 px-5 pb-12 pt-20 md:px-8 md:py-16 lg:grid-cols-[500px_minmax(0,570px)] lg:px-0 lg:justify-between lg:gap-[86px] lg:py-[75px]">
         <div className="order-2 flex w-full max-w-[500px] flex-col items-start md:order-1">
           <Reveal>
             <h2 className="relative font-lufga text-[32px] font-semibold leading-10 text-cream lg:text-[48px] lg:leading-[56px]">
@@ -48,8 +48,8 @@ export const AboutSection = (): JSX.Element => {
           </Reveal>
         </div>
 
-        <Reveal delay={0.12} className="order-1 w-full px-1.5 md:order-2 md:px-0">
-          <div className="relative w-full overflow-hidden rounded-[24px] lg:h-[464px] lg:rounded-[32px]">
+        <Reveal delay={0.12} className="order-1 w-full px-0 md:order-2 md:px-0">
+          <div className="relative aspect-[1.1] w-full overflow-hidden rounded-[24px] md:aspect-auto lg:h-[464px] lg:rounded-[32px]">
             <img
               className="h-full w-full object-cover lg:absolute lg:left-[-1.75%] lg:top-[-7.97%] lg:h-[110.34%] lg:w-[120.35%] lg:max-w-none"
               src="/images/v2/meet-smotiva.jpg?v=2"
