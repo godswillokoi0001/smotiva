@@ -14,7 +14,7 @@ export const WorkSection = (): JSX.Element => {
         </Reveal>
 
         <Reveal delay={0.12} className="w-full lg:max-w-[527px]">
-          <div className="flex w-full animate-breathe flex-col items-start gap-8 px-6 py-8 lg:h-[278px] lg:justify-between lg:px-[10px] lg:py-[10px]">
+          <div className="flex w-full animate-breathe flex-col items-start gap-8 py-8 md:px-6 lg:h-[278px] lg:justify-between lg:px-[10px] lg:py-[10px]">
             <p className="w-full max-w-[500px] font-general text-base font-normal leading-7 text-cream lg:px-0 lg:text-[18px] lg:leading-[30px]">
               Every business has a different story to tell. Our job is to
               understand that story and help bring it to life through thoughtful
@@ -24,7 +24,7 @@ export const WorkSection = (): JSX.Element => {
               from brand identity to website design.
             </p>
             <Link
-              className="inline-flex h-[60px] w-full items-center justify-center rounded-xl bg-brand px-7 font-lufga text-base font-semibold leading-7 text-white transition-transform duration-300 hover:-translate-y-0.5 lg:w-[251px]"
+              className="inline-flex h-[60px] w-fit items-center justify-center whitespace-nowrap rounded-xl bg-brand px-5 font-lufga text-base font-semibold leading-7 text-white transition-transform duration-300 hover:-translate-y-0.5 md:w-full md:px-7 lg:w-[251px]"
               href="/case-studies"
             >
               Explore All Case Studies→

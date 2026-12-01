@@ -1,62 +1,56 @@
 import { useEffect, useRef } from "react";
+import { useReducedMotion } from "framer-motion";
 import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { cn } from "../../lib/utils";
 
-/**
- * The hand-drawn arrow Figma pairs with "Does any of this sound familiar?"
- * (layer "Blinking brush arrow"). It loops forever: it draws itself on, blinks
- * twice, un-draws, then starts again, while a slow bob keeps it lively.
- */
+gsap.registerPlugin(ScrollTrigger);
+
+const HIDDEN = "inset(-20% 100% -20% -8%)";
+
 export const BrushArrow = ({ className }: { className?: string }): JSX.Element => {
   const ref = useRef<HTMLImageElement | null>(null);
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     const element = ref.current;
-    if (!element) return;
+    if (!element || reduce) return;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const hidden = "inset(-20% 100% -20% -8%)";
-    const shown = "inset(-20% -20% -20% -8%)";
+    const context = gsap.context(() => {
+      gsap.set(element, { clipPath: HIDDEN });
 
-    const loop = gsap
-      .timeline({ repeat: -1, delay: 0.4 })
-      .fromTo(
-        element,
-        { clipPath: hidden, opacity: 1 },
-        { clipPath: shown, duration: reduce ? 0.5 : 0.9, ease: "power2.inOut" },
-      )
-      .to(
-        element,
-        { opacity: 0.15, duration: 0.12, yoyo: true, repeat: 1, ease: "power1.inOut" },
-        "+=1.1",
-      )
-      .to(
-        element,
-        { opacity: 0.15, duration: 0.12, yoyo: true, repeat: 1, ease: "power1.inOut" },
-        "+=0.7",
-      )
-      .to(
-        element,
-        { clipPath: hidden, duration: reduce ? 0.4 : 0.65, ease: "power2.inOut" },
-        "+=1",
-      )
-      .set(element, { opacity: 1 });
+      const draw = gsap
+        .timeline({
+          repeat: -1,
+          delay: 0.35,
+          scrollTrigger: {
+            trigger: element.parentElement ?? element,
+            start: "top 82%",
+            once: true,
+          },
+        })
+        .to(element, { clipPath: "inset(-20% -20% -20% -8%)", duration: 0.95, ease: "power2.inOut" })
+        .to(element, { opacity: 0.24, duration: 0.14, yoyo: true, repeat: 1, ease: "power1.inOut" }, "+=1.1")
+        .to(element, { opacity: 0.24, duration: 0.14, yoyo: true, repeat: 1, ease: "power1.inOut" }, "+=0.65")
+        .to(element, { clipPath: HIDDEN, duration: 0.7, ease: "power2.inOut" }, "+=1.1")
+        .set(element, { opacity: 1 });
 
-    const bob = gsap.to(element, {
-      y: -6,
-      x: 3,
-      rotation: 1.8,
-      duration: 2.2,
-      ease: "sine.inOut",
-      yoyo: true,
-      repeat: -1,
-    });
+      const drift = gsap.to(element, {
+        x: 3,
+        y: -5,
+        rotation: 1.5,
+        duration: 2.4,
+        ease: "sine.inOut",
+        yoyo: true,
+        repeat: -1,
+        paused: true,
+      });
 
-    return () => {
-      loop.kill();
-      bob.kill();
-    };
-  }, []);
+      draw.eventCallback("onStart", () => drift.play());
+    }, element);
+
+    return () => context.revert();
+  }, [reduce]);
 
   return (
     <img

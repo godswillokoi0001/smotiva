@@ -1,17 +1,11 @@
 import { useEffect, useRef, type CSSProperties } from "react";
+import { useReducedMotion } from "framer-motion";
 import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { cn } from "../../lib/utils";
 
-/**
- * Figma's gold brush underline is a 5px #E6AD00 stroke. Each of these files is
- * the vector exactly as Figma exports it at that length, so an instance uses its
- * own artwork instead of stretching one shape to every size.
- *
- * The artwork masks a gold gradient that paints in from the left on a loop: the
- * stroke draws, holds, fades out and draws again, so it is always alive whether
- * or not the page is being scrolled. Each instance starts at a slightly
- * different point in the loop.
- */
+gsap.registerPlugin(ScrollTrigger);
+
 type BrushSize =
   | "sm"
   | "md"
@@ -50,16 +44,15 @@ type BrushProps = {
    * stays centred.
    */
   x?: number;
-  /** Disable the paint-on loop (e.g. for decorative repeats). */
+  /** Skip the entrance reveal when the underline should remain static. */
   still?: boolean;
 };
 
-const PAINT =
-  "linear-gradient(90deg,#e6ad00 0%,#e6ad00 84%,#f5c94b 94%,rgba(245,201,75,0) 100%)";
+const HIDDEN = "inset(-4px 100% -4px 0)";
 
 export const Brush = ({ className, size = "lg", x, still }: BrushProps): JSX.Element => {
-  const boxRef = useRef<HTMLSpanElement | null>(null);
-  const paintRef = useRef<HTMLSpanElement | null>(null);
+  const revealRef = useRef<HTMLSpanElement | null>(null);
+  const reduce = useReducedMotion();
   const src = `/images/brushes/${files[String(size)] ?? "brush-170"}.svg`;
   const box = cn(
     "pointer-events-none absolute left-1/2 top-[calc(100%+2px)] block max-w-none -translate-x-1/2 select-none",
@@ -70,57 +63,37 @@ export const Brush = ({ className, size = "lg", x, still }: BrushProps): JSX.Ele
     x !== undefined ? ({ ["--brush-x" as string]: `${x}px` } as CSSProperties) : undefined;
 
   useEffect(() => {
-    const boxElement = boxRef.current;
-    const paint = paintRef.current;
-    if (!boxElement || !paint || still) return;
+    const element = revealRef.current;
+    if (!element || still || reduce) return;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const draw = reduce ? 0.55 : 1.05;
-    const hold = reduce ? 1.1 : 1.9;
+    const context = gsap.context(() => {
+      gsap.fromTo(
+        element,
+        { clipPath: HIDDEN },
+        {
+          clipPath: "inset(-4px 0% -4px 0)",
+          duration: 1.05,
+          ease: "power2.inOut",
+          scrollTrigger: {
+            trigger: element,
+            start: "top 88%",
+            once: true,
+          },
+        },
+      );
+    }, element);
 
-    const loop = gsap
-      .timeline({ repeat: -1, delay: gsap.utils.random(0, 1.6) })
-      .fromTo(
-        paint,
-        { width: "0%", opacity: 1 },
-        { width: "104%", duration: draw, ease: "power2.inOut" },
-      )
-      .to(paint, { opacity: 0, duration: 0.35, ease: "power1.out" }, `+=${hold}`)
-      .set(paint, { width: "0%", opacity: 1 });
-
-    return () => {
-      loop.kill();
-    };
-  }, [still]);
-
-  if (still) {
-    return (
-      <span aria-hidden="true" className={box} ref={boxRef} style={style}>
-        <img alt="" className="block w-full max-w-none" src={src} />
-      </span>
-    );
-  }
+    return () => context.revert();
+  }, [reduce, still]);
 
   return (
-    <span aria-hidden="true" className={box} ref={boxRef} style={style}>
-      {/* Pale base keeps the underline present while the loop repaints it. */}
-      <img alt="" className="block w-full max-w-none opacity-40" src={src} />
+    <span aria-hidden="true" className={box} style={style}>
       <span
-        className="absolute inset-0"
-        style={{
-          WebkitMaskImage: `url("${src}")`,
-          maskImage: `url("${src}")`,
-          WebkitMaskSize: "100% 100%",
-          maskSize: "100% 100%",
-          WebkitMaskRepeat: "no-repeat",
-          maskRepeat: "no-repeat",
-        }}
+        ref={revealRef}
+        className="block"
+        style={!still && !reduce ? { clipPath: HIDDEN } : undefined}
       >
-        <span
-          ref={paintRef}
-          className="absolute bottom-0 left-0 top-0 block"
-          style={{ background: PAINT, width: "0%" }}
-        />
+        <img alt="" className="block w-full max-w-none" src={src} />
       </span>
     </span>
   );

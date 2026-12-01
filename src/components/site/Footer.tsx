@@ -72,7 +72,13 @@ const socialIcons = [
   },
 ];
 
-const footerColumns = [footerNav.slice(0, 3), footerNav.slice(3, 6), footerNav.slice(6)];
+// Figma orders the footer columns Home/About/Services, Blog/Contact/Case studies,
+// Support/Privacy/Terms, which is not the source order of the shared nav list.
+const footerColumns = [
+  [footerNav[0], footerNav[1], footerNav[2]],
+  [footerNav[4], footerNav[5], footerNav[3]],
+  [footerNav[6], footerNav[7], footerNav[8]],
+];
 
 export const SocialLinks = ({ className = "" }: { className?: string }) => (
   <div className={`flex items-center gap-3 ${className}`}>
@@ -103,7 +109,7 @@ export const Footer = (): JSX.Element => {
       {/* Figma places the transparent pattern at its natural 2100x1200 size,
           starting 195px left of and 48px above the footer edge. */}
       <img
-        className="pointer-events-none absolute -left-[195px] -top-[48px] h-[1200px] w-[2100px] max-w-none animate-drift select-none"
+        className="pointer-events-none absolute -left-[195px] -top-[48px] h-[1200px] w-[2100px] max-w-none animate-drift select-none opacity-[0.07]"
         alt=""
         aria-hidden="true"
         src="/images/v2/brand-pattern.png"
@@ -121,9 +127,9 @@ export const Footer = (): JSX.Element => {
             />
           </div>
 
-          <div className="mt-8 flex w-full flex-col gap-10 md:flex-row md:items-start md:gap-10 xl:mt-[60px] xl:gap-[187px]">
-            <div className="flex min-w-0 flex-1 flex-col gap-8 xl:max-w-[450px] xl:gap-[124px]">
-              <p className="w-full max-w-[300px] font-['DM_Sans',Helvetica] text-base font-normal leading-8 text-white md:max-w-[450px] md:text-lg">
+          <div className="mt-8 flex w-full flex-col gap-10 md:flex-row md:items-start md:gap-10 xl:mt-[70px] xl:gap-[187px]">
+            <div className="flex min-w-0 flex-1 flex-col gap-8 xl:max-w-[512px] xl:gap-[100px]">
+              <p className="w-full max-w-[300px] font-['DM_Sans',Helvetica] text-base font-normal leading-8 text-white md:max-w-[450px] xl:text-[16px] xl:leading-6">
                 Smotiva Digital Ltd helps businesses bring their branding,
                 digital presence and communication into one clear direction—so
                 more customers can find them and connect with them easily.
@@ -133,20 +139,20 @@ export const Footer = (): JSX.Element => {
 
             <nav
               aria-label="Footer navigation"
-              className="grid w-full grid-cols-3 gap-x-4 gap-y-6 md:w-[446px] md:shrink-0 md:gap-8 xl:gap-[46px]"
+              className="grid w-full grid-cols-3 gap-x-4 gap-y-6 md:w-[446px] md:shrink-0 md:gap-8 xl:gap-[46px] xl:pt-[26px]"
             >
               {footerColumns.map((column, columnIndex) => (
                 <div
                   key={`footer-column-${columnIndex}`}
-                  className="flex min-w-0 flex-col gap-8"
+                  className="flex min-w-0 flex-col gap-8 xl:gap-[60px]"
                 >
                   {column.map((item) => (
                     <Link
                       key={item.path}
                       href={item.path}
-                      className="whitespace-nowrap font-['DM_Sans',Helvetica] text-base font-normal leading-6 text-white transition-colors hover:text-white/70"
+                      className="whitespace-nowrap font-['DM_Sans',Helvetica] text-base font-normal leading-6 text-white transition-colors hover:text-white/70 xl:leading-5"
                     >
-                      {item.label}
+                      {item.label === "Case Studies" ? "Case studies" : item.label}
                     </Link>
                   ))}
                 </div>

@@ -63,7 +63,7 @@ const RingGroup = ({ className }: { className: string }) => (
       {rings.map((ring, index) => (
         <span
           key={index}
-          className="absolute rounded-full border border-[#fff3db] bg-azure"
+          className="absolute rounded-full bg-[#3f7efd]"
           style={{
             width: "80.08%",
             height: "79.2%",
@@ -86,7 +86,7 @@ export const ServicesSection = (): JSX.Element => {
       <RingGroup className="left-[30vw] top-[65.97vw]" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-col items-center px-5 md:px-8">
-        <Reveal className="flex max-w-[625px] flex-col items-center text-center">
+        <Reveal className="flex max-w-[625px] flex-col items-start text-left md:items-center md:text-center">
           <h2 className="relative font-lufga text-[32px] font-semibold leading-10 text-ink lg:text-[48px] lg:leading-[56px]">
             What we can help you with
             <Brush size={129} x={294} className="w-[86px] lg:w-[129px]" />
@@ -102,8 +102,8 @@ export const ServicesSection = (): JSX.Element => {
           ref={parallax}
           className="relative mt-12 w-full max-w-[1514px] lg:mt-[96px] lg:w-[1514px] lg:max-w-none lg:shrink-0"
         >
-          <div className="rounded-[32px] bg-ink px-5 py-8 md:px-10 lg:flex lg:h-[1008px] lg:flex-col lg:justify-center lg:rounded-[48px] lg:px-[42px] lg:py-[96px]">
-            <Stagger className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-[32px] lg:gap-y-[50px]">
+          <div className="bg-transparent px-1.5 pb-0 pt-3 md:rounded-[32px] md:bg-ink md:px-10 md:py-8 lg:flex lg:h-[1008px] lg:flex-col lg:justify-center lg:rounded-[48px] lg:bg-ink lg:px-[42px] lg:py-[96px]">
+            <Stagger className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:mx-auto lg:max-w-[1120px] lg:grid-cols-3 lg:gap-x-[32px] lg:gap-y-[30px]">
               {services.map((service, index) => (
                 <StaggerItem key={service.href}>
                   <Link
@@ -115,7 +115,7 @@ export const ServicesSection = (): JSX.Element => {
                       style={{ animationDelay: `${index * 0.45}s` }}
                     >
                       <img
-                        className="h-[34px] w-[34px] object-contain"
+                        className="h-[42px] w-[42px] object-contain"
                         alt=""
                         aria-hidden="true"
                         src={service.icon}

@@ -36,7 +36,7 @@ const RingGroup = ({ className }: { className: string }) => (
       {ringPositions.map((ring, index) => (
         <span
           key={index}
-          className="absolute rounded-full border border-[#fff3db] bg-azure"
+          className="absolute rounded-full bg-[#3f7efd]"
           style={{
             width: "80.39%",
             height: "78.96%",
@@ -59,7 +59,7 @@ export const WhySmotivaSection = (): JSX.Element => {
       <RingGroup className="left-[61.94vw] top-[-3.19vw]" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-col items-center px-5 md:px-8">
-        <Reveal className="flex max-w-[700px] flex-col items-center text-center">
+        <Reveal className="flex max-w-[700px] flex-col items-start text-left md:items-center md:text-center">
           <h2 className="relative font-lufga text-[32px] font-semibold leading-10 text-ink lg:text-[48px] lg:leading-[56px]">
             Why work with Smotiva?
             <Brush size={188} x={360} className="w-[126px] lg:w-[188px]" />
@@ -74,7 +74,7 @@ export const WhySmotivaSection = (): JSX.Element => {
           ref={parallax}
           className="relative mt-12 w-full max-w-[1500px] lg:mt-[96px] lg:w-[1500px] lg:max-w-none lg:shrink-0"
         >
-          <div className="rounded-[32px] bg-ink px-5 py-8 md:px-10 lg:flex lg:h-[406px] lg:flex-col lg:justify-center lg:rounded-[48px] lg:px-[42px] lg:py-[38px]">
+          <div className="rounded-[32px] px-5 py-8 md:px-10 lg:flex lg:h-[406px] lg:flex-col lg:justify-center lg:rounded-[48px] lg:px-[42px] lg:py-[38px]">
             <Stagger className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:mx-auto lg:max-w-[1112px] lg:grid-cols-4 lg:gap-[24px]">
               {reasons.map((reason, index) => (
                 <StaggerItem key={reason.title}>

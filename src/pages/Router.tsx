@@ -1,4 +1,6 @@
 import { useEffect } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { BackToTop } from "../components/site/BackToTop";
 import { useRouter, type RoutePath } from "../lib/router";
 import { HomePage } from "./HomePage";
 import { AboutPage } from "./AboutPage";
@@ -79,6 +81,7 @@ const setMeta = (selector: string, attribute: string, value: string) => {
 export const Router = (): JSX.Element => {
   const { path } = useRouter();
   const match = routeTable.find((route) => route.path === path);
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     const title = match?.title ?? "Page not found — Smotiva";
@@ -86,9 +89,22 @@ export const Router = (): JSX.Element => {
     setMeta('link[rel="canonical"]', "href", window.location.pathname);
   }, [match, path]);
 
-  if (!match) {
-    return <PlaceholderPage title="Page not found" />;
-  }
+  const pageContent = match ? match.render() : <PlaceholderPage title="Page not found" />;
 
-  return match.render();
+  return (
+    <>
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={path}
+          initial={reduce ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reduce ? undefined : { opacity: 0, y: -4 }}
+          transition={{ duration: reduce ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {pageContent}
+        </motion.div>
+      </AnimatePresence>
+      <BackToTop />
+    </>
+  );
 };

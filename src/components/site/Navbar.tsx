@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { cn } from "../../lib/utils";
 import { contactHref, primaryNav } from "../../lib/navigation";
 import { captureCtaClick } from "../../lib/posthog";
@@ -7,6 +8,7 @@ import { Link, useRouter } from "../../lib/router";
 export const Navbar = (): JSX.Element => {
   const [menuOpen, setMenuOpen] = useState(false);
   const { path } = useRouter();
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -88,41 +90,47 @@ export const Navbar = (): JSX.Element => {
         </div>
       </div>
 
-      {menuOpen && (
-        <nav
-          id="mobile-navigation"
-          aria-label="Mobile navigation"
-          className="absolute left-0 top-full z-50 w-full border-t border-ink/10 bg-cream px-5 pb-8 pt-4 shadow-[0_16px_40px_rgba(6,16,38,0.12)] md:px-8 lg:px-12 xl:hidden"
-        >
-          <ul className="flex flex-col">
-            {primaryNav.map((item) => (
-              <li key={item.path}>
-                <Link
-                  className={cn(
-                    "block border-b border-ink/5 py-3 font-lufga text-lg font-medium leading-[30px] text-[#292828] transition-opacity hover:opacity-70",
-                    path === item.path && "text-brand",
-                  )}
-                  href={item.path}
-                  aria-current={path === item.path ? "page" : undefined}
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <Link
-            className="mt-6 inline-flex h-[60px] w-full items-center justify-center rounded-xl bg-brand font-lufga text-base font-semibold leading-7 text-white shadow-effect-shadow-small md:hidden"
-            href={contactHref}
-            onClick={() => {
-              captureCtaClick("contact_us", "navbar_mobile");
-              setMenuOpen(false);
-            }}
+      <AnimatePresence initial={false}>
+        {menuOpen && (
+          <motion.nav
+            id="mobile-navigation"
+            aria-label="Mobile navigation"
+            className="absolute left-0 top-full z-50 w-full border-t border-ink/10 bg-cream px-5 pb-8 pt-4 shadow-[0_16px_40px_rgba(6,16,38,0.12)] md:px-8 lg:px-12 xl:hidden"
+            initial={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            transition={{ duration: reduce ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
           >
-            Contact Us
-          </Link>
-        </nav>
-      )}
+            <ul className="flex flex-col">
+              {primaryNav.map((item) => (
+                <li key={item.path}>
+                  <Link
+                    className={cn(
+                      "block border-b border-ink/5 py-3 font-lufga text-lg font-medium leading-[30px] text-[#292828] transition-opacity hover:opacity-70",
+                      path === item.path && "text-brand",
+                    )}
+                    href={item.path}
+                    aria-current={path === item.path ? "page" : undefined}
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link
+              className="mt-6 inline-flex h-[60px] w-full items-center justify-center rounded-xl bg-brand font-lufga text-base font-semibold leading-7 text-white shadow-effect-shadow-small md:hidden"
+              href={contactHref}
+              onClick={() => {
+                captureCtaClick("contact_us", "navbar_mobile");
+                setMenuOpen(false);
+              }}
+            >
+              Contact Us
+            </Link>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 };

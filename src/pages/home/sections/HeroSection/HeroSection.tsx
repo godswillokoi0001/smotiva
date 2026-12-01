@@ -21,63 +21,32 @@ export const HeroSection = (): JSX.Element => {
     const photo = photoRef.current;
     const ring = ringRef.current;
     const card = cardRef.current;
-    if (!photo || !ring) return;
+    if (!photo || !ring || !card || reduce) return;
 
-    // Reduced motion keeps the life in the page but takes the travel out of it.
-    const factor = reduce ? 0.35 : 1;
-
-    const zoom = gsap.fromTo(
-      photo,
-      { scale: 1.12 },
-      { scale: 1, duration: 2.4 * factor, ease: "power3.out" },
-    );
-    const spin = gsap.to(ring, {
-      rotation: 360,
-      duration: 26,
-      repeat: -1,
-      ease: "none",
-    });
-    const drift =
-      card &&
+    const context = gsap.context(() => {
+      gsap.fromTo(photo, { scale: 1.12 }, { scale: 1, duration: 2.4, ease: "power3.out" });
+      gsap.to(ring, { rotation: 360, duration: 26, repeat: -1, ease: "none" });
       gsap.fromTo(
         photo,
-        { yPercent: -2 * factor },
+        { yPercent: -2 },
         {
-          yPercent: 2 * factor,
+          yPercent: 2,
           ease: "none",
-          scrollTrigger: {
-            trigger: card,
-            start: "top top",
-            end: "bottom top",
-            scrub: true,
-          },
+          scrollTrigger: { trigger: card, start: "top top", end: "bottom top", scrub: true },
         },
       );
-    const badgeDrift =
-      card &&
       gsap.fromTo(
         ring,
         { y: 0 },
         {
-          y: -40 * factor,
+          y: -40,
           ease: "none",
-          scrollTrigger: {
-            trigger: card,
-            start: "top top",
-            end: "bottom top",
-            scrub: true,
-          },
+          scrollTrigger: { trigger: card, start: "top top", end: "bottom top", scrub: true },
         },
       );
+    }, card);
 
-    return () => {
-      zoom.kill();
-      spin.kill();
-      drift?.scrollTrigger?.kill();
-      drift?.kill();
-      badgeDrift?.scrollTrigger?.kill();
-      badgeDrift?.kill();
-    };
+    return () => context.revert();
   }, [reduce]);
 
   return (
@@ -119,22 +88,27 @@ export const HeroSection = (): JSX.Element => {
           <div className="relative z-10 flex w-full flex-col items-start px-10 pb-[120px] pt-[341px] text-left lg:px-[124px] lg:pb-[15px] lg:pt-[448px]">
             <motion.h1
               className="max-w-[895px] font-lufga text-[32px] font-medium leading-[43px] tracking-[-0.05em] text-cream md:text-[64px] md:leading-[76px] lg:text-[96px] lg:leading-[108px]"
-              initial="hidden"
+              initial={reduce ? false : "hidden"}
               animate="show"
-              variants={{ show: { transition: { staggerChildren: 0.055 } } }}
+              variants={{ show: { transition: { staggerChildren: reduce ? 0 : 0.055 } } }}
             >
               {headline.map((word) => (
                 <motion.span
                   key={word}
                   className="inline-block"
                   variants={{
-                    hidden: { opacity: 0, y: 38, rotate: 2, filter: "blur(10px)" },
+                    hidden: {
+                      opacity: 0,
+                      y: reduce ? 0 : 38,
+                      rotate: reduce ? 0 : 2,
+                      filter: reduce ? "blur(0px)" : "blur(10px)",
+                    },
                     show: {
                       opacity: 1,
                       y: 0,
                       rotate: 0,
                       filter: "blur(0px)",
-                      transition: { duration: 0.85, ease: EASE },
+                      transition: { duration: reduce ? 0 : 0.85, ease: EASE },
                     },
                   }}
                 >
@@ -145,9 +119,9 @@ export const HeroSection = (): JSX.Element => {
 
             <motion.p
               className="mt-6 max-w-[647px] font-general text-base font-medium leading-7 text-cream md:text-[18px] md:leading-[30px] lg:mt-[43px]"
-              initial={{ opacity: 0, y: 24 }}
+              initial={reduce ? false : { opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.65, duration: 0.8, ease: EASE }}
+              transition={{ delay: reduce ? 0 : 0.65, duration: reduce ? 0 : 0.8, ease: EASE }}
             >
               You&apos;ve built something valuable. Smotiva aligns your branding,
               website, and content to communicate your value clearly, strengthen
@@ -156,10 +130,10 @@ export const HeroSection = (): JSX.Element => {
             </motion.p>
 
             <motion.div
-              className="mt-10 flex w-full flex-col items-stretch gap-4 md:flex-row md:items-start md:gap-12 lg:mt-[37px]"
-              initial={{ opacity: 0, y: 24 }}
+              className="mt-10 flex w-full flex-col items-stretch gap-4 md:flex-row md:items-start md:gap-12 lg:mt-[43px]"
+              initial={reduce ? false : { opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8, duration: 0.8, ease: EASE }}
+              transition={{ delay: reduce ? 0 : 0.8, duration: reduce ? 0 : 0.8, ease: EASE }}
             >
               <Link
                 className="inline-flex h-[60px] w-full items-center justify-center rounded-xl bg-coral px-7 font-lufga text-base font-semibold leading-7 text-white shadow-effect-shadow-small transition-transform duration-300 hover:-translate-y-0.5 hover:bg-coral/90 md:w-[285px]"

@@ -4,39 +4,34 @@ import { Reveal } from "../../../../components/site/anim";
 
 const faqs = [
   {
-    question: "What does Smotiva Digital Ltd do?",
-    answer:
-      "We’re a digital agency helping businesses strengthen their brands and online presence through brand strategy, identity design, websites, content creation and digital marketing. Our goal is to help businesses reach more customers and make it easier for those customers to connect with them.",
-  },
-  {
     question: "Do I need all your services to work with you?",
     answer:
-      "Not at all. You can start with a single piece, such as a website or a new identity, or bring us in for a wider project. We’ll help you work out what makes the most sense for your business.",
+      "Not at all. You can work with us on a single project or combine different services depending on what your business needs. We'll help you figure out what makes the most sense for your goals and budget.",
   },
   {
     question: "Can you help if I already have a logo or website?",
     answer:
-      "Yes. Plenty of the work we do starts with something that already exists. We can refine what’s there, connect the pieces or rebuild where it makes sense.",
+      "Absolutely. You don't have to start from scratch. We can work with what you already have, improve your existing brand identity, redesign your website, or help you get more out of your current digital presence.",
   },
   {
     question: "Do you design and build websites?",
     answer:
-      "We do. Websites are designed and built in-house, from the structure and copy through to the finished site and the handover.",
+      "Yes! We handle both the design and development of websites, from business websites and landing pages to more advanced web applications. We focus on creating websites that look great, work smoothly, and make it easier for your customers to connect with your business.",
   },
   {
     question: "Who do you work with?",
     answer:
-      "We work with businesses at different stages, from newer companies finding their footing to established teams whose brand no longer reflects where they are now.",
+      "We work with startups, small businesses, growing brands, established companies, and organisations across different industries. Whether you're just getting started or looking to take your business further, we'd love to work with you.",
   },
   {
     question: "How much do your services cost?",
     answer:
-      "It depends on the scope. We’ll talk through what you need, then give you a clear proposal with the work, the timeline and the cost before anything starts.",
+      "Our pricing depends on the type of service, project requirements, and the level of work involved. We don't believe in a one-size-fits-all price, so we'll discuss your needs and provide a clear proposal that fits your goals and budget.",
   },
   {
     question: "How do we get started?",
     answer:
-      "Tell us what you’re working toward. We’ll learn about your business, discuss the options and suggest the most useful next step.",
+      "It's simple. Reach out to us and tell us a little about your business and what you're looking to achieve. We'll discuss your needs, recommend the right approach, and walk you through the next steps to get your project started.",
   },
 ];
 
@@ -54,6 +49,7 @@ const FaqItem = ({
       type="button"
       onClick={onToggle}
       aria-expanded={open}
+      aria-controls={`faq-answer-${item.question}`}
       className={`group flex w-full items-center justify-between gap-6 text-left ${
         open ? "pb-0 pt-6 lg:pt-[30px]" : "py-6 lg:py-[29.5px]"
       }`}
@@ -65,20 +61,21 @@ const FaqItem = ({
         aria-hidden="true"
         className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink text-cream transition-transform duration-300 group-hover:scale-105"
       >
-        <motion.span
-          animate={{ rotate: open ? 45 : 0 }}
-          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="relative block h-4 w-4"
-        >
+        <span className="relative block h-4 w-4">
           <span className="absolute left-1/2 top-1/2 h-[1.5px] w-4 -translate-x-1/2 -translate-y-1/2 rounded bg-cream" />
-          <span className="absolute left-1/2 top-1/2 h-4 w-[1.5px] -translate-x-1/2 -translate-y-1/2 rounded bg-cream" />
-        </motion.span>
+          <span
+            className={`absolute left-1/2 top-1/2 h-4 w-[1.5px] origin-center -translate-x-1/2 -translate-y-1/2 rounded bg-cream transition-transform duration-300 ${
+              open ? "scale-y-0" : "scale-y-100"
+            }`}
+          />
+        </span>
       </span>
     </button>
     <AnimatePresence initial={false}>
       {open && (
         <motion.div
           key="answer"
+          id={`faq-answer-${item.question}`}
           initial={{ height: 0, opacity: 0 }}
           animate={{ height: "auto", opacity: 1 }}
           exit={{ height: 0, opacity: 0 }}
@@ -100,7 +97,7 @@ export const FaqSection = (): JSX.Element => {
   return (
     <section className="relative w-full bg-cream py-16 lg:py-[80px]">
       <div className="mx-auto flex w-full max-w-[1280px] flex-col items-center px-5 md:px-8 lg:px-0">
-        <Reveal className="flex flex-col items-center text-center">
+        <Reveal className="flex flex-col items-start text-left md:items-center md:text-center">
           <h2 className="font-lufga text-[32px] font-semibold leading-10 text-ink lg:text-[38px] lg:leading-[57px]">
             Frequently Asked Questions
           </h2>
@@ -113,10 +110,10 @@ export const FaqSection = (): JSX.Element => {
         </Reveal>
 
         <div className="mt-12 grid w-full grid-cols-1 gap-x-[94px] lg:mt-[86px] lg:grid-cols-2">
-          {[faqs.slice(0, 4), faqs.slice(4)].map((column, columnIndex) => (
+          {[faqs.slice(0, 3), faqs.slice(3)].map((column, columnIndex) => (
             <div key={columnIndex} className="w-full">
               {column.map((item, index) => {
-                const absolute = columnIndex === 0 ? index : index + 4;
+                const absolute = columnIndex === 0 ? index : index + 3;
                 return (
                   <FaqItem
                     key={item.question}

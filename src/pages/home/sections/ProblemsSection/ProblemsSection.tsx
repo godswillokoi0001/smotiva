@@ -1,6 +1,5 @@
 import { BrushArrow } from "../../../../components/site/BrushArrow";
-import { Reveal, useParallax } from "../../../../components/site/anim";
-import { SectionBackgroundGraphics } from "../../../../components/site/SectionBackgroundGraphics";
+import { Reveal } from "../../../../components/site/anim";
 
 const copy = [
   "Your business has grown, but your brand still looks like it did when you started. Your website, social media and other materials don’t feel like they belong to the same business.",
@@ -9,26 +8,11 @@ const copy = [
 ];
 
 export const ProblemsSection = (): JSX.Element => {
-  const rings = useParallax<HTMLDivElement>(90);
-
   return (
     <section
       aria-labelledby="familiar-heading"
       className="relative w-full overflow-hidden bg-cream"
     >
-      <div ref={rings} className="hidden lg:block">
-        <SectionBackgroundGraphics
-          tone="coral"
-          className="left-[-33.611vw] top-[14.722vw]"
-          positions={[
-            { left: 198, top: 0 },
-            { left: 140, top: 76 },
-            { left: 70, top: 167 },
-            { left: 0, top: 258 },
-          ]}
-        />
-      </div>
-
       <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 py-12 md:px-8 lg:max-w-[1120px] lg:px-0 lg:py-[58px]">
         <div className="grid w-full grid-cols-1 gap-8 lg:grid-cols-[450px_minmax(0,500px)] lg:justify-between lg:gap-10">
           <div className="relative">

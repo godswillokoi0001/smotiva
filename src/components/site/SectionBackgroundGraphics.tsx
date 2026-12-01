@@ -62,7 +62,6 @@ export const SectionBackgroundGraphics = ({
             left: `${((position.left / width) * 100).toFixed(3)}%`,
             top: `${((position.top / height) * 100).toFixed(3)}%`,
             backgroundColor: tones[tone],
-            border: "1px solid #FFF3DB",
             opacity: index === 0 ? 0.18 : 0.2,
           }}
         />

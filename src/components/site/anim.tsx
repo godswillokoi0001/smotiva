@@ -1,5 +1,5 @@
 import { motion, useReducedMotion, type Variants } from "framer-motion";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -13,6 +13,7 @@ const ensureGsap = () => {
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
+/** Reveal each section once as it enters view; reduced-motion users see it immediately. */
 export const Reveal = ({
   children,
   className,
@@ -25,15 +26,21 @@ export const Reveal = ({
   y?: number;
 }): JSX.Element => {
   const reduce = useReducedMotion();
-  const revealed = useRevealFallback();
   return (
     <motion.div
       className={className}
-      initial={reduce ? { opacity: 0 } : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      animate={revealed ? { opacity: 1, y: 0 } : undefined}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.75, delay, ease: EASE }}
+      initial={reduce ? false : "hidden"}
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.18, margin: "0px 0px -72px 0px" }}
+      variants={{
+        hidden: reduce ? {} : { opacity: 0, y, filter: "blur(5px)" },
+        visible: {
+          opacity: 1,
+          y: 0,
+          filter: "blur(0px)",
+          transition: { duration: reduce ? 0 : 0.8, delay: reduce ? 0 : delay, ease: EASE },
+        },
+      }}
     >
       {children}
     </motion.div>
@@ -50,57 +57,7 @@ const item: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
 };
 
-/**
- * Some embedded or minimised surfaces never report intersection, which would
- * leave scroll reveals stuck at opacity 0. Probe once: if nothing ever reports,
- * reveal the content anyway.
- */
-let intersectionReports = false;
-if (typeof IntersectionObserver !== "undefined") {
-  const probe = new IntersectionObserver((entries) => {
-    if (entries.length) {
-      intersectionReports = true;
-      probe.disconnect();
-    }
-  });
-  probe.observe(document.body);
-}
-
-const useRevealFallback = () => {
-  const [revealed, setRevealed] = useState(false);
-  useEffect(() => {
-    if (intersectionReports) return;
-    const timer = setTimeout(() => {
-      if (!intersectionReports) setRevealed(true);
-    }, 1600);
-    return () => clearTimeout(timer);
-  }, []);
-  return revealed;
-};
-
 export const Stagger = ({
-  children,
-  className,
-}: {
-  children: ReactNode;
-  className?: string;
-}): JSX.Element => {
-  const revealed = useRevealFallback();
-  return (
-    <motion.div
-      className={className}
-      variants={container}
-      initial="hidden"
-      whileInView="show"
-      animate={revealed ? "show" : undefined}
-      viewport={{ once: true, margin: "-60px" }}
-    >
-      {children}
-    </motion.div>
-  );
-};
-
-export const StaggerItem = ({
   children,
   className,
 }: {
@@ -111,11 +68,43 @@ export const StaggerItem = ({
   return (
     <motion.div
       className={className}
+      variants={reduce ? { hidden: {}, show: { transition: { duration: 0 } } } : container}
+      initial={reduce ? false : "hidden"}
+      whileInView="show"
+      viewport={{ once: true, amount: 0.12, margin: "0px 0px -64px 0px" }}
+    >
+      {children}
+    </motion.div>
+  );
+};
+
+export const StaggerItem = ({
+  children,
+  className,
+  interactive = false,
+}: {
+  children: ReactNode;
+  className?: string;
+  interactive?: boolean;
+}): JSX.Element => {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div
+      className={className}
       variants={
         reduce
-          ? { hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.5, ease: EASE } } }
+          ? {
+              hidden: { opacity: 1, y: 0 },
+              show: { opacity: 1, y: 0, transition: { duration: 0 } },
+            }
           : item
       }
+      whileHover={
+        interactive && !reduce
+          ? { y: -3, scale: 1.006, transition: { duration: 0.25, ease: EASE } }
+          : undefined
+      }
+      whileTap={interactive && !reduce ? { scale: 0.99 } : undefined}
     >
       {children}
     </motion.div>
@@ -131,24 +120,23 @@ export const useParallax = <T extends HTMLElement>(strength = 70) => {
     const element = ref.current;
     if (!element || reduce) return;
     ensureGsap();
-    const tween = gsap.fromTo(
-      element,
-      { yPercent: -strength / 10 },
-      {
-        yPercent: strength / 10,
-        ease: "none",
-        scrollTrigger: {
-          trigger: element.parentElement ?? element,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: 0.6,
+    const context = gsap.context(() => {
+      gsap.fromTo(
+        element,
+        { yPercent: -strength / 10 },
+        {
+          yPercent: strength / 10,
+          ease: "none",
+          scrollTrigger: {
+            trigger: element.parentElement ?? element,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.6,
+          },
         },
-      },
-    );
-    return () => {
-      tween.scrollTrigger?.kill();
-      tween.kill();
-    };
+      );
+    }, element);
+    return () => context.revert();
   }, [strength, reduce]);
 
   return ref;
