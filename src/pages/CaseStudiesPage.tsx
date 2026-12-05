@@ -174,7 +174,7 @@ export const CaseStudiesPage = (): JSX.Element => (
         <img
           className="absolute left-0 top-0 h-full w-full max-w-none object-cover lg:left-[-4.42%] lg:top-[-8%] lg:h-[164.8%] lg:w-[108.85%]"
           src="/images/cta-warehouse.jpg"
-          alt="Illustration of people talking about a business"
+          alt="People talking about a business"
         />
         <div className="absolute inset-0 bg-ink/45" aria-hidden="true" />
         <div className="relative z-10 flex max-w-[708px] flex-col items-center gap-10 px-5 text-white">

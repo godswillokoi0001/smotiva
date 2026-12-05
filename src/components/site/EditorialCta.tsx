@@ -28,7 +28,7 @@ export const EditorialCta = ({
       <img
         className="absolute left-0 top-0 h-full w-full max-w-none object-cover lg:left-[-4.42%] lg:top-[-7%] lg:h-[144.06%] lg:w-[108.85%]"
         src="/images/cta-warehouse.jpg"
-        alt="Illustration of people talking about a business"
+        alt="People talking about a business"
       />
       <div aria-hidden="true" className="absolute inset-0 bg-ink/45" />
 

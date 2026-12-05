@@ -3,8 +3,8 @@ import { Link } from "../../../../lib/router";
 
 const cards = [
   {
-    src: "/images/v2/case-1.jpg",
-    alt: "Brand and website mockup for a Smotiva client",
+    src: "/images/v2/case-1.png",
+    alt: "Rayto Prolog branded work vests",
     href: "/case-studies/rayto-prolog",
   },
   {

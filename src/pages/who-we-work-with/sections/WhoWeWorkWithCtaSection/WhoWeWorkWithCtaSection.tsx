@@ -12,7 +12,7 @@ export const WhoWeWorkWithCtaSection = (): JSX.Element => {
         <img
           className="absolute inset-0 h-full w-full object-cover"
           src="/images/cta-bg.jpg"
-          alt="Illustration of people talking about a business"
+          alt="People talking about a business"
         />
         <div aria-hidden="true" className="absolute inset-0 bg-ink/35" />
 

@@ -72,8 +72,8 @@ export const WhySmotivaExistsSection = ({
               className="aspect-[522/389] w-full rounded-[24px] object-cover"
               alt={
                 isBlue
-                  ? "Two colleagues reviewing a brand and website concept at a desk"
-                  : "A designer reviewing a brand and website on a laptop"
+                  ? "A designer reviewing a brand and website on a monitor"
+                  : "Three colleagues reviewing a document at a table by a window"
               }
               src={
                 isBlue

@@ -25,7 +25,7 @@ export const FeaturedSection = (): JSX.Element => (
         <img
           className="h-full w-full object-cover"
           src="/images/blog/featured.jpg"
-          alt="A woman reviewing a laptop at a desk"
+          alt="A team reviewing colours and layouts at a table"
         />
       </div>
 

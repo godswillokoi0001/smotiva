@@ -20,10 +20,10 @@ const brandMocks = [
 ];
 
 const websiteMocks = [
-  { src: "/images/rayto/site-1.jpg", alt: "Rayto Prolog website mockup", className: "object-top" },
-  { src: "/images/rayto/site-2.jpg", alt: "Rayto Prolog website page mockup", className: "object-top" },
-  { src: "/images/rayto/site-2.jpg", alt: "Rayto Prolog website page mockup", className: "object-top" },
-  { src: "/images/rayto/site-2.jpg", alt: "Rayto Prolog website page mockup", className: "object-top" },
+  { src: "/images/rayto/website-1.jpg", alt: "Rayto Prolog homepage with a truck hero image", className: "object-top" },
+  { src: "/images/rayto/website-2.jpg", alt: "Rayto Prolog website about section", className: "object-top" },
+  { src: "/images/rayto/website-3.jpg", alt: "Rayto Prolog website services section", className: "object-top" },
+  { src: "/images/rayto/website-4.jpg", alt: "Rayto Prolog website advantages section", className: "object-top" },
 ];
 
 const galleryImages = [
@@ -33,8 +33,8 @@ const galleryImages = [
   { src: "/images/rayto/gallery-4.jpg", alt: "Rayto Prolog brand asset" },
   { src: "/images/rayto/gallery-5.jpg", alt: "Rayto Prolog brand asset" },
   { src: "/images/rayto/gallery-6.jpg", alt: "Rayto Prolog brand asset" },
-  { src: "/images/rayto/gallery-7.jpg", alt: "Rayto Prolog brand asset" },
   { src: "/images/rayto/brand-2.jpg", alt: "Rayto Prolog stationery mockup" },
+  { src: "/images/rayto/gallery-7.jpg", alt: "Rayto Prolog brand asset" },
 ];
 
 export const RaytoPrologPage = (): JSX.Element => (
