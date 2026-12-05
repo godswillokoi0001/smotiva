@@ -31,9 +31,10 @@ const principles = [
 
 export const WhatGuidesUsSection = (): JSX.Element => {
   return (
-    <section className="relative w-full overflow-hidden bg-cream">
+    <section className="relative w-full overflow-hidden bg-ink">
       <SectionBackgroundGraphics
-        tone="coral"
+        tone="blue"
+        opacity={0.1}
         className="left-[-484px] top-[212px] hidden lg:block"
         positions={[
           { left: 198, top: 0 },
@@ -43,9 +44,9 @@ export const WhatGuidesUsSection = (): JSX.Element => {
         ]}
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 py-12 md:px-8 md:py-16 lg:px-[160px] lg:py-[48px]">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 py-12 md:px-8 md:py-16 lg:px-[160px] lg:py-[96px]">
         <div className="flex w-full flex-col gap-10 lg:flex-row lg:items-start lg:justify-center lg:gap-[86px]">
-          <h2 className="w-full font-lufga text-[32px] font-semibold leading-10 text-ink lg:max-w-[507px] lg:text-[44px] lg:leading-[52px] xl:text-[48px] xl:leading-[56px]">
+          <h2 className="w-full font-lufga text-[32px] font-semibold leading-10 text-cream lg:max-w-[507px] lg:text-[44px] lg:leading-[52px] xl:text-[48px] xl:leading-[56px]">
             What guides our{" "}
             <span className="relative inline-block">
               work
@@ -56,10 +57,10 @@ export const WhatGuidesUsSection = (): JSX.Element => {
           <ul className="flex w-full flex-col gap-8 lg:w-[527px] lg:shrink-0 lg:pl-[10px] lg:pr-[60px] lg:pt-[10px]">
             {principles.map((principle) => (
               <li key={principle.title}>
-                <h3 className="font-lufga text-xl font-semibold leading-[30px] text-ink">
+                <h3 className="font-lufga text-xl font-semibold leading-[30px] text-cream">
                   {principle.title}
                 </h3>
-                <p className="font-general text-base font-normal leading-[30px] text-ink lg:text-[18px] lg:leading-[30px]">
+                <p className="font-general text-base font-normal leading-[30px] text-cream lg:text-[18px] lg:leading-[30px]">
                   {principle.description}
                 </p>
               </li>

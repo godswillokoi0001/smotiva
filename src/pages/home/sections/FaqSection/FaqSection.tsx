@@ -4,6 +4,11 @@ import { Reveal, TextReveal } from "../../../../components/site/anim";
 
 const faqs = [
   {
+    question: "What does Smotiva Digital Ltd do?",
+    answer:
+      "We’re a digital agency helping businesses strengthen their brands and online presence through brand strategy, identity design, websites, content creation and digital marketing. Our goal is to help businesses reach more customers and make it easier for those customers to connect with them.",
+  },
+  {
     question: "Do I need all your services to work with you?",
     answer:
       "Not at all. You can work with us on a single project or combine different services depending on what your business needs. We'll help you figure out what makes the most sense for your goals and budget.",
@@ -110,10 +115,10 @@ export const FaqSection = (): JSX.Element => {
         </Reveal>
 
         <div className="mt-12 grid w-full grid-cols-1 gap-x-[94px] lg:mt-[86px] lg:grid-cols-2">
-          {[faqs.slice(0, 3), faqs.slice(3)].map((column, columnIndex) => (
+          {[faqs.slice(0, 4), faqs.slice(4)].map((column, columnIndex) => (
             <div key={columnIndex} className="w-full">
               {column.map((item, index) => {
-                const absolute = columnIndex === 0 ? index : index + 3;
+                const absolute = columnIndex === 0 ? index : index + 4;
                 return (
                   <FaqItem
                     key={item.question}

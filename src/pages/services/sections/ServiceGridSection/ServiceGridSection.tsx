@@ -87,41 +87,41 @@ const rings = [
 
 export const ServiceGridSection = (): JSX.Element => {
   return (
-    <section className="relative w-full overflow-hidden bg-coral py-14 md:py-20 lg:py-24">
-      <RingCluster
-        tone="#FFFDF0"
-        className="left-[-71.94vw] top-[19.4vw] hidden lg:block"
-        rotation="rotate(13.09deg)"
-        width={1031}
-        height={856}
-        ringWidth={1031}
-        ringHeight={856}
-        rings={rings}
-      />
-      <RingCluster
-        tone="#FFFDF0"
-        className="left-[78.54vw] top-[8.35vw] hidden lg:block"
-        rotation="rotate(-91.82deg)"
-        width={1031}
-        height={856}
-        ringWidth={1031}
-        ringHeight={856}
-        rings={[
-          { left: 0, top: 8 },
-          { left: 75, top: 73 },
-          { left: 165, top: 151 },
-          { left: 255, top: 229 },
-        ]}
-      />
+    <section className="relative w-full overflow-hidden bg-cream">
+      <div className="relative mx-auto flex w-full flex-col justify-center py-14 md:py-20 lg:h-[1008px] lg:w-[1514px] lg:max-w-none lg:shrink-0 lg:rounded-[48px] lg:bg-ink lg:px-[42px] lg:py-0">
+        <RingCluster
+          tone="#0053FA"
+          className="left-[-88vw] top-[19.4vw] hidden lg:block"
+          rotation="rotate(13.09deg)"
+          width={1031}
+          height={856}
+          ringWidth={1031}
+          ringHeight={856}
+          rings={rings}
+        />
+        <RingCluster
+          tone="#0053FA"
+          className="left-[98vw] top-[8.35vw] hidden lg:block"
+          rotation="rotate(-91.82deg)"
+          width={1031}
+          height={856}
+          ringWidth={1031}
+          ringHeight={856}
+          rings={[
+            { left: 0, top: 8 },
+            { left: 75, top: 73 },
+            { left: 165, top: 151 },
+            { left: 255, top: 229 },
+          ]}
+        />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1356px] px-5 md:px-8 lg:px-[10px]">
-        <div className="grid grid-cols-1 justify-items-center gap-8 sm:grid-cols-2 lg:flex lg:flex-wrap lg:justify-center lg:gap-8 lg:py-[10px]">
+        <div className="relative z-10 mx-auto grid w-full max-w-[1356px] grid-cols-1 justify-items-center gap-8 px-5 sm:grid-cols-2 md:px-8 lg:flex lg:max-w-none lg:flex-wrap lg:justify-center lg:gap-x-[40px] lg:gap-y-[30px] lg:px-0">
           {services.map((service, index) => (
             <article
               key={index}
-              className="flex h-full min-h-[383px] w-full max-w-[352px] flex-col items-start gap-6 rounded-[11px] border border-solid border-[#d8d8d8] bg-blush p-8 lg:w-[352px]"
+              className="flex h-full min-h-[383px] w-full max-w-[352px] flex-col items-start gap-6 rounded-[11px] border border-solid border-[#d8d8d8] bg-sky p-8 lg:h-[365px] lg:min-h-0 lg:w-[340px]"
             >
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-blush-deep">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-sky">
                 <img
                   className="h-[42px] w-[42px] object-contain"
                   src={service.icon}

@@ -115,21 +115,21 @@ export const Footer = (): JSX.Element => {
         src="/images/v2/brand-pattern.png"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-16 pt-16 md:px-8 lg:px-12 xl:min-h-[773px] xl:px-[132px] xl:pb-0 xl:pt-[70px]">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-16 pt-16 md:px-8 lg:px-12 xl:min-h-[773px] xl:px-[132px] xl:pb-0 xl:pt-[62px]">
         <div className="mx-auto flex w-full max-w-[1176px] flex-col xl:min-h-[683px]">
           <div className="hidden h-px w-full bg-[#2a3839] xl:block" />
 
-          <div className="flex w-full items-start border-b border-[#a4a9a9]/60 pb-6 md:pb-8 xl:mt-[88px] xl:border-none xl:pb-0">
+          <div className="flex w-full items-start border-b border-[#a4a9a9]/60 pb-6 md:pb-8 xl:mt-[112px] xl:border-none xl:pb-0">
             <img
-              className="h-[62px] w-auto max-w-full md:h-[80px] xl:h-[123px]"
+              className="h-[62px] w-auto max-w-full md:h-[80px] xl:h-[84px]"
               alt="Smotiva"
               src="/images/v2/logo-light.png"
             />
           </div>
 
-          <div className="mt-8 flex w-full flex-col gap-10 md:flex-row md:items-start md:gap-10 xl:mt-[70px] xl:gap-[187px]">
+          <div className="mt-8 flex w-full flex-col gap-10 md:flex-row md:items-start md:gap-10 xl:mt-[87px] xl:gap-[187px]">
             <div className="flex min-w-0 flex-1 flex-col gap-8 xl:max-w-[512px] xl:gap-[100px]">
-              <p className="w-full max-w-[300px] font-['DM_Sans',Helvetica] text-base font-normal leading-8 text-white md:max-w-[450px] xl:text-[16px] xl:leading-6">
+              <p className="w-full max-w-[300px] font-['DM_Sans',Helvetica] text-base font-normal leading-8 text-white md:max-w-[350px] xl:text-[16px] xl:leading-6">
                 Smotiva Digital Ltd helps businesses bring their branding,
                 digital presence and communication into one clear direction—so
                 more customers can find them and connect with them easily.

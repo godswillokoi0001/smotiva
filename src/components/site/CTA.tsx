@@ -17,7 +17,7 @@ export const CTA = ({
   body = "You’ve put work into building your business. Let’s make sure people can see its value, find what they need and know how to reach you. Tell us what you’re working toward, and let’s figure out how your brand, website or digital presence can better support it.",
 }: CTAProps): JSX.Element => (
   <section className="flex w-full justify-center bg-cream px-3 py-6 md:px-8 lg:px-[42px] lg:py-[72px]">
-    <div className="relative flex min-h-[420px] w-full max-w-[1356px] items-center justify-center overflow-hidden rounded-[32px] bg-ink text-center lg:h-[599px] lg:rounded-[48px]">
+    <div className="relative flex min-h-[775px] w-full max-w-[1356px] items-center justify-center overflow-hidden rounded-[32px] bg-ink text-center lg:h-[599px] lg:min-h-0 lg:rounded-[48px]">
       <img
         className="absolute left-0 top-0 h-full w-full max-w-none animate-kenburns object-cover opacity-90 lg:left-[-1.33%] lg:top-[-0.83%] lg:h-[137.56%] lg:w-[108.85%]"
         style={{ animationDuration: "36s", filter: "brightness(0.5) contrast(0.9)" }}

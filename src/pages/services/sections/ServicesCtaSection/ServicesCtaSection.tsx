@@ -11,10 +11,15 @@ export const ServicesCtaSection = (): JSX.Element => {
       <div className="relative mx-auto w-full max-w-[1356px] overflow-hidden rounded-[32px] lg:min-h-[656px] lg:rounded-[48px]">
         <img
           className="absolute inset-0 h-full w-full object-cover"
-          src="/images/cta-bg.jpg"
-          alt="Illustration of a team planning a brand and website project"
+          style={{ filter: "brightness(0.5) contrast(0.9)" }}
+          src="/images/v2/cta-warehouse.jpg"
+          alt=""
+          aria-hidden="true"
         />
-        <div aria-hidden="true" className="absolute inset-0 bg-ink/35" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/50 to-ink/80"
+        />
 
         <div className="relative z-10 flex w-full flex-col items-center gap-8 px-5 py-16 text-center md:px-12 md:py-20 lg:gap-[95px] lg:px-12 lg:pb-[50px] lg:pt-20">
           <div className="flex max-w-[708px] flex-col items-center gap-6 lg:gap-[37px]">

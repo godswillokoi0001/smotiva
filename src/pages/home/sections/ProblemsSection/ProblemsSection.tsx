@@ -24,7 +24,7 @@ export const ProblemsSection = (): JSX.Element => {
                 <TextReveal text="Does any of this sound familiar?" />
               </h2>
             </Reveal>
-            <BrushArrow className="absolute left-[88%] top-[17px] hidden w-[130px] lg:block" />
+            <BrushArrow className="absolute left-[80%] top-[13px] hidden w-[170px] lg:block" />
           </div>
           <Reveal delay={0.1} className="flex flex-col gap-6 text-sm font-medium leading-6 text-ink md:text-base md:leading-7 lg:gap-[30px] lg:text-[18px] lg:leading-[30px]">
             {copy.map((paragraph) => (

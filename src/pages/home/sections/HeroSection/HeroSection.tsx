@@ -80,7 +80,7 @@ export const HeroSection = (): JSX.Element => {
             ref={ringRef}
             aria-hidden="true"
             alt=""
-            className="pointer-events-none absolute left-[67.95%] top-[18%] w-[77px] select-none lg:left-[76.8%] lg:top-[64.4%] lg:w-[168px]"
+            className="pointer-events-none absolute z-[2] left-[67.95%] top-[18%] w-[77px] select-none lg:left-[76.8%] lg:top-[64.4%] lg:w-[168px]"
             src="/images/v2/badge.png"
           />
 

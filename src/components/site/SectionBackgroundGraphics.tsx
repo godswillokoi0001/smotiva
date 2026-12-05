@@ -17,6 +17,8 @@ type SectionBackgroundGraphicsProps = {
   /** Cluster size in design pixels of the 1440px artboard. */
   width?: number;
   height?: number;
+  /** Ring opacity; the dark sections use a lower value so the rings stay subtle. */
+  opacity?: number;
   /** Ring size in design pixels. */
   ringWidth?: number;
   ringHeight?: number;
@@ -41,6 +43,7 @@ export const SectionBackgroundGraphics = ({
   height = 1150,
   ringWidth = 892,
   ringHeight,
+  opacity,
 }: SectionBackgroundGraphicsProps): JSX.Element => (
   <div
     aria-hidden="true"
@@ -62,7 +65,7 @@ export const SectionBackgroundGraphics = ({
             left: `${((position.left / width) * 100).toFixed(3)}%`,
             top: `${((position.top / height) * 100).toFixed(3)}%`,
             backgroundColor: tones[tone],
-            opacity: index === 0 ? 0.18 : 0.2,
+            opacity: opacity ?? (index === 0 ? 0.18 : 0.2),
           }}
         />
       ))}
