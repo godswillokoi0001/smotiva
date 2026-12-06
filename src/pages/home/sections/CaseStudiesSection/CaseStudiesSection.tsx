@@ -34,6 +34,7 @@ export const CaseStudiesSection = (): JSX.Element => {
               <Link
                 className="group relative mx-auto block aspect-square h-auto w-full max-w-[272px] overflow-hidden rounded-[24px] bg-sky md:aspect-auto md:h-[380px] md:max-w-none lg:h-[465px]"
                 href={card.href}
+                {...(card.href.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               >
                 <img
                   className="h-full w-full animate-kenburns object-cover"
