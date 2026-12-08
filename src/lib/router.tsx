@@ -32,6 +32,7 @@ export type RoutePath =
   | "/case-studies"
   | "/case-studies/rayto-prolog"
   | "/blog"
+  | "/blog/digital-gap-businesses-online-presence"
   | "/contact"
   | "/support"
   | "/privacy"
@@ -59,6 +60,7 @@ export const ROUTES: RoutePath[] = [
   "/who-we-work-with",
   "/case-studies",
   "/blog",
+  "/blog/digital-gap-businesses-online-presence",
   "/contact",
   "/support",
   "/privacy",

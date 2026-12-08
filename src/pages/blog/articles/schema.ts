@@ -1,0 +1,67 @@
+import type { Article } from "./types";
+
+type SchemaContext = {
+  /** Absolute URL of the article page. */
+  url: string;
+  /** Absolute site origin, e.g. "https://example.com". */
+  origin: string;
+  /** Absolute URL of the featured image, when one is set. */
+  imageUrl?: string;
+};
+
+/**
+ * BlogPosting structured data. Publication and modification dates are
+ * deliberately omitted: no verified date has been supplied for the article,
+ * and inventing one would make the markup inaccurate.
+ */
+export const buildArticleJsonLd = (article: Article, context: SchemaContext) => ({
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: article.title,
+  description: article.seo.description,
+  ...(context.imageUrl ? { image: [context.imageUrl] } : {}),
+  author: {
+    "@type": "Organization",
+    name: article.author,
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "Smotiva Digital Ltd",
+    url: context.origin,
+  },
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": context.url,
+  },
+  url: context.url,
+  articleSection: article.category,
+  keywords: article.seo.keywords.join(", "),
+  inLanguage: "en",
+  isAccessibleForFree: true,
+});
+
+/** Breadcrumb trail matching the article's place in the site hierarchy. */
+export const buildArticleBreadcrumbJsonLd = (article: Article, context: SchemaContext) => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: `${context.origin}/`,
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Blog",
+      item: `${context.origin}/blog`,
+    },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: article.title,
+      item: context.url,
+    },
+  ],
+});

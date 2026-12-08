@@ -38,7 +38,9 @@ const spaFallback = (): Plugin => ({
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), spaFallback()],
-  base: "./",
+  // Absolute base so nested routes such as /blog/<slug> still resolve their
+  // built assets when the host serves index.html for a deep link.
+  base: "/",
   server: {
     host: "0.0.0.0",
     port: 3000,

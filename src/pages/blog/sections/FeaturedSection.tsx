@@ -1,3 +1,4 @@
+import type { Article } from "../articles/types";
 import { RingCluster } from "../../services/components/RingCluster";
 import { Link } from "../../../lib/router";
 
@@ -8,9 +9,13 @@ const ringOffsets = [
   { left: 0, top: 258 },
 ];
 
-/** Featured article: image beside the headline, excerpt and read link. */
-export const FeaturedSection = (): JSX.Element => (
-  <section className="relative w-full overflow-hidden bg-cream lg:h-[534px]">
+type FeaturedSectionProps = {
+  article: Article;
+};
+
+/** Featured article: image beside the category, headline, excerpt and read link. */
+export const FeaturedSection = ({ article }: FeaturedSectionProps): JSX.Element => (
+  <section className="relative w-full overflow-hidden bg-cream lg:min-h-[534px]">
     <RingCluster
       tone="#FF5757"
       className="left-[-47.99vw] top-[169px] hidden lg:block"
@@ -24,8 +29,12 @@ export const FeaturedSection = (): JSX.Element => (
       <div className="w-full max-w-[522px] shrink-0 overflow-hidden rounded-[24px] lg:h-[390px] lg:w-[522px]">
         <img
           className="h-full w-full object-cover"
-          src="/images/blog/featured.jpg"
-          alt="A team reviewing colours and layouts at a table"
+          src={article.featuredImage.src}
+          alt={article.featuredImage.alt}
+          width={article.featuredImage.width}
+          height={article.featuredImage.height}
+          loading="lazy"
+          decoding="async"
         />
       </div>
 
@@ -33,19 +42,21 @@ export const FeaturedSection = (): JSX.Element => (
         <p className="font-lufga text-[24px] font-semibold leading-[32px] text-ink md:text-[28px] md:leading-[40px] lg:text-[32px] lg:leading-[56px]">
           Featured article
         </p>
-        <h2 className="max-w-[450px] font-lufga text-[22px] font-semibold leading-[30px] text-[#47494d] md:text-[24px] md:leading-[32px]">
-          Your Business Is Good. So Why Doesn&apos;t Your Website Show It?
+        <p className="font-lufga text-[11px] font-semibold uppercase leading-5 tracking-[0.18em] text-coral md:text-xs">
+          {article.category}
+        </p>
+        <h2 className="max-w-[542px] font-lufga text-[22px] font-semibold leading-[30px] text-[#47494d] md:text-[26px] md:leading-[34px]">
+          {article.title}
         </h2>
         <p className="font-general text-base font-normal leading-[27px] text-ink md:text-[18px] md:leading-[30px]">
-          Your business may offer excellent products or services, but if your website doesn&apos;t
-          communicate that clearly, visitors may never see the value. Let&apos;s look at the common gaps
-          that make websites harder to understand and what you can do about them
+          {article.excerpt}
         </p>
         <Link
           className="font-lufga text-base font-medium leading-6 text-ink underline-offset-4 transition-opacity hover:opacity-70"
-          href="/blog"
+          href={article.path}
         >
           Read Article →
+          <span className="sr-only">: {article.title}</span>
         </Link>
       </div>
     </div>

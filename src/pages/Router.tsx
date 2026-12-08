@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { BackToTop } from "../components/site/BackToTop";
 import { usePageSectionMotion } from "../components/site/anim";
 import { useRouter, type RoutePath } from "../lib/router";
+import { applyRouteMeta, type StructuredDataContext } from "../lib/seo";
 import { HomePage } from "./HomePage";
 import { AboutPage } from "./AboutPage";
 import { ServicesPage } from "./ServicesPage";
@@ -13,11 +14,23 @@ import { ContactPage } from "./ContactPage";
 import { CaseStudiesPage } from "./CaseStudiesPage";
 import { RaytoPrologPage } from "./rayto-prolog/RaytoPrologPage";
 import { BlogPage } from "./blog/BlogPage";
+import { ArticlePage } from "./blog/article/ArticlePage";
+import { articles } from "./blog/articles";
+import {
+  buildArticleBreadcrumbJsonLd,
+  buildArticleJsonLd,
+} from "./blog/articles/schema";
 import { PlaceholderPage } from "./PlaceholderPage";
 
 type RouteDefinition = {
   path: RoutePath;
   title: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  keywords?: string[];
+  type?: "website" | "article";
+  jsonLd?: (context: StructuredDataContext) => object[];
   render: () => JSX.Element;
 };
 
@@ -35,6 +48,8 @@ const pageTitles: Record<RoutePath, string> = {
   "/case-studies": "Case Studies — Smotiva",
   "/case-studies/rayto-prolog": "Rayto Prolog Case Study — Smotiva",
   "/blog": "Blog — Smotiva",
+  "/blog/digital-gap-businesses-online-presence":
+    "The Digital Gap: Why Businesses Need a Strong Online Presence",
   "/contact": "Contact — Smotiva",
   "/support": "Support — Smotiva",
   "/privacy": "Privacy — Smotiva",
@@ -42,6 +57,22 @@ const pageTitles: Record<RoutePath, string> = {
 };
 
 const placeholder = (title: string) => () => <PlaceholderPage title={title} />;
+
+/** One route per published article, generated from the article registry. */
+const articleRoutes: RouteDefinition[] = articles.map((article) => ({
+  path: article.path,
+  title: article.seo.title,
+  description: article.seo.description,
+  image: article.featuredImage.src,
+  imageAlt: article.featuredImage.alt,
+  keywords: article.seo.keywords,
+  type: "article",
+  jsonLd: (context) => [
+    buildArticleJsonLd(article, context),
+    buildArticleBreadcrumbJsonLd(article, context),
+  ],
+  render: () => <ArticlePage article={article} />,
+}));
 
 /** The route table. Add a page here and it is routable everywhere. */
 export const routeTable: RouteDefinition[] = [
@@ -68,16 +99,12 @@ export const routeTable: RouteDefinition[] = [
     render: () => <RaytoPrologPage />,
   },
   { path: "/blog", title: pageTitles["/blog"], render: () => <BlogPage /> },
+  ...articleRoutes,
   { path: "/contact", title: pageTitles["/contact"], render: () => <ContactPage /> },
   { path: "/support", title: pageTitles["/support"], render: placeholder("Support") },
   { path: "/privacy", title: pageTitles["/privacy"], render: placeholder("Privacy") },
   { path: "/terms", title: pageTitles["/terms"], render: placeholder("Terms") },
 ];
-
-const setMeta = (selector: string, attribute: string, value: string) => {
-  const element = document.head.querySelector(selector);
-  if (element) element.setAttribute(attribute, value);
-};
 
 const AnimatedRoute = ({
   path,
@@ -106,9 +133,17 @@ export const Router = (): JSX.Element => {
   const match = routeTable.find((route) => route.path === path);
 
   useEffect(() => {
-    const title = match?.title ?? "Page not found — Smotiva";
-    document.title = title;
-    setMeta('link[rel="canonical"]', "href", window.location.pathname);
+    applyRouteMeta({
+      title: match?.title ?? "Page not found — Smotiva",
+      description: match?.description,
+      canonicalPath: window.location.pathname,
+      image: match?.image,
+      imageAlt: match?.imageAlt,
+      keywords: match?.keywords,
+      type: match?.type,
+      noindex: !match,
+      jsonLd: match?.jsonLd,
+    });
   }, [match, path]);
 
   const pageContent = match ? match.render() : <PlaceholderPage title="Page not found" />;
