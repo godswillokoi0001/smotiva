@@ -1,7 +1,7 @@
 import {
   validateContactSubmission,
   type ContactFormValues,
-} from "../src/lib/contactValidation";
+} from "../src/lib/contactValidation.js";
 
 /**
  * Vercel serverless endpoint used by the contact form.
