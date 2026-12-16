@@ -6,10 +6,12 @@
  * a "What we can help with" row. Brand Strategy uses a slightly narrower row,
  * which is why `layout` exists.
  */
+import type { ServiceSlug } from "../../../lib/routes";
+
 export type ServiceDetailLayout = "wide" | "narrow";
 
 export type ServiceDetail = {
-  slug: string;
+  slug: ServiceSlug;
   /** Document title suffix, e.g. "Brand Strategy — Smotiva". */
   title: string;
   label: string;
@@ -199,6 +201,3 @@ The approach depends on your business goals, audience and the support you need.`
     layout: "wide",
   },
 ];
-
-export const serviceDetailBySlug = (slug: string): ServiceDetail | undefined =>
-  serviceDetails.find((service) => service.slug === slug);

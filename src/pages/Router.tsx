@@ -1,9 +1,10 @@
 import { useEffect } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { BackToTop } from "../components/site/BackToTop";
 import { usePageSectionMotion } from "../components/site/anim";
 import { useRouter, type RoutePath } from "../lib/router";
 import { applyRouteMeta, type StructuredDataContext } from "../lib/seo";
+import { STATIC_PAGE_TITLES } from "../lib/routes";
 import { HomePage } from "./HomePage";
 import { AboutPage } from "./AboutPage";
 import { ServicesPage } from "./ServicesPage";
@@ -34,28 +35,6 @@ type RouteDefinition = {
   render: () => JSX.Element;
 };
 
-const pageTitles: Record<RoutePath, string> = {
-  "/": "Smotiva — Branding & Web Agency",
-  "/about": "About — Smotiva",
-  "/services": "Services — Smotiva",
-  "/services/brand-strategy": "Brand Strategy — Smotiva",
-  "/services/brand-identity-design": "Brand Identity & Design — Smotiva",
-  "/services/website-design-development": "Website Design & Development — Smotiva",
-  "/services/content-creation-video-production": "Content Creation & Video Production — Smotiva",
-  "/services/content-brand-communication": "Content & Brand Communication — Smotiva",
-  "/services/social-media-digital-marketing": "Social Media & Digital Marketing — Smotiva",
-  "/who-we-work-with": "Who We Work With — Smotiva",
-  "/case-studies": "Case Studies — Smotiva",
-  "/case-studies/rayto-prolog": "Rayto Prolog Case Study — Smotiva",
-  "/blog": "Blog — Smotiva",
-  "/blog/digital-gap-businesses-online-presence":
-    "The Digital Gap: Why Businesses Need a Strong Online Presence",
-  "/contact": "Contact — Smotiva",
-  "/support": "Support — Smotiva",
-  "/privacy": "Privacy — Smotiva",
-  "/terms": "Terms — Smotiva",
-};
-
 const placeholder = (title: string) => () => <PlaceholderPage title={title} />;
 
 /** One route per published article, generated from the article registry. */
@@ -74,36 +53,37 @@ const articleRoutes: RouteDefinition[] = articles.map((article) => ({
   render: () => <ArticlePage article={article} />,
 }));
 
-/** The route table. Add a page here and it is routable everywhere. */
+/** The route table. Paths come from the central registry in lib/routes.ts. */
 export const routeTable: RouteDefinition[] = [
-  { path: "/", title: pageTitles["/"], render: () => <HomePage /> },
-  { path: "/about", title: pageTitles["/about"], render: () => <AboutPage /> },
-  { path: "/services", title: pageTitles["/services"], render: () => <ServicesPage /> },
-  ...serviceDetails.map((service) => {
-    const path = `/services/${service.slug}` as RoutePath;
-    return { path, title: pageTitles[path], render: () => <ServiceDetailPage service={service} /> };
-  }),
+  { path: "/", title: STATIC_PAGE_TITLES["/"], render: () => <HomePage /> },
+  { path: "/about", title: STATIC_PAGE_TITLES["/about"], render: () => <AboutPage /> },
+  { path: "/services", title: STATIC_PAGE_TITLES["/services"], render: () => <ServicesPage /> },
+  ...serviceDetails.map((service) => ({
+    path: `/services/${service.slug}` as RoutePath,
+    title: service.title,
+    render: () => <ServiceDetailPage service={service} />,
+  })),
   {
     path: "/who-we-work-with",
-    title: pageTitles["/who-we-work-with"],
+    title: STATIC_PAGE_TITLES["/who-we-work-with"],
     render: () => <WhoWeWorkWithPage />,
   },
   {
     path: "/case-studies",
-    title: pageTitles["/case-studies"],
+    title: STATIC_PAGE_TITLES["/case-studies"],
     render: () => <CaseStudiesPage />,
   },
   {
     path: "/case-studies/rayto-prolog",
-    title: pageTitles["/case-studies/rayto-prolog"],
+    title: STATIC_PAGE_TITLES["/case-studies/rayto-prolog"],
     render: () => <RaytoPrologPage />,
   },
-  { path: "/blog", title: pageTitles["/blog"], render: () => <BlogPage /> },
+  { path: "/blog", title: STATIC_PAGE_TITLES["/blog"], render: () => <BlogPage /> },
   ...articleRoutes,
-  { path: "/contact", title: pageTitles["/contact"], render: () => <ContactPage /> },
-  { path: "/support", title: pageTitles["/support"], render: placeholder("Support") },
-  { path: "/privacy", title: pageTitles["/privacy"], render: placeholder("Privacy") },
-  { path: "/terms", title: pageTitles["/terms"], render: placeholder("Terms") },
+  { path: "/contact", title: STATIC_PAGE_TITLES["/contact"], render: () => <ContactPage /> },
+  { path: "/support", title: STATIC_PAGE_TITLES["/support"], render: placeholder("Support") },
+  { path: "/privacy", title: STATIC_PAGE_TITLES["/privacy"], render: placeholder("Privacy") },
+  { path: "/terms", title: STATIC_PAGE_TITLES["/terms"], render: placeholder("Terms") },
 ];
 
 const AnimatedRoute = ({
@@ -114,14 +94,15 @@ const AnimatedRoute = ({
   children: JSX.Element;
 }): JSX.Element => {
   const pageMotionRef = usePageSectionMotion<HTMLDivElement>(path !== "/", path);
+  const reduceMotion = useReducedMotion();
 
   return (
     <motion.div
       ref={pageMotionRef}
-      initial={{ opacity: 0, y: 8 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -4 }}
-      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+      exit={reduceMotion ? undefined : { opacity: 0, y: -4 }}
+      transition={reduceMotion ? { duration: 0 } : { duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
@@ -136,7 +117,7 @@ export const Router = (): JSX.Element => {
     applyRouteMeta({
       title: match?.title ?? "Page not found — Smotiva",
       description: match?.description,
-      canonicalPath: window.location.pathname,
+      canonicalPath: match?.path ?? window.location.pathname,
       image: match?.image,
       imageAlt: match?.imageAlt,
       keywords: match?.keywords,

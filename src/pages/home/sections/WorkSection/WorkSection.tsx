@@ -1,6 +1,6 @@
 import { Brush } from "../../../../components/site/Brush";
 import { Reveal, TextReveal } from "../../../../components/site/anim";
-import { Link } from "../../../../lib/router";
+import { Button } from "../../../../components/ui/button";
 
 export const WorkSection = (): JSX.Element => {
   return (
@@ -23,12 +23,12 @@ export const WorkSection = (): JSX.Element => {
               Explore selected work to see how we approach real business needs,
               from brand identity to website design.
             </p>
-            <Link
-              className="inline-flex h-[60px] w-fit items-center justify-center whitespace-nowrap rounded-xl bg-brand px-5 font-lufga text-base font-semibold leading-7 text-white transition-transform duration-300 hover:-translate-y-0.5 md:w-full md:px-7 lg:w-[251px]"
+            <Button
+              className="w-fit px-5 shadow-none hover:-translate-y-0.5 md:w-full md:px-7 lg:w-[251px]"
               href="/case-studies"
             >
               Explore All Case Studies→
-            </Link>
+            </Button>
           </div>
         </Reveal>
       </div>

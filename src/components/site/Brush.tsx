@@ -1,4 +1,5 @@
 import { useEffect, useRef, type CSSProperties } from "react";
+import { useReducedMotion } from "framer-motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { cn } from "../../lib/utils";
@@ -51,6 +52,7 @@ const HIDDEN = "inset(-4px 100% -4px 0)";
 
 export const Brush = ({ className, size = "lg", x, still }: BrushProps): JSX.Element => {
   const revealRef = useRef<HTMLSpanElement | null>(null);
+  const reduceMotion = useReducedMotion();
   const src = `/images/brushes/${files[String(size)] ?? "brush-170"}.svg`;
   const box = cn(
     "pointer-events-none absolute left-1/2 top-[calc(100%+2px)] block max-w-none -translate-x-1/2 select-none",
@@ -62,7 +64,7 @@ export const Brush = ({ className, size = "lg", x, still }: BrushProps): JSX.Ele
 
   useEffect(() => {
     const element = revealRef.current;
-    if (!element || still) return;
+    if (!element || still || reduceMotion) return;
 
     const context = gsap.context(() => {
       gsap.fromTo(
@@ -82,14 +84,14 @@ export const Brush = ({ className, size = "lg", x, still }: BrushProps): JSX.Ele
     }, element);
 
     return () => context.revert();
-  }, [still]);
+  }, [still, reduceMotion]);
 
   return (
     <span aria-hidden="true" className={box} style={style}>
       <span
         ref={revealRef}
         className="block"
-        style={!still ? { clipPath: HIDDEN } : undefined}
+        style={!still && !reduceMotion ? { clipPath: HIDDEN } : undefined}
       >
         <img alt="" className="block w-full max-w-none" src={src} />
       </span>

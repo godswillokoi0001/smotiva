@@ -1,6 +1,6 @@
 import type { Article } from "../articles/types";
 import { RingCluster } from "../../services/components/RingCluster";
-import { Link } from "../../../lib/router";
+import { Button } from "../../../components/ui/button";
 
 const ringOffsets = [
   { left: 198, top: 0 },
@@ -48,16 +48,15 @@ export const FeaturedSection = ({ article }: FeaturedSectionProps): JSX.Element 
         <h2 className="max-w-[542px] font-lufga text-[22px] font-semibold leading-[30px] text-[#47494d] md:text-[26px] md:leading-[34px]">
           {article.title}
         </h2>
-        <p className="font-general text-base font-normal leading-[27px] text-ink md:text-[18px] md:leading-[30px]">
-          {article.excerpt}
-        </p>
-        <Link
-          className="font-lufga text-base font-medium leading-6 text-ink underline-offset-4 transition-opacity hover:opacity-70"
-          href={article.path}
-        >
+        {article.excerpt ? (
+          <p className="font-general text-base font-normal leading-[27px] text-ink md:text-[18px] md:leading-[30px]">
+            {article.excerpt}
+          </p>
+        ) : null}
+        <Button variant="text" className="text-base leading-6" href={article.path}>
           Read Article →
           <span className="sr-only">: {article.title}</span>
-        </Link>
+        </Button>
       </div>
     </div>
   </section>

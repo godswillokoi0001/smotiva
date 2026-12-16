@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 import { Brush } from "./Brush";
-import { Link } from "../../lib/router";
+import { Button } from "../ui/button";
 import { contactHref } from "../../lib/navigation";
 
 type EditorialCtaProps = {
   heading: ReactNode;
   body: ReactNode;
+  ctaLabel?: string;
   /** Card height from Figma: 599px on Rayto Prolog, 572px on Blog. */
   cardClassName?: string;
   /** Section height from Figma: 695px on Rayto Prolog, 668px on Blog. */
@@ -18,6 +19,7 @@ type EditorialCtaProps = {
 export const EditorialCta = ({
   heading,
   body,
+  ctaLabel = "Let's Talk About Your Business",
   cardClassName = "lg:min-h-[599px]",
   sectionClassName = "lg:h-[695px]",
   headingClassName = "max-w-[306px] md:max-w-[532px]",
@@ -43,12 +45,9 @@ export const EditorialCta = ({
           </div>
         </div>
 
-        <Link
-          className="inline-flex h-[60px] items-center justify-center rounded-xl bg-coral px-7 font-lufga text-base font-semibold leading-7 text-white shadow-effect-shadow-small transition-colors hover:bg-coral/90"
-          href={contactHref}
-        >
-          Let&apos;s Talk About Your Business
-        </Link>
+        <Button variant="secondary" href={contactHref}>
+          {ctaLabel}
+        </Button>
       </div>
     </div>
   </section>

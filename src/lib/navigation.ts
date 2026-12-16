@@ -1,15 +1,9 @@
-import type { RoutePath } from "../lib/router";
+import type { RoutePath } from "./routes";
 
-/**
- * Single source of truth for the site's navigation. Every route in the router
- * appears here exactly once, and both the Navbar and the Footer read from it,
- * so a page can never be reachable from one place and not the other.
- */
+/** A text link in the site's header or footer. */
 export type NavItem = {
   label: string;
   path: RoutePath;
-  /** Optional section on that page, e.g. "contact". */
-  hash?: string;
 };
 
 export const primaryNav: NavItem[] = [
@@ -20,17 +14,41 @@ export const primaryNav: NavItem[] = [
   { label: "Blog", path: "/blog" },
 ];
 
-export const footerNav: NavItem[] = [
-  { label: "Home", path: "/" },
-  { label: "About", path: "/about" },
-  { label: "Services", path: "/services" },
-  { label: "Case Studies", path: "/case-studies" },
-  { label: "Blog", path: "/blog" },
-  { label: "Contact", path: "/contact" },
-  { label: "Support", path: "/support" },
-  { label: "Privacy", path: "/privacy" },
-  { label: "Terms", path: "/terms" },
+/**
+ * Footer columns are explicit groups, not slices of one flat array. Moving a
+ * link therefore cannot silently move another link into a different column.
+ */
+export type FooterNavGroup = {
+  id: string;
+  items: NavItem[];
+};
+
+export const footerNavGroups: FooterNavGroup[] = [
+  {
+    id: "company",
+    items: [
+      { label: "Home", path: "/" },
+      { label: "About", path: "/about" },
+      { label: "Services", path: "/services" },
+    ],
+  },
+  {
+    id: "work",
+    items: [
+      { label: "Blog", path: "/blog" },
+      { label: "Contact", path: "/contact" },
+      { label: "Case studies", path: "/case-studies" },
+    ],
+  },
+  {
+    id: "legal",
+    items: [
+      { label: "Support", path: "/support" },
+      { label: "Privacy", path: "/privacy" },
+      { label: "Terms", path: "/terms" },
+    ],
+  },
 ];
 
 /** The primary contact action opens the dedicated contact page. */
-export const contactHref = "/contact";
+export const contactHref: RoutePath = "/contact";

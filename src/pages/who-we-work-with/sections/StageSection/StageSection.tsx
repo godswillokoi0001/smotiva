@@ -1,5 +1,5 @@
 import { cn } from "../../../../lib/utils";
-import { Link } from "../../../../lib/router";
+import { Button } from "../../../../components/ui/button";
 import { contactHref } from "../../../../lib/navigation";
 import { RingCluster } from "../../../services/components/RingCluster";
 
@@ -131,12 +131,9 @@ export const StageSection = ({
           >
             {body}
           </p>
-          <Link
-            className="inline-flex h-[63px] items-center justify-center rounded-xl border-[1.5px] border-ink px-[30px] font-lufga text-base font-semibold leading-7 text-ink shadow-effect-shadow-small transition-colors hover:bg-ink/5 lg:text-lg"
-            href={contactHref}
-          >
+          <Button variant="outline" size="lg" className="px-[30px]" href={contactHref}>
             {cta}
-          </Link>
+          </Button>
         </div>
       </div>
     </section>

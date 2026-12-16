@@ -1,4 +1,4 @@
-import { SocialLinks } from "../../../../components/site/Footer";
+import { SocialLinks } from "../../../../components/site/SocialLinks";
 
 export const ContactSocialSection = (): JSX.Element => {
   return (

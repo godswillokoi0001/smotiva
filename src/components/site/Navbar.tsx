@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "../../lib/utils";
+import { Button } from "../ui/button";
 import { contactHref, primaryNav } from "../../lib/navigation";
 import { captureCtaClick } from "../../lib/posthog";
 import { Link, useRouter } from "../../lib/router";
@@ -52,13 +53,13 @@ export const Navbar = (): JSX.Element => {
             </ul>
           </nav>
 
-          <Link
-            className="hidden h-[60px] shrink-0 items-center justify-center rounded-xl bg-brand px-7 font-lufga text-base font-semibold leading-7 text-white shadow-effect-shadow-small transition-colors hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-cream md:inline-flex"
+          <Button
+            className="hidden shrink-0 md:inline-flex"
             href={contactHref}
             onClick={() => captureCtaClick("contact_us", "navbar")}
           >
             Contact Us
-          </Link>
+          </Button>
 
           <button
             type="button"
@@ -117,8 +118,9 @@ export const Navbar = (): JSX.Element => {
                 </li>
               ))}
             </ul>
-            <Link
-              className="mt-6 inline-flex h-[60px] w-full items-center justify-center rounded-xl bg-brand font-lufga text-base font-semibold leading-7 text-white shadow-effect-shadow-small md:hidden"
+            <Button
+              fullWidth
+              className="mt-6 md:hidden"
               href={contactHref}
               onClick={() => {
                 captureCtaClick("contact_us", "navbar_mobile");
@@ -126,7 +128,7 @@ export const Navbar = (): JSX.Element => {
               }}
             >
               Contact Us
-            </Link>
+            </Button>
           </motion.nav>
         )}
       </AnimatePresence>

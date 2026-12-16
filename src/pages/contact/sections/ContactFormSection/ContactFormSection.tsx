@@ -1,20 +1,19 @@
 import { ChevronDown, Clock, ShieldCheck } from "lucide-react";
+import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { Button } from "../../../../components/ui/button";
+import {
+  CONTACT_SERVICES,
+  CONTACT_SUBJECTS,
+  validateContactSubmission,
+  type ContactField,
+  type ContactFormErrors,
+} from "../../../../lib/contactValidation";
 
 const inputClass =
-  "mt-[25px] block h-[56px] w-full rounded-full border border-[#1f1f1f] bg-transparent px-6 font-general text-base font-normal leading-7 text-ink placeholder:text-ink/60 focus:outline-none focus:ring-2 focus:ring-brand/40";
+  "mt-[25px] block h-[56px] w-full rounded-full border border-[#1f1f1f] bg-transparent px-6 font-general text-base font-normal leading-7 text-ink placeholder:text-ink/60 focus:outline-none focus:ring-2 focus:ring-brand/40 aria-invalid:border-coral";
 
 const labelClass =
   "block font-general text-base font-normal leading-[27px] text-ink lg:text-[18px]";
-
-const services = [
-  "Brand Strategy",
-  "Brand Identity & Design",
-  "Website Design & Development",
-  "Content Creation",
-  "Content & Brand Communication",
-];
-
-const subjects = ["General Inquiry", "Project Request", "Collaboration", "Support"];
 
 const cards = [
   {
@@ -29,16 +28,34 @@ const cards = [
   },
 ];
 
+const DELIVERY_ERROR =
+  "We could not send your message right now. Please try again or email contact@smotiva.com.";
+
+type FormStatus =
+  | { state: "idle" | "submitting"; message?: undefined }
+  | { state: "success" | "error"; message: string };
+
+const FieldError = ({ id, message }: { id: string; message?: string }): JSX.Element | null =>
+  message ? (
+    <p id={`${id}-error`} className="mt-2 font-general text-sm leading-6 text-coral">
+      {message}
+    </p>
+  ) : null;
+
 const SelectField = ({
   id,
   label,
   placeholder,
   options,
+  error,
+  onChange,
 }: {
-  id: string;
+  id: ContactField;
   label: string;
   placeholder: string;
-  options: string[];
+  options: readonly string[];
+  error?: string;
+  onChange: (event: ChangeEvent<HTMLSelectElement>) => void;
 }): JSX.Element => (
   <div>
     <label className={labelClass} htmlFor={id}>
@@ -49,6 +66,9 @@ const SelectField = ({
         id={id}
         name={id}
         defaultValue=""
+        onChange={onChange}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? `${id}-error` : undefined}
         className={`${inputClass} appearance-none pr-12`}
       >
         <option value="" disabled>
@@ -65,10 +85,139 @@ const SelectField = ({
         aria-hidden="true"
       />
     </div>
+    <FieldError id={id} message={error} />
   </div>
 );
 
+const readFieldErrors = (payload: unknown): ContactFormErrors | null => {
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) return null;
+  const errors = (payload as { errors?: unknown }).errors;
+  if (!errors || typeof errors !== "object" || Array.isArray(errors)) return null;
+
+  const result: ContactFormErrors = {};
+  const contactFields: ContactField[] = [
+    "name",
+    "email",
+    "phone",
+    "service",
+    "company",
+    "subject",
+    "message",
+  ];
+  contactFields.forEach((field) => {
+    const value = (errors as Record<string, unknown>)[field];
+    if (typeof value === "string") result[field] = value;
+  });
+  return Object.keys(result).length > 0 ? result : null;
+};
+
 export const ContactFormSection = (): JSX.Element => {
+  const [errors, setErrors] = useState<ContactFormErrors>({});
+  const [status, setStatus] = useState<FormStatus>({ state: "idle" });
+  const startedAtRef = useRef(Date.now());
+  const submittingRef = useRef(false);
+
+  const clearFieldError = (field: ContactField) => {
+    setErrors((current) => {
+      if (!current[field]) return current;
+      const next = { ...current };
+      delete next[field];
+      return next;
+    });
+    if (status.state === "error") setStatus({ state: "idle" });
+  };
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (submittingRef.current) return;
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const rawSubmission = {
+      name: formData.get("name"),
+      email: formData.get("email"),
+      phone: formData.get("phone"),
+      service: formData.get("service"),
+      company: formData.get("company"),
+      subject: formData.get("subject"),
+      message: formData.get("message"),
+    };
+    const validation = validateContactSubmission(rawSubmission);
+    if (validation.values === undefined) {
+      setErrors(validation.errors);
+      setStatus({ state: "idle" });
+      const firstField = Object.keys(validation.errors)[0];
+      if (firstField) {
+        window.setTimeout(() => document.getElementById(firstField)?.focus(), 0);
+      }
+      return;
+    }
+
+    const honeypot = formData.get("website");
+    submittingRef.current = true;
+    setErrors({});
+    setStatus({ state: "submitting" });
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...validation.values,
+          website: typeof honeypot === "string" ? honeypot : "",
+          startedAt: startedAtRef.current,
+        }),
+      });
+
+      let payload: unknown = null;
+      try {
+        payload = await response.json();
+      } catch {
+        payload = null;
+      }
+
+      const ok =
+        response.ok &&
+        Boolean(payload) &&
+        typeof payload === "object" &&
+        !Array.isArray(payload) &&
+        (payload as { ok?: unknown }).ok === true;
+
+      if (!ok) {
+        const fieldErrors = readFieldErrors(payload);
+        if (fieldErrors) {
+          setErrors(fieldErrors);
+          const firstField = Object.keys(fieldErrors)[0];
+          if (firstField) {
+            window.setTimeout(() => document.getElementById(firstField)?.focus(), 0);
+          }
+        }
+        const message =
+          payload &&
+          typeof payload === "object" &&
+          !Array.isArray(payload) &&
+          typeof (payload as { error?: unknown }).error === "string"
+            ? (payload as { error: string }).error
+            : DELIVERY_ERROR;
+        setStatus({ state: "error", message });
+        return;
+      }
+
+      form.reset();
+      startedAtRef.current = Date.now();
+      setStatus({
+        state: "success",
+        message: "Thank you! Your enquiry has been sent. We'll get back to you within 24 hours.",
+      });
+    } catch {
+      setStatus({ state: "error", message: DELIVERY_ERROR });
+    } finally {
+      submittingRef.current = false;
+    }
+  };
+
+  const isSubmitting = status.state === "submitting";
+
   return (
     <section className="flex w-full justify-center bg-cream px-5 md:px-8 lg:px-12">
       <div className="mx-auto w-full max-w-[1120px] pt-16 md:pt-20">
@@ -84,9 +233,25 @@ export const ContactFormSection = (): JSX.Element => {
 
         <form
           id="inquiry-form"
-          className="mt-[50px] rounded-[20px] p-6 ring-1 ring-inset ring-[#1f1f1f] md:p-10 lg:p-20"
-          onSubmit={(event) => event.preventDefault()}
+          className="relative mt-[50px] rounded-[20px] p-6 ring-1 ring-inset ring-[#1f1f1f] md:p-10 lg:p-20"
+          onSubmit={handleSubmit}
+          noValidate
         >
+          {/* Honeypot: hidden from people and assistive technology, filled only by bots. */}
+          <div
+            aria-hidden="true"
+            className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
+          >
+            <label htmlFor="website">Website</label>
+            <input
+              id="website"
+              name="website"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+            />
+          </div>
+
           <div className="grid gap-[50px] md:grid-cols-3">
             <div>
               <label className={labelClass} htmlFor="name">
@@ -98,7 +263,13 @@ export const ContactFormSection = (): JSX.Element => {
                 type="text"
                 placeholder="Enter your Name"
                 className={inputClass}
+                autoComplete="name"
+                required
+                aria-invalid={errors.name ? true : undefined}
+                aria-describedby={errors.name ? "name-error" : undefined}
+                onChange={() => clearFieldError("name")}
               />
+              <FieldError id="name" message={errors.name} />
             </div>
             <div>
               <label className={labelClass} htmlFor="email">
@@ -110,7 +281,13 @@ export const ContactFormSection = (): JSX.Element => {
                 type="email"
                 placeholder="Enter your Email"
                 className={inputClass}
+                autoComplete="email"
+                required
+                aria-invalid={errors.email ? true : undefined}
+                aria-describedby={errors.email ? "email-error" : undefined}
+                onChange={() => clearFieldError("email")}
               />
+              <FieldError id="email" message={errors.email} />
             </div>
             <div>
               <label className={labelClass} htmlFor="phone">
@@ -122,13 +299,20 @@ export const ContactFormSection = (): JSX.Element => {
                 type="tel"
                 placeholder="Enter your Phone Number"
                 className={inputClass}
+                autoComplete="tel"
+                aria-invalid={errors.phone ? true : undefined}
+                aria-describedby={errors.phone ? "phone-error" : undefined}
+                onChange={() => clearFieldError("phone")}
               />
+              <FieldError id="phone" message={errors.phone} />
             </div>
             <SelectField
               id="service"
               label="Select Service"
               placeholder="Select your Service"
-              options={services}
+              options={CONTACT_SERVICES}
+              error={errors.service}
+              onChange={() => clearFieldError("service")}
             />
             <div>
               <label className={labelClass} htmlFor="company">
@@ -140,13 +324,20 @@ export const ContactFormSection = (): JSX.Element => {
                 type="text"
                 placeholder="Enter Name"
                 className={inputClass}
+                autoComplete="organization"
+                aria-invalid={errors.company ? true : undefined}
+                aria-describedby={errors.company ? "company-error" : undefined}
+                onChange={() => clearFieldError("company")}
               />
+              <FieldError id="company" message={errors.company} />
             </div>
             <SelectField
               id="subject"
               label="Subject"
               placeholder="Select your Subject"
-              options={subjects}
+              options={CONTACT_SUBJECTS}
+              error={errors.subject}
+              onChange={() => clearFieldError("subject")}
             />
           </div>
 
@@ -158,19 +349,43 @@ export const ContactFormSection = (): JSX.Element => {
               id="message"
               name="message"
               placeholder="Enter your Message"
-              className="mt-[14px] block h-[153px] w-full rounded-[20px] border border-[#1f1f1f] bg-transparent px-6 py-5 font-general text-base font-normal leading-7 text-ink placeholder:text-ink/60 focus:outline-none focus:ring-2 focus:ring-brand/40"
+              className="mt-[14px] block h-[153px] w-full rounded-[20px] border border-[#1f1f1f] bg-transparent px-6 py-5 font-general text-base font-normal leading-7 text-ink placeholder:text-ink/60 focus:outline-none focus:ring-2 focus:ring-brand/40 aria-invalid:border-coral"
+              required
+              aria-invalid={errors.message ? true : undefined}
+              aria-describedby={errors.message ? "message-error" : undefined}
+              onChange={() => clearFieldError("message")}
             />
+            <FieldError id="message" message={errors.message} />
           </div>
         </form>
 
-        <div className="mt-[50px] flex justify-center">
-          <button
+        <div className="mt-[50px] flex flex-col items-center justify-center">
+          <Button
             form="inquiry-form"
             type="submit"
-            className="inline-flex h-[60px] items-center justify-center rounded-xl bg-brand px-8 font-lufga text-base font-semibold leading-7 text-white shadow-effect-shadow-small transition-colors hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+            loading={isSubmitting}
+            loadingLabel="Sending..."
+            disabled={isSubmitting}
           >
             Send My Enquiry
-          </button>
+          </Button>
+          {status.state === "success" ? (
+            <p
+              role="status"
+              aria-live="polite"
+              className="mt-5 max-w-[560px] text-center font-general text-base font-normal leading-7 text-ink"
+            >
+              {status.message}
+            </p>
+          ) : null}
+          {status.state === "error" ? (
+            <p
+              role="alert"
+              className="mt-5 max-w-[560px] text-center font-general text-base font-normal leading-7 text-coral"
+            >
+              {status.message}
+            </p>
+          ) : null}
         </div>
 
         <div className="mt-[50px] grid gap-[50px] md:grid-cols-2">

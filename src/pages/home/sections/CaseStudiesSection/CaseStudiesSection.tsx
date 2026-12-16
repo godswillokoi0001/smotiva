@@ -1,5 +1,6 @@
 import { Reveal, Stagger, StaggerItem } from "../../../../components/site/anim";
 import { Link } from "../../../../lib/router";
+import { Button } from "../../../../components/ui/button";
 
 const cards = [
   {
@@ -52,12 +53,13 @@ export const CaseStudiesSection = (): JSX.Element => {
           <p className="font-lufga text-[20px] font-medium leading-8 text-ink lg:text-[24px] lg:leading-[32px]">
             Featured project: Rayto Prolog
           </p>
-          <Link
-            className="inline-flex h-[59px] items-center justify-center rounded-xl border-[1.5px] border-ink px-7 font-general text-base font-medium leading-6 text-ink transition-colors duration-300 hover:bg-ink hover:text-cream"
+          <Button
+            variant="outline"
+            className="h-[59px] font-general font-medium leading-6 shadow-none hover:bg-ink hover:text-cream"
             href="/case-studies/rayto-prolog"
           >
             View Case Study→
-          </Link>
+          </Button>
         </Reveal>
       </div>
     </section>

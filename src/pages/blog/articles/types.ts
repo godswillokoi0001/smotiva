@@ -1,7 +1,6 @@
-import type { RoutePath } from "../../../lib/router";
+import type { ArticlePath } from "../../../lib/routes";
 
-/** Any published article lives under /blog/<slug>. */
-export type ArticlePath = Extract<RoutePath, `/blog/${string}`>;
+export type { ArticlePath };
 
 export type ArticleListItem = {
   text: string;
@@ -11,8 +10,8 @@ export type ArticleListItem = {
 
 /**
  * The article body is structured data rather than markup, so the same
- * presentation is reused by every future article. Only the block types the
- * editorial team actually needs are defined here.
+ * presentation is reused by every future article. Use `{ type: "faqs" }` to
+ * place the FAQ block at the exact point in the article where it belongs.
  */
 export type ArticleBlock =
   | { type: "heading"; text: string }
@@ -20,7 +19,8 @@ export type ArticleBlock =
   | { type: "paragraph"; text: string; lead?: string }
   | { type: "list"; items: ArticleListItem[]; ordered?: boolean }
   | { type: "statement"; text: string }
-  | { type: "note"; text: string };
+  | { type: "note"; text: string }
+  | { type: "faqs" };
 
 export type ArticleFaq = {
   question: string;
@@ -33,12 +33,22 @@ export type ArticleSource = {
   url: string;
 };
 
+export type ArticleCta = {
+  heading: string;
+  body: string;
+  buttonLabel?: string;
+};
+
 export type Article = {
   slug: string;
   path: ArticlePath;
   category: string;
+  /** On-page H1. Keeps the exact editorial title. */
   title: string;
-  excerpt: string;
+  /** Optional phrase in the title that receives the brush underline. */
+  titleHighlight?: string;
+  /** Optional listing/header summary. Omit when the article has no excerpt. */
+  excerpt?: string;
   author: string;
   /** Route-level SEO. Kept separate from the on-page title where they differ. */
   seo: {
@@ -53,7 +63,11 @@ export type Article = {
     height: number;
   };
   blocks: ArticleBlock[];
-  faqs: ArticleFaq[];
-  sources: ArticleSource[];
+  faqs?: ArticleFaq[];
+  /** Heading used for the FAQ block; defaults to "Frequently Asked Questions". */
+  faqHeading?: string;
+  sources?: ArticleSource[];
   researchNote?: string;
+  /** Optional closing CTA. Omit when the article supplies its own closing copy. */
+  cta?: ArticleCta;
 };

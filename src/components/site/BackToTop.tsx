@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 
 const SCROLL_THRESHOLD = 400;
@@ -11,6 +11,7 @@ type ScrollDestination = "top" | "bottom";
 export const BackToTop = (): JSX.Element => {
   const [visible, setVisible] = useState(false);
   const [towardTop, setTowardTop] = useState(false);
+  const reduceMotion = useReducedMotion();
   const animationFrame = useRef<number | null>(null);
   const previousScrollBehavior = useRef<string | null>(null);
 
@@ -75,7 +76,7 @@ export const BackToTop = (): JSX.Element => {
         : Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     const distance = Math.abs(getDestinationY() - startY);
 
-    if (distance < 1) {
+    if (distance < 1 || reduceMotion) {
       window.scrollTo({ top: getDestinationY(), behavior: "auto" });
       return;
     }
@@ -124,12 +125,12 @@ export const BackToTop = (): JSX.Element => {
           type="button"
           aria-label={towardTop ? "Back to top" : "Scroll to bottom"}
           onClick={() => scrollTo(towardTop ? "top" : "bottom")}
-          initial={{ opacity: 0, y: 12, scale: 0.88 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 12, scale: 0.88 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 8, scale: 0.9 }}
-          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-          whileHover={{ y: -2, scale: 1.06 }}
-          whileTap={{ scale: 0.94 }}
+          transition={reduceMotion ? { duration: 0 } : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          whileHover={reduceMotion ? undefined : { y: -2, scale: 1.06 }}
+          whileTap={reduceMotion ? undefined : { scale: 0.94 }}
           className="fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-coral text-ink shadow-effect-shadow-small transition-colors hover:bg-blush-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-cream md:bottom-8 md:right-8"
         >
           <motion.span

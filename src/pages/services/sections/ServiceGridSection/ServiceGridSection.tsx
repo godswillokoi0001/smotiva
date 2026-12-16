@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Link } from "../../../../lib/router";
+import { Button } from "../../../../components/ui/button";
 import { RingCluster } from "../../components/RingCluster";
 
 type Service = {
@@ -135,12 +135,9 @@ export const ServiceGridSection = (): JSX.Element => {
               <p className="font-general text-base font-normal leading-6 text-ink">
                 {service.description}
               </p>
-              <Link
-                className="font-lufga text-base font-medium leading-6 text-ink transition-opacity hover:opacity-70"
-                href={`/services/${service.slug}`}
-              >
+              <Button variant="text" className="text-base leading-6" href={`/services/${service.slug}`}>
                 Learn More&rarr;
-              </Link>
+              </Button>
             </article>
           ))}
         </div>

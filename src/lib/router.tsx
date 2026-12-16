@@ -9,34 +9,16 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
+import { ROUTES, type RoutePath } from "./routes";
 
 /**
  * Minimal client-side router.
  *
- * The site is a single-page Vite app, so "routing" is the History API plus a
- * route table. Every internal link goes through <Link>, which keeps full page
- * reloads (and the broken `#section` links they caused) out of the way.
+ * The site is a single-page Vite app, so "routing" is the History API plus the
+ * central route registry in ./routes. Every internal link goes through <Link>,
+ * which keeps full page reloads out of the way.
  */
-
-export type RoutePath =
-  | "/"
-  | "/about"
-  | "/services"
-  | "/services/brand-strategy"
-  | "/services/brand-identity-design"
-  | "/services/website-design-development"
-  | "/services/content-creation-video-production"
-  | "/services/content-brand-communication"
-  | "/services/social-media-digital-marketing"
-  | "/who-we-work-with"
-  | "/case-studies"
-  | "/case-studies/rayto-prolog"
-  | "/blog"
-  | "/blog/digital-gap-businesses-online-presence"
-  | "/contact"
-  | "/support"
-  | "/privacy"
-  | "/terms";
+export type { RoutePath } from "./routes";
 
 export type RouterLocation = {
   /** Pathname without a trailing slash, e.g. "/about". Always starts with "/". */
@@ -46,26 +28,6 @@ export type RouterLocation = {
   /** True when `path` is not one of the known routes. */
   notFound: boolean;
 };
-
-export const ROUTES: RoutePath[] = [
-  "/",
-  "/about",
-  "/services",
-  "/services/brand-strategy",
-  "/services/brand-identity-design",
-  "/services/website-design-development",
-  "/services/content-creation-video-production",
-  "/services/content-brand-communication",
-  "/services/social-media-digital-marketing",
-  "/who-we-work-with",
-  "/case-studies",
-  "/blog",
-  "/blog/digital-gap-businesses-online-presence",
-  "/contact",
-  "/support",
-  "/privacy",
-  "/terms",
-];
 
 const normalisePath = (pathname: string): string => {
   const trimmed = pathname.replace(/\/+$/, "");
@@ -90,14 +52,27 @@ type RouterContextValue = RouterLocation & {
 
 const RouterContext = createContext<RouterContextValue | null>(null);
 
-const isExternal = (href: string) =>
-  /^(?:[a-z][a-z\d+\-.]*:)?\/\//i.test(href) ||
+/** True for absolute URLs and protocol links that the router must not handle. */
+export const isExternalHref = (href: string) =>
+  /^(?:[a-z][a-z\d+.-]*:)?\/\//i.test(href) ||
   /^(?:mailto|tel|sms):/i.test(href);
 
 const splitHref = (href: string) => {
   const [rawPath, rawHash = ""] = href.split("#");
   const [pathname, search = ""] = rawPath.split("?");
   return { pathname: pathname || "/", search, hash: rawHash };
+};
+
+const prefersReducedMotion = (): boolean =>
+  typeof window !== "undefined" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const scrollToHash = (hash: string) => {
+  const target = document.getElementById(hash);
+  target?.scrollIntoView({
+    behavior: prefersReducedMotion() ? "auto" : "smooth",
+    block: "start",
+  });
 };
 
 export const RouterProvider = ({ children }: { children: ReactNode }): JSX.Element => {
@@ -118,10 +93,7 @@ export const RouterProvider = ({ children }: { children: ReactNode }): JSX.Eleme
 
     if (hash) {
       // Wait for the destination page to paint before scrolling to its section.
-      window.requestAnimationFrame(() => {
-        const target = document.getElementById(hash);
-        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
+      window.requestAnimationFrame(() => scrollToHash(hash));
     } else {
       window.scrollTo({ top: 0, left: 0, behavior: "auto" });
     }
@@ -147,7 +119,7 @@ export const RouterProvider = ({ children }: { children: ReactNode }): JSX.Eleme
       const anchor = (event.target as Element | null)?.closest?.("a");
       const href = anchor?.getAttribute("href");
       if (!anchor || !href || anchor.target === "_blank" || anchor.hasAttribute("download")) return;
-      if (isExternal(href) || href.startsWith("#")) return;
+      if (isExternalHref(href) || href.startsWith("#")) return;
 
       // Same-site link: let the router handle it instead of reloading.
       const { pathname } = splitHref(href);
@@ -191,12 +163,11 @@ export const Link = ({ href, replace, onClick, ...rest }: LinkProps): JSX.Elemen
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
       return;
     }
-    if (isExternal(href)) return;
+    if (isExternalHref(href)) return;
 
     event.preventDefault();
     if (href.startsWith("#")) {
-      const target = document.getElementById(href.slice(1));
-      target?.scrollIntoView({ behavior: "smooth", block: "start" });
+      scrollToHash(href.slice(1));
       window.history.replaceState(window.history.state, "", href);
       return;
     }

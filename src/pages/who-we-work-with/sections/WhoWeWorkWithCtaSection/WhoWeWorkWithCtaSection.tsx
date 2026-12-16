@@ -1,6 +1,6 @@
-import { Link } from "../../../../lib/router";
 import { contactHref } from "../../../../lib/navigation";
 import { Brush } from "../../../../components/site/Brush";
+import { Button } from "../../../../components/ui/button";
 
 export const WhoWeWorkWithCtaSection = (): JSX.Element => {
   return (
@@ -32,12 +32,9 @@ export const WhoWeWorkWithCtaSection = (): JSX.Element => {
             </p>
           </div>
 
-          <Link
-            className="inline-flex h-[60px] w-[285px] items-center justify-center rounded-xl bg-coral px-4 font-lufga text-base font-semibold leading-7 text-white shadow-effect-shadow-small transition-colors hover:bg-coral/90"
-            href={contactHref}
-          >
+          <Button variant="secondary" className="w-[285px] px-4" href={contactHref}>
             Let&apos;s Talk About Your Business
-          </Link>
+          </Button>
         </div>
       </div>
     </section>

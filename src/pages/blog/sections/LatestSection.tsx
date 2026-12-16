@@ -26,9 +26,11 @@ export const LatestSection = ({ articles }: LatestSectionProps): JSX.Element | n
               <h3 className="font-lufga text-[28px] font-semibold leading-9 text-ink md:text-[32px] md:leading-[48px] lg:text-[32px] lg:leading-[56px]">
                 {article.title}
               </h3>
-              <p className="font-general text-base font-normal leading-[27px] text-ink md:text-[18px] md:leading-[30px] lg:min-h-[90px]">
-                {article.excerpt}
-              </p>
+              {article.excerpt ? (
+                <p className="font-general text-base font-normal leading-[27px] text-ink md:text-[18px] md:leading-[30px] lg:min-h-[90px]">
+                  {article.excerpt}
+                </p>
+              ) : null}
               <div className="h-[213px] w-full max-w-[305px] overflow-hidden rounded-[32px]">
                 <img
                   className="h-full w-full object-cover"

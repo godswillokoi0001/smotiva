@@ -2,6 +2,7 @@ import { Brush } from "../../../components/site/Brush";
 import { EditorialCta } from "../../../components/site/EditorialCta";
 import { Footer } from "../../../components/site/Footer";
 import { Navbar } from "../../../components/site/Navbar";
+import { Button } from "../../../components/ui/button";
 import { Link } from "../../../lib/router";
 import { getReadingTime } from "../articles";
 import type { Article } from "../articles/types";
@@ -12,15 +13,15 @@ type ArticlePageProps = {
 };
 
 /** Shared shell for a published article. */
-// The site's brush underline is always applied to the closing words of a
-// heading, so it never collides with the line below.
-const TITLE_HIGHLIGHT = "Digital World";
-
 export const ArticlePage = ({ article }: ArticlePageProps): JSX.Element => {
   const readingTime = getReadingTime(article);
-  const highlightIndex = article.title.indexOf(TITLE_HIGHLIGHT);
-  const titleBefore = highlightIndex === -1 ? article.title : article.title.slice(0, highlightIndex);
-  const titleAfter = highlightIndex === -1 ? "" : article.title.slice(highlightIndex + TITLE_HIGHLIGHT.length);
+  const highlight = article.titleHighlight;
+  const highlightIndex = highlight ? article.title.indexOf(highlight) : -1;
+  const hasHighlight = Boolean(highlight) && highlightIndex !== -1;
+  const titleBefore =
+    hasHighlight && highlight ? article.title.slice(0, highlightIndex) : article.title;
+  const titleAfter =
+    hasHighlight && highlight ? article.title.slice(highlightIndex + highlight.length) : "";
 
   return (
     <main className="w-full overflow-x-clip bg-cream text-ink">
@@ -54,18 +55,20 @@ export const ArticlePage = ({ article }: ArticlePageProps): JSX.Element => {
 
             <h1 className="max-w-[900px] font-lufga text-[30px] font-medium leading-[38px] tracking-[-0.03em] text-ink md:text-[42px] md:leading-[52px] lg:text-[52px] lg:leading-[62px]">
               {titleBefore}
-              {highlightIndex === -1 ? null : (
+              {hasHighlight && highlight ? (
                 <span className="relative inline-block">
-                  {TITLE_HIGHLIGHT}
+                  {highlight}
                   <Brush className="w-[120px] md:w-[160px] lg:w-[188px]" size="md" />
                 </span>
-              )}
+              ) : null}
               {titleAfter}
             </h1>
 
-            <p className="max-w-[760px] font-general text-[17px] font-medium leading-[28px] text-ink/80 md:text-[19px] md:leading-[32px]">
-              {article.excerpt}
-            </p>
+            {article.excerpt ? (
+              <p className="max-w-[760px] font-general text-[17px] font-medium leading-[28px] text-ink/80 md:text-[19px] md:leading-[32px]">
+                {article.excerpt}
+              </p>
+            ) : null}
 
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-general text-sm leading-6 text-ink/60">
               <span>{article.author}</span>
@@ -94,36 +97,27 @@ export const ArticlePage = ({ article }: ArticlePageProps): JSX.Element => {
         <div className="mx-auto w-full max-w-[760px] px-5 pb-12 pt-10 md:px-8 md:pb-16 md:pt-14">
           <ArticleBody article={article} />
 
-          <Link
-            className="mt-12 inline-flex items-center gap-2 font-lufga text-base font-medium leading-6 text-ink underline-offset-4 transition-opacity hover:opacity-70 md:mt-14"
+          <Button
+            variant="text"
+            className="mt-12 text-base font-medium leading-6 text-ink md:mt-14"
             href="/blog"
           >
             <span aria-hidden="true">←</span> Back to all articles
-          </Link>
+          </Button>
         </div>
       </article>
 
-      <EditorialCta
-        cardClassName="lg:min-h-[572px]"
-        sectionClassName="lg:h-[668px]"
-        headingClassName="max-w-[306px] md:max-w-[688px]"
-        bodyClassName="max-w-[306px] md:max-w-[688px]"
-        heading={
-          <>
-            Ready to make your business easier to{" "}
-            <span className="relative inline-block">
-              find?
-              <Brush className="hidden w-[208px] md:block" size="md" />
-            </span>
-          </>
-        }
-        body={
-          <p>
-            Tell us what you&apos;re trying to achieve and we&apos;ll help you work out
-            what needs attention first, from your brand identity to your website.
-          </p>
-        }
-      />
+      {article.cta ? (
+        <EditorialCta
+          cardClassName="lg:min-h-[572px]"
+          sectionClassName="lg:h-[668px]"
+          headingClassName="max-w-[306px] md:max-w-[688px]"
+          bodyClassName="max-w-[306px] md:max-w-[688px]"
+          heading={article.cta.heading}
+          body={<p>{article.cta.body}</p>}
+          ctaLabel={article.cta.buttonLabel}
+        />
+      ) : null}
 
       <Footer />
     </main>

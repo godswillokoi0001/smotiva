@@ -2,7 +2,7 @@ import { Brush } from "../components/site/Brush";
 import { Footer } from "../components/site/Footer";
 import { HeroScrim } from "../components/site/HeroScrim";
 import { Navbar } from "../components/site/Navbar";
-import { Link } from "../lib/router";
+import { Button } from "../components/ui/button";
 import { RingCluster } from "./services/components/RingCluster";
 
 const heroRings = [
@@ -131,9 +131,9 @@ export const CaseStudiesPage = (): JSX.Element => (
             <li>• Scope: <span className="font-normal">Branding, visual identity and website design</span></li>
             <li>• Project focus: <span className="font-normal">Creating a more consistent brand presentation and digital presence</span></li>
           </ul>
-          <Link className="inline-flex h-[60px] w-fit items-center justify-center rounded-xl bg-brand px-7 font-lufga text-base font-semibold leading-7 text-white shadow-effect-shadow-small" href="/case-studies/rayto-prolog">
+          <Button className="w-fit" href="/case-studies/rayto-prolog">
             Explore the Rayto Prolog Case Study
-          </Link>
+          </Button>
         </div>
       </div>
     </section>
@@ -161,7 +161,7 @@ export const CaseStudiesPage = (): JSX.Element => (
         <div className="flex flex-col items-start gap-6">
           <h2 className="font-lufga text-[32px] font-semibold leading-9 md:text-[44px] md:leading-[52px] lg:w-[450px] lg:text-[48px] lg:leading-[56px]">More than a finished design</h2>
           <p className="max-w-[468px] font-general text-base leading-[27px] md:text-lg md:leading-[30px]">A finished design shows you what the work looks like. A case study should also help you understand why the work was done, what the project needed and how the different pieces came together. That&apos;s why we aim to share the thinking behind our projects, not just the final visuals.</p>
-          <Link className="inline-flex h-[63px] items-center justify-center rounded-xl border-[1.5px] border-ink px-7 font-lufga text-base font-semibold leading-7 shadow-effect-shadow-small" href="/contact">Bring Your Brand Up to Date</Link>
+          <Button variant="outline" size="lg" href="/contact">Bring Your Brand Up to Date</Button>
         </div>
         <div className="relative w-full overflow-hidden rounded-[24px] lg:h-[390px]">
           <img className="h-full w-full object-cover" src="/images/case/case-thinking.jpg" alt="A designer reviewing a website layout on a laptop" />
@@ -182,7 +182,7 @@ export const CaseStudiesPage = (): JSX.Element => (
             Have a project in <span className="relative inline-block">mind?<Brush className="hidden w-[208px] md:block" size="md" /></span>
           </h2>
           <p className="max-w-[570px] font-general text-base leading-[27px] md:text-lg">You don&apos;t need to have the perfect brief or know all the right technical terms. You just need to tell us what you&apos;re trying to do.</p>
-          <Link className="inline-flex h-[60px] items-center justify-center rounded-xl bg-coral px-7 font-lufga text-base font-semibold leading-7 text-white" href="/contact">Let&apos;s start there</Link>
+          <Button variant="secondary" className="shadow-none" href="/contact">Let&apos;s start there</Button>
         </div>
       </div>
     </section>

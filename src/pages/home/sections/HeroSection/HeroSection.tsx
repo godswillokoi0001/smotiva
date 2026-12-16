@@ -1,8 +1,8 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Link } from "../../../../lib/router";
+import { Button } from "../../../../components/ui/button";
 import { contactHref } from "../../../../lib/navigation";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -15,12 +15,13 @@ export const HeroSection = (): JSX.Element => {
   const cardRef = useRef<HTMLDivElement | null>(null);
   const photoRef = useRef<HTMLImageElement | null>(null);
   const ringRef = useRef<HTMLImageElement | null>(null);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     const photo = photoRef.current;
     const ring = ringRef.current;
     const card = cardRef.current;
-    if (!photo || !ring || !card) return;
+    if (!photo || !ring || !card || reduceMotion) return;
 
     const context = gsap.context(() => {
       gsap.fromTo(photo, { scale: 1.12 }, { scale: 1, duration: 2.4, ease: "power3.out" });
@@ -46,7 +47,7 @@ export const HeroSection = (): JSX.Element => {
     }, card);
 
     return () => context.revert();
-  }, []);
+  }, [reduceMotion]);
 
   return (
     <section className="w-full bg-cream lg:pb-0">
@@ -87,8 +88,8 @@ export const HeroSection = (): JSX.Element => {
           <div className="relative z-10 flex w-full flex-col items-start px-10 pb-12 pt-[341px] text-left md:pb-[120px] lg:px-[124px] lg:pb-[15px] lg:pt-[448px]">
             <motion.h1
               className="max-w-[895px] font-lufga text-[32px] font-medium leading-[43px] tracking-[-0.05em] text-cream md:text-[64px] md:leading-[76px] lg:text-[96px] lg:leading-[108px]"
-              initial="hidden"
-              animate="show"
+              initial={reduceMotion ? false : "hidden"}
+              animate={reduceMotion ? undefined : "show"}
               variants={{ show: { transition: { staggerChildren: 0.055 } } }}
             >
               {headline.map((word) => (
@@ -118,9 +119,9 @@ export const HeroSection = (): JSX.Element => {
 
             <motion.p
               className="mt-6 max-w-[647px] font-general text-base font-medium leading-7 text-cream md:text-[18px] md:leading-[30px] lg:mt-[43px]"
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.65, duration: 0.8, ease: EASE }}
+              initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+              animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+              transition={reduceMotion ? { duration: 0 } : { delay: 0.65, duration: 0.8, ease: EASE }}
             >
               You&apos;ve built something valuable. Smotiva aligns your branding,
               website, and content to communicate your value clearly, strengthen
@@ -130,22 +131,27 @@ export const HeroSection = (): JSX.Element => {
 
             <motion.div
               className="mt-10 flex w-full flex-col items-stretch gap-4 md:flex-row md:items-start md:gap-12 lg:mt-[43px]"
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8, duration: 0.8, ease: EASE }}
+              initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+              animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+              transition={reduceMotion ? { duration: 0 } : { delay: 0.8, duration: 0.8, ease: EASE }}
             >
-              <Link
-                className="inline-flex h-[60px] w-full items-center justify-center rounded-xl bg-coral px-7 font-lufga text-base font-semibold leading-7 text-white shadow-effect-shadow-small transition-transform duration-300 hover:-translate-y-0.5 hover:bg-coral/90 md:w-[285px]"
+              <Button
+                variant="secondary"
+                fullWidth
+                className="hover:-translate-y-0.5 md:w-[285px]"
                 href={contactHref}
               >
                 Let&apos;s Talk About Your Business
-              </Link>
-              <Link
-                className="inline-flex h-[63px] w-full items-center justify-center rounded-xl border-[1.5px] border-cream px-7 font-lufga text-base font-semibold leading-7 text-cream transition-colors duration-300 hover:bg-cream hover:text-ink md:w-[192px]"
+              </Button>
+              <Button
+                variant="outline"
+                size="lg"
+                fullWidth
+                className="border-cream text-cream shadow-none hover:bg-cream hover:text-ink md:w-[192px]"
                 href="/case-studies"
               >
                 Explore Our Work
-              </Link>
+              </Button>
             </motion.div>
           </div>
         </div>

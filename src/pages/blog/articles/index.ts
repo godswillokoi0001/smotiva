@@ -21,6 +21,8 @@ const blockText = (block: Article["blocks"][number]): string => {
       return block.items
         .map((item) => [item.lead, item.text].filter(Boolean).join(" "))
         .join(" ");
+    case "faqs":
+      return "";
   }
 };
 
@@ -28,7 +30,7 @@ const blockText = (block: Article["blocks"][number]): string => {
 export const getReadingTime = (article: Article): number => {
   const text = [
     ...article.blocks.map(blockText),
-    ...article.faqs.flatMap((faq) => [faq.question, faq.answer]),
+    ...(article.faqs ?? []).flatMap((faq) => [faq.question, faq.answer]),
   ].join(" ");
   const words = text.trim().split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / wordsPerMinute));

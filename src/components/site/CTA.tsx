@@ -1,6 +1,6 @@
 import { Brush } from "./Brush";
 import { Reveal, TextReveal } from "./anim";
-import { Link } from "../../lib/router";
+import { Button } from "../ui/button";
 import { contactHref } from "../../lib/navigation";
 
 type CTAProps = {
@@ -53,18 +53,21 @@ export const CTA = ({
           </p>
         </Reveal>
         <Reveal delay={0.18} className="mt-10 flex w-full flex-col items-start gap-4 md:flex-row md:items-center md:justify-center md:gap-8 lg:mt-[58px]">
-          <Link
-            className="inline-flex h-[60px] w-fit items-center justify-center whitespace-nowrap rounded-xl bg-coral px-7 font-lufga text-base font-semibold leading-7 text-white transition-transform duration-300 hover:-translate-y-0.5 md:w-[285px]"
+          <Button
+            variant="secondary"
+            className="w-fit hover:-translate-y-0.5 md:w-[285px]"
             href={contactHref}
           >
             Let’s Talk About Your Business
-          </Link>
-          <Link
-            className="inline-flex h-[63px] w-fit items-center justify-center whitespace-nowrap rounded-xl border-[1.5px] border-white px-7 font-lufga text-base font-semibold leading-7 text-white transition-colors duration-300 hover:bg-white hover:text-ink md:w-[200px]"
+          </Button>
+          <Button
+            variant="outline"
+            size="lg"
+            className="w-fit border-white text-white shadow-none hover:bg-white hover:text-ink md:w-[200px]"
             href={contactHref}
           >
             Contact Our Team
-          </Link>
+          </Button>
         </Reveal>
       </div>
     </div>

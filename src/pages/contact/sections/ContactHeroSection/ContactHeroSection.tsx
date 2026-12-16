@@ -1,5 +1,5 @@
 import { Brush } from "../../../../components/site/Brush";
-import { Link } from "../../../../lib/router";
+import { Button } from "../../../../components/ui/button";
 import { contactHref } from "../../../../lib/navigation";
 import { HeroScrim } from "../../../../components/site/HeroScrim";
 import { RingCluster } from "../../../services/components/RingCluster";
@@ -57,12 +57,9 @@ export const ContactHeroSection = (): JSX.Element => {
             </p>
           </div>
 
-          <Link
-            className="inline-flex h-[60px] items-center justify-center rounded-xl bg-coral px-7 font-lufga text-base font-semibold leading-7 text-white shadow-effect-shadow-small transition-colors hover:bg-coral/90"
-            href={contactHref}
-          >
+          <Button variant="secondary" href={contactHref}>
             Start a Conversation
-          </Link>
+          </Button>
         </div>
       </div>
     </section>

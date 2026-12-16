@@ -1,5 +1,5 @@
 import { Brush } from "../../../../components/site/Brush";
-import { Link } from "../../../../lib/router";
+import { Button } from "../../../../components/ui/button";
 import { contactHref } from "../../../../lib/navigation";
 
 export const ContactCtaSection = (): JSX.Element => {
@@ -30,12 +30,9 @@ export const ContactCtaSection = (): JSX.Element => {
             </p>
           </div>
 
-          <Link
-            className="inline-flex h-[60px] items-center justify-center rounded-xl bg-coral px-7 font-lufga text-base font-semibold leading-7 text-white shadow-effect-shadow-small transition-colors hover:bg-coral/90"
-            href={contactHref}
-          >
+          <Button variant="secondary" href={contactHref}>
             Let&apos;s start there
-          </Link>
+          </Button>
         </div>
       </div>
     </section>

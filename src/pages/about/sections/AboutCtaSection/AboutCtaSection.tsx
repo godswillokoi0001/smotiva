@@ -1,6 +1,6 @@
-import { Link } from "../../../../lib/router";
 import { contactHref } from "../../../../lib/navigation";
 import { Brush } from "../../../../components/site/Brush";
+import { Button } from "../../../../components/ui/button";
 
 /**
  * Closing call to action for the About page. Same artwork and copy as the home
@@ -37,21 +37,20 @@ export const AboutCtaSection = (): JSX.Element => {
           </div>
 
           <div className="flex w-full flex-col items-center justify-center gap-4 py-0 md:flex-row md:gap-8">
-            <Link
-              className="inline-flex h-[60px] w-[170px] items-center justify-center rounded-xl bg-coral px-4 font-lufga text-base font-semibold leading-7 text-white shadow-effect-shadow-small transition-colors hover:bg-coral/90 md:w-[285px]"
-              href={contactHref}
-            >
+            <Button variant="secondary" className="w-[170px] px-4 md:w-[285px]" href={contactHref}>
               <span className="md:hidden">Request Quote</span>
               <span className="hidden md:inline">
                 Let&apos;s Talk About Your Business
               </span>
-            </Link>
-            <Link
-              className="inline-flex h-[63px] w-[200px] items-center justify-center rounded-xl border-[1.5px] border-white px-7 font-lufga text-base font-semibold leading-7 text-white shadow-effect-shadow-small transition-colors hover:bg-white/10"
+            </Button>
+            <Button
+              variant="outline"
+              size="lg"
+              className="w-[200px] border-white text-white hover:bg-white/10"
               href={contactHref}
             >
               Contact Our Team
-            </Link>
+            </Button>
           </div>
         </div>
       </div>

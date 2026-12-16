@@ -1,4 +1,5 @@
 import { Link } from "../../lib/router";
+import { Button } from "../ui/button";
 
 type ConsentBannerProps = {
   onAllow: () => void;
@@ -24,20 +25,17 @@ export const ConsentBanner = ({ onAllow, onDecline }: ConsentBannerProps): JSX.E
       .
     </p>
     <div className="flex flex-wrap items-center gap-3">
-      <button
-        type="button"
-        onClick={onAllow}
-        className="inline-flex h-[44px] items-center justify-center rounded-xl bg-brand px-5 font-lufga text-base font-semibold leading-6 text-white shadow-effect-shadow-small transition-colors hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
-      >
+      <Button size="sm" className="h-[44px] text-base leading-6" onClick={onAllow}>
         Allow analytics
-      </button>
-      <button
-        type="button"
+      </Button>
+      <Button
+        variant="outline"
+        size="sm"
+        className="h-[44px] border-[1.5px] border-ink/20 px-5 font-semibold leading-6 shadow-none hover:border-ink/40 hover:bg-transparent"
         onClick={onDecline}
-        className="inline-flex h-[44px] items-center justify-center rounded-xl border-[1.5px] border-ink/20 px-5 font-lufga text-base font-semibold leading-6 text-ink transition-colors hover:border-ink/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
       >
         No thanks
-      </button>
+      </Button>
     </div>
   </aside>
 );

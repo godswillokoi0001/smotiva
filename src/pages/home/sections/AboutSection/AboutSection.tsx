@@ -1,6 +1,6 @@
 import { Brush } from "../../../../components/site/Brush";
 import { Reveal, TextReveal } from "../../../../components/site/anim";
-import { Link } from "../../../../lib/router";
+import { Button } from "../../../../components/ui/button";
 
 export const AboutSection = (): JSX.Element => {
   return (
@@ -39,12 +39,13 @@ export const AboutSection = (): JSX.Element => {
           </Reveal>
 
           <Reveal delay={0.2}>
-            <Link
-              className="mt-8 inline-flex h-[59px] w-fit items-center justify-center rounded-xl border-[1.5px] border-cream px-7 lg:mt-[48px] font-general text-base font-medium leading-6 text-cream transition-colors duration-300 hover:bg-cream hover:text-ink"
+            <Button
+              variant="outline"
+              className="mt-8 h-[59px] w-fit border-cream font-general font-medium leading-6 text-cream shadow-none hover:bg-cream hover:text-ink lg:mt-[48px]"
               href="/about"
             >
               Get to Know Smotiva→
-            </Link>
+            </Button>
           </Reveal>
         </div>
 
