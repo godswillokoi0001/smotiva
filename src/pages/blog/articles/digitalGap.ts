@@ -209,13 +209,7 @@ export const digitalGapArticle: Article = {
       type: "paragraph",
       text: "Use Google Search Console and, where appropriately configured, Google Analytics. Track relevant search impressions, visits, customer inquiries, contact-form submissions, qualified leads, and completed purchases or bookings. Review the evidence regularly.",
     },
-    {
-      type: "image",
-      src: "/images/blog/small-business-digital-transformation-steps.webp",
-      alt: "Five-step small business digital transformation process covering assessment, online identity, customer discovery, communication and performance measurement.",
-      width: 1600,
-      height: 900,
-    },
+    
 
     { type: "heading", text: "The Digital Gap Is Also an Opportunity" },
     {
