@@ -12,9 +12,18 @@ type ArticlePageProps = {
   article: Article;
 };
 
+const formatPublishedDate = (date: string): string =>
+  new Intl.DateTimeFormat("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${date}T00:00:00Z`));
+
 /** Shared shell for a published article. */
 export const ArticlePage = ({ article }: ArticlePageProps): JSX.Element => {
   const readingTime = getReadingTime(article);
+  const publishedLabel = formatPublishedDate(article.publishedDate);
   const highlight = article.titleHighlight;
   const highlightIndex = highlight ? article.title.indexOf(highlight) : -1;
   const hasHighlight = Boolean(highlight) && highlightIndex !== -1;
@@ -72,6 +81,10 @@ export const ArticlePage = ({ article }: ArticlePageProps): JSX.Element => {
 
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-general text-sm leading-6 text-ink/60">
               <span>{article.author}</span>
+              <span aria-hidden="true" className="text-ink/30">
+                •
+              </span>
+              <time dateTime={article.publishedDate}>Published {publishedLabel}</time>
               <span aria-hidden="true" className="text-ink/30">
                 •
               </span>

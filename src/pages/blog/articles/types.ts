@@ -8,6 +8,13 @@ export type ArticleListItem = {
   lead?: string;
 };
 
+export type ArticleLink = {
+  /** Exact phrase from the paragraph text that becomes the link anchor. */
+  text: string;
+  /** Internal route path, e.g. "/services/brand-strategy". */
+  href: string;
+};
+
 /**
  * The article body is structured data rather than markup, so the same
  * presentation is reused by every future article. Use `{ type: "faqs" }` to
@@ -16,7 +23,8 @@ export type ArticleListItem = {
 export type ArticleBlock =
   | { type: "heading"; text: string }
   | { type: "subheading"; text: string }
-  | { type: "paragraph"; text: string; lead?: string }
+  | { type: "paragraph"; text: string; lead?: string; links?: ArticleLink[] }
+  | { type: "image"; src: string; alt: string; width: number; height: number; caption?: string }
   | { type: "list"; items: ArticleListItem[]; ordered?: boolean }
   | { type: "statement"; text: string }
   | { type: "note"; text: string }
@@ -50,6 +58,10 @@ export type Article = {
   /** Optional listing/header summary. Omit when the article has no excerpt. */
   excerpt?: string;
   author: string;
+  /** Verified publication date in ISO format, e.g. "2026-12-18". */
+  publishedDate: string;
+  /** Optional ISO date of the last meaningful update. */
+  updatedDate?: string;
   /** Route-level SEO. Kept separate from the on-page title where they differ. */
   seo: {
     title: string;

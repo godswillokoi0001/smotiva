@@ -10,16 +10,28 @@ type SchemaContext = {
 };
 
 /**
- * BlogPosting structured data. Publication and modification dates are
- * deliberately omitted: no verified date has been supplied for the article,
- * and inventing one would make the markup inaccurate.
+ * BlogPosting structured data. Dates come from the article's verified
+ * publication data; the modification date falls back to the publication date
+ * when no separate update date has been recorded.
  */
 export const buildArticleJsonLd = (article: Article, context: SchemaContext) => ({
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   headline: article.title,
   description: article.seo.description,
-  ...(context.imageUrl ? { image: [context.imageUrl] } : {}),
+  ...(context.imageUrl
+    ? {
+        image: {
+          "@type": "ImageObject",
+          url: context.imageUrl,
+          width: article.featuredImage.width,
+          height: article.featuredImage.height,
+          caption: article.featuredImage.alt,
+        },
+      }
+    : {}),
+  datePublished: article.publishedDate,
+  dateModified: article.updatedDate ?? article.publishedDate,
   author: {
     "@type": "Organization",
     name: article.author,

@@ -31,6 +31,10 @@ type RouteDefinition = {
   imageAlt?: string;
   keywords?: string[];
   type?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
+  author?: string;
+  section?: string;
   jsonLd?: (context: StructuredDataContext) => object[];
   render: () => JSX.Element;
 };
@@ -46,6 +50,10 @@ const articleRoutes: RouteDefinition[] = articles.map((article) => ({
   imageAlt: article.featuredImage.alt,
   keywords: article.seo.keywords,
   type: "article",
+  publishedTime: article.publishedDate,
+  modifiedTime: article.updatedDate ?? article.publishedDate,
+  author: article.author,
+  section: article.category,
   jsonLd: (context) => [
     buildArticleJsonLd(article, context),
     buildArticleBreadcrumbJsonLd(article, context),
@@ -122,6 +130,10 @@ export const Router = (): JSX.Element => {
       imageAlt: match?.imageAlt,
       keywords: match?.keywords,
       type: match?.type,
+      publishedTime: match?.publishedTime,
+      modifiedTime: match?.modifiedTime,
+      author: match?.author,
+      section: match?.section,
       noindex: !match,
       jsonLd: match?.jsonLd,
     });

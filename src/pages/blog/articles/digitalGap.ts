@@ -13,6 +13,7 @@ export const digitalGapArticle: Article = {
   title: "The Digital Gap: Why Businesses Need a Strong Online Presence",
   titleHighlight: "Strong Online Presence",
   author: "Smotiva Editorial Team",
+  publishedDate: "2026-12-18",
   seo: {
     title: "The Digital Gap: Why Businesses Need an Online Presence",
     description:
@@ -43,6 +44,13 @@ export const digitalGapArticle: Article = {
       type: "paragraph",
       text: "Bridging the digital gap does not necessarily require a large budget or complicated technology. It begins with understanding where your business stands and taking practical steps toward building a stronger digital presence.",
     },
+    {
+      type: "image",
+      src: "/images/blog/digital-gap-small-businesses.webp",
+      alt: "Comparison of a traditional small business with limited online visibility and a digitally visible business with a website and online customer access.",
+      width: 1600,
+      height: 900,
+    },
 
     { type: "heading", text: "What Is the Digital Gap in Business?" },
     {
@@ -63,6 +71,12 @@ export const digitalGapArticle: Article = {
     {
       type: "paragraph",
       text: "Some business owners understand the importance of digital marketing but are unsure where to begin. They may wonder whether they need a website, how customers find them on Google, what SEO means, which social platforms to use, or how much to invest. Without clear guidance, they may postpone decisions or invest in unsuitable tools.",
+      links: [
+        {
+          text: "importance of digital marketing",
+          href: "/services/social-media-digital-marketing",
+        },
+      ],
     },
     { type: "subheading", text: "2. Concerns About the Cost of Going Digital" },
     {
@@ -90,6 +104,12 @@ export const digitalGapArticle: Article = {
     {
       type: "paragraph",
       text: "Before contacting an unfamiliar business, potential customers may look for a professional website, clear contact details, accurate business information, previous work, genuine reviews, consistent branding, and helpful product descriptions. A maintained digital presence makes evaluation easier, but trust also depends on accurate information, professional communication, and keeping promises.",
+      links: [
+        {
+          text: "consistent branding",
+          href: "/services/brand-identity-design",
+        },
+      ],
     },
     { type: "subheading", text: "3. Limited Market Reach" },
     {
@@ -107,6 +127,12 @@ export const digitalGapArticle: Article = {
     {
       type: "paragraph",
       text: "A website provides a central location where customers can learn about your business and gives you greater control over content and customer experience than a social media profile alone. Useful pages include:",
+      links: [
+        {
+          text: "customers can learn about your business",
+          href: "/services/website-design-development",
+        },
+      ],
     },
     {
       type: "list",
@@ -123,6 +149,13 @@ export const digitalGapArticle: Article = {
       type: "paragraph",
       text: "The website should work on mobile devices, load efficiently, and use HTTPS. The goal is a digital experience that helps visitors understand the business and take the next step.",
     },
+    {
+      type: "image",
+      src: "/images/blog/building-business-online-presence.webp",
+      alt: "Small business owner using a laptop to manage and improve the business's online presence.",
+      width: 1600,
+      height: 900,
+    },
     { type: "subheading", text: "2. Improve Visibility Through Search Engine Optimization" },
     {
       type: "paragraph",
@@ -132,6 +165,12 @@ export const digitalGapArticle: Article = {
     {
       type: "paragraph",
       text: "Social media can help businesses communicate, showcase products, and develop relationships. Instagram can suit visual products; Facebook can support community engagement; LinkedIn can serve professional and business-to-business audiences; and WhatsApp Business can simplify inquiries and product catalogs. Choose channels based on your audience instead of maintaining many inactive accounts.",
+      links: [
+        {
+          text: "communicate, showcase products, and develop relationships",
+          href: "/services/content-brand-communication",
+        },
+      ],
     },
     { type: "subheading", text: "4. Make Your Business Easier to Find Locally" },
     {
@@ -170,6 +209,13 @@ export const digitalGapArticle: Article = {
       type: "paragraph",
       text: "Use Google Search Console and, where appropriately configured, Google Analytics. Track relevant search impressions, visits, customer inquiries, contact-form submissions, qualified leads, and completed purchases or bookings. Review the evidence regularly.",
     },
+    {
+      type: "image",
+      src: "/images/blog/small-business-digital-transformation-steps.webp",
+      alt: "Five-step small business digital transformation process covering assessment, online identity, customer discovery, communication and performance measurement.",
+      width: 1600,
+      height: 900,
+    },
 
     { type: "heading", text: "The Digital Gap Is Also an Opportunity" },
     {
@@ -189,6 +235,12 @@ export const digitalGapArticle: Article = {
     {
       type: "paragraph",
       text: "At Smotiva Digital, the goal is to help businesses understand their digital needs and identify practical ways to strengthen their online presence. An effective approach starts by asking what the business offers, who its customers are, how those customers discover it, what prevents inquiries, and which improvements are likely to create value.",
+      links: [
+        {
+          text: "what the business offers, who its customers are",
+          href: "/services/brand-strategy",
+        },
+      ],
     },
     {
       type: "paragraph",

@@ -21,6 +21,7 @@ const blockText = (block: Article["blocks"][number]): string => {
       return block.items
         .map((item) => [item.lead, item.text].filter(Boolean).join(" "))
         .join(" ");
+    case "image":
     case "faqs":
       return "";
   }

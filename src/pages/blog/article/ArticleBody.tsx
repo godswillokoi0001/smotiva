@@ -1,7 +1,9 @@
+import { Link } from "../../../lib/router";
 import type {
   Article,
   ArticleBlock,
   ArticleFaq,
+  ArticleLink,
   ArticleListItem,
 } from "../articles/types";
 
@@ -45,15 +47,18 @@ const groupBlocks = (blocks: ArticleBlock[]): Section[] => {
 
 const URL_PATTERN = /(https?:\/\/[^\s]+)/g;
 
-/** Render body copy while keeping URLs clickable without changing the wording. */
-const InlineText = ({ text }: { text: string }): JSX.Element => (
+const linkClassName =
+  "break-words text-brand underline decoration-brand/30 underline-offset-4 transition-colors hover:text-brand/80 hover:decoration-brand";
+
+/** Keep bare URLs in the copy clickable without changing the wording. */
+const UrlText = ({ text }: { text: string }): JSX.Element => (
   <>
     {text.split(URL_PATTERN).map((part, index) => {
       if (!/^https?:\/\//.test(part)) return part;
       return (
         <a
           key={`${part}-${index}`}
-          className="break-words text-brand underline decoration-brand/30 underline-offset-4 transition-colors hover:text-brand/80 hover:decoration-brand"
+          className={linkClassName}
           href={part}
           target="_blank"
           rel="noopener noreferrer"
@@ -65,6 +70,64 @@ const InlineText = ({ text }: { text: string }): JSX.Element => (
     })}
   </>
 );
+
+/**
+ * Render body copy with contextual internal links. Link anchors are exact
+ * phrases from the supplied paragraph, so the editorial wording never changes.
+ */
+const InlineText = ({
+  text,
+  links,
+}: {
+  text: string;
+  links?: ArticleLink[];
+}): JSX.Element => {
+  if (!links?.length) return <UrlText text={text} />;
+
+  const nodes: JSX.Element[] = [];
+  let cursor = 0;
+  let key = 0;
+
+  while (cursor < text.length) {
+    let match: { index: number; link: ArticleLink } | null = null;
+
+    links.forEach((link) => {
+      if (!link.text) return;
+      const index = text.indexOf(link.text, cursor);
+      if (index === -1) return;
+      if (
+        !match ||
+        index < match.index ||
+        (index === match.index && link.text.length > match.link.text.length)
+      ) {
+        match = { index, link };
+      }
+    });
+
+    if (!match) {
+      nodes.push(<UrlText key={`text-${key++}`} text={text.slice(cursor)} />);
+      break;
+    }
+
+    const found = match as { index: number; link: ArticleLink };
+    if (found.index > cursor) {
+      nodes.push(<UrlText key={`text-${key++}`} text={text.slice(cursor, found.index)} />);
+    }
+
+    nodes.push(
+      <Link
+        key={`link-${key++}`}
+        className={linkClassName}
+        href={found.link.href}
+      >
+        {found.link.text}
+      </Link>,
+    );
+    cursor = found.index + found.link.text.length;
+  }
+
+  return <>{nodes}</>;
+};
 
 const ListItems = ({
   items,
@@ -107,8 +170,29 @@ const Block = ({ block }: { block: ArticleBlock }): JSX.Element | null => {
           {block.lead ? (
             <strong className="font-general font-semibold text-ink">{block.lead} </strong>
           ) : null}
-          <InlineText text={block.text} />
+          <InlineText text={block.text} links={block.links} />
         </p>
+      );
+    case "image":
+      return (
+        <figure className="my-1 md:my-2">
+          <div className="overflow-hidden rounded-[20px] bg-sky md:rounded-[24px]">
+            <img
+              className="aspect-[16/9] h-auto w-full object-cover"
+              src={block.src}
+              alt={block.alt}
+              width={block.width}
+              height={block.height}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          {block.caption ? (
+            <figcaption className="mt-3 text-center text-[14px] leading-[22px] text-ink/60">
+              {block.caption}
+            </figcaption>
+          ) : null}
+        </figure>
       );
     case "list":
       return <ListItems items={block.items} ordered={block.ordered} />;

@@ -2,10 +2,13 @@
  * Route-level document metadata.
  *
  * The site is a client-rendered single-page app, so head tags are updated on
- * navigation rather than rendered per route on the server. Absolute URLs are
- * derived from the current origin so canonical and social tags stay correct
- * without hard-coding a deployment domain.
+ * navigation rather than rendered per route on the server. Absolute URLs use
+ * the production site origin so canonical, social and structured-data URLs
+ * stay stable on preview deployments.
  */
+
+/** Production origin used for canonical and social URLs. */
+export const SITE_ORIGIN = "https://www.smotiva.com";
 
 export type StructuredDataContext = {
   url: string;
@@ -21,6 +24,10 @@ export type RouteMeta = {
   imageAlt?: string;
   keywords?: string[];
   type?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
+  author?: string;
+  section?: string;
   noindex?: boolean;
   jsonLd?: (context: StructuredDataContext) => object[];
 };
@@ -42,16 +49,20 @@ const MANAGED_META: MetaKey[] = [
   { attribute: "property", value: "og:image" },
   { attribute: "property", value: "og:image:alt" },
   { attribute: "property", value: "og:site_name" },
+  { attribute: "property", value: "article:published_time" },
+  { attribute: "property", value: "article:modified_time" },
+  { attribute: "property", value: "article:author" },
+  { attribute: "property", value: "article:section" },
   { attribute: "name", value: "twitter:card" },
   { attribute: "name", value: "twitter:title" },
   { attribute: "name", value: "twitter:description" },
   { attribute: "name", value: "twitter:image" },
+  { attribute: "name", value: "twitter:image:alt" },
 ];
 
 const JSON_LD_ID = "route-structured-data";
 
-const absoluteUrl = (path: string): string =>
-  new URL(path, window.location.origin).href;
+const absoluteUrl = (path: string): string => new URL(path, SITE_ORIGIN).href;
 
 const setMeta = (key: MetaKey, content: string) => {
   let element = document.head.querySelector<HTMLMetaElement>(
@@ -98,12 +109,16 @@ export const applyRouteMeta = ({
   imageAlt,
   keywords,
   type = "website",
+  publishedTime,
+  modifiedTime,
+  author,
+  section,
   noindex,
   jsonLd,
 }: RouteMeta): void => {
   if (typeof document === "undefined" || typeof window === "undefined") return;
 
-  const origin = window.location.origin;
+  const origin = SITE_ORIGIN;
   const url = absoluteUrl(canonicalPath);
   const imageUrl = image ? absoluteUrl(image) : undefined;
   const context: StructuredDataContext = { url, origin, imageUrl };
@@ -143,7 +158,19 @@ export const applyRouteMeta = ({
     setMeta({ attribute: "name", value: "twitter:image" }, imageUrl);
     if (imageAlt) {
       setMeta({ attribute: "property", value: "og:image:alt" }, imageAlt);
+      setMeta({ attribute: "name", value: "twitter:image:alt" }, imageAlt);
     }
+  }
+
+  if (type === "article") {
+    if (publishedTime) {
+      setMeta({ attribute: "property", value: "article:published_time" }, publishedTime);
+    }
+    if (modifiedTime) {
+      setMeta({ attribute: "property", value: "article:modified_time" }, modifiedTime);
+    }
+    if (author) setMeta({ attribute: "property", value: "article:author" }, author);
+    if (section) setMeta({ attribute: "property", value: "article:section" }, section);
   }
 
   setStructuredData(jsonLd ? jsonLd(context) : []);
