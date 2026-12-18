@@ -2,7 +2,7 @@ import type { Article } from "./types";
 
 /**
  * The published Smotiva article on the digital gap.
- *
+ * 
  * Editorial copy is immutable: keep the title, SEO metadata, paragraphs,
  * headings, lists, FAQs, closing CTA and their order exactly as supplied.
  */
@@ -10,21 +10,20 @@ export const digitalGapArticle: Article = {
   slug: "digital-gap-businesses-online-presence",
   path: "/blog/digital-gap-businesses-online-presence",
   category: "Business & Digital Transformation",
-  title: "The Digital Gap: Why Businesses Need a Strong Online Presence",
+  title: "The Digital Gap: Why Every Business Needs a Strong Online Presence",
   titleHighlight: "Strong Online Presence",
   author: "Smotiva Editorial Team",
   publishedDate: "2026-12-18",
   seo: {
-    title: "The Digital Gap: Why Businesses Need an Online Presence",
-    description:
-      "Discover how the digital gap affects business growth, customer trust, and visibility. Learn practical ways to build a strong online presence.",
-    keywords: ["digital gap"],
+    title: "Why Every Business Needs a Strong Online Presence | Smotiva",
+    description: "Discover why a strong online presence matters for business growth. Learn practical ways to bridge the digital gap, attract customers, and build trust.",
+    keywords: ["online presence for businesses", "digital gap in business", "online visibility for small businesses", "digital marketing for Nigerian businesses", "business website development", "local SEO"],
   },
   featuredImage: {
-    src: "/images/who/stage-personal.jpg",
-    alt: "A business owner reviewing her website and notes at a desk",
-    width: 1044,
-    height: 780,
+    src: "/images/blog/digital-gap-businesses.webp",
+    alt: "Comparison of a traditional small business with limited online visibility and a digitally visible business with a website and online customer access.",
+    width: 1600,
+    height: 900,
   },
   blocks: [
     { type: "heading", text: "Introduction: The Business World Has Changed" },
@@ -43,13 +42,6 @@ export const digitalGapArticle: Article = {
     {
       type: "paragraph",
       text: "Bridging the digital gap does not necessarily require a large budget or complicated technology. It begins with understanding where your business stands and taking practical steps toward building a stronger digital presence.",
-    },
-    {
-      type: "image",
-      src: "/images/blog/digital-gap-small-businesses.webp",
-      alt: "Comparison of a traditional small business with limited online visibility and a digitally visible business with a website and online customer access.",
-      width: 1600,
-      height: 900,
     },
 
     { type: "heading", text: "What Is the Digital Gap in Business?" },
@@ -71,23 +63,20 @@ export const digitalGapArticle: Article = {
     {
       type: "paragraph",
       text: "Some business owners understand the importance of digital marketing but are unsure where to begin. They may wonder whether they need a website, how customers find them on Google, what SEO means, which social platforms to use, or how much to invest. Without clear guidance, they may postpone decisions or invest in unsuitable tools.",
-      links: [
-        {
-          text: "importance of digital marketing",
-          href: "/services/social-media-digital-marketing",
-        },
-      ],
     },
+
     { type: "subheading", text: "2. Concerns About the Cost of Going Digital" },
     {
       type: "paragraph",
       text: "For businesses managing tight budgets, creating a website or investing in digital marketing may appear expensive. Yet a small business can start with a professional website containing a few essential pages, accurate information, and clear contact options. Additional features can be introduced as the business grows. Invest in solutions that address genuine needs rather than unnecessary features.",
     },
+
     { type: "subheading", text: "3. Overdependence on Traditional Marketing" },
     {
       type: "paragraph",
       text: "Personal referrals, physical signage, and word-of-mouth marketing remain valuable. But a customer who receives a recommendation may still search online before making contact. If the business has little or no digital presence, the customer may struggle to verify its location, services, or credibility. Traditional and digital marketing should complement each other.",
     },
+
     { type: "subheading", text: "4. Lack of a Clear Digital Strategy" },
     {
       type: "paragraph",
@@ -98,8 +87,9 @@ export const digitalGapArticle: Article = {
     { type: "subheading", text: "1. Missed Opportunities to Attract Customers" },
     {
       type: "paragraph",
-      text: "Many purchasing decisions begin with online research. Someone searching for “professional cleaning services in Port Harcourt” may find a company with relevant website content, accurate business information, and an optimized Google Business Profile. A competitor with no discoverable online presence may miss the opportunity. Customers cannot easily choose a business they cannot find.",
+      text: "Many purchasing decisions begin with online research. Someone searching for \"professional cleaning services in Port Harcourt\" may find a company with relevant website content, accurate business information, and an optimized Google Business Profile. A competitor with no discoverable online presence may miss the opportunity. Customers cannot easily choose a business they cannot find.",
     },
+
     { type: "subheading", text: "2. Reduced Customer Trust and Credibility" },
     {
       type: "paragraph",
@@ -122,7 +112,7 @@ export const digitalGapArticle: Article = {
       text: "A competitor with clear product descriptions, service information, customer reviews, and convenient contact options may be easier to evaluate. Digital activity does not guarantee better performance, but a well-managed presence can reduce friction in the customer journey.",
     },
 
-    { type: "heading", text: "How Can Businesses Bridge the Digital Gap?" },
+    { type: "heading", text: "How Can Businesses Build a Strong Online Presence?" },
     { type: "subheading", text: "1. Build a Professional Business Website" },
     {
       type: "paragraph",
@@ -149,13 +139,8 @@ export const digitalGapArticle: Article = {
       type: "paragraph",
       text: "The website should work on mobile devices, load efficiently, and use HTTPS. The goal is a digital experience that helps visitors understand the business and take the next step.",
     },
-    {
-      type: "image",
-      src: "/images/blog/building-business-online-presence.webp",
-      alt: "Small business owner using a laptop to manage and improve the business's online presence.",
-      width: 1600,
-      height: 900,
-    },
+
+    { type: "image", src: "/images/blog/building-business-online-presence.webp", alt: "Small business owner using a laptop to manage and improve the business' s online presence.", width: 1600, height: 900 },
     { type: "subheading", text: "2. Improve Visibility Through Search Engine Optimization" },
     {
       type: "paragraph",
@@ -209,16 +194,17 @@ export const digitalGapArticle: Article = {
       type: "paragraph",
       text: "Use Google Search Console and, where appropriately configured, Google Analytics. Track relevant search impressions, visits, customer inquiries, contact-form submissions, qualified leads, and completed purchases or bookings. Review the evidence regularly.",
     },
-    
+
+    { type: "image", src: "/images/blog/five-steps-closing-digital-gap.webp", alt: "Five practical steps for closing a business' s digital gap, from evaluating online presence to monitoring results.", width: 1600, height: 900 },
 
     { type: "heading", text: "The Digital Gap Is Also an Opportunity" },
     {
       type: "paragraph",
-      text: "The digital gap creates opportunities for businesses willing to adapt. A small business does not necessarily need a large corporation’s marketing budget. It needs to understand customers, select appropriate tools, and follow a practical strategy.",
+      text: "The digital gap creates opportunities for businesses willing to adapt. A small business does not necessarily need a large corporation's marketing budget. It needs to understand customers, select appropriate tools, and follow a practical strategy.",
     },
     {
       type: "paragraph",
-      text: "A bakery could publish products, contact information, and ordering instructions. A professional services firm might prioritize a credible website and informative articles. An online retailer may focus on product presentation, secure payments, and customer support. The right strategy addresses the business’s own needs rather than copying competitors.",
+      text: "A bakery could publish products, contact information, and ordering instructions. A professional services firm might prioritize a credible website and informative articles. An online retailer may focus on product presentation, secure payments, and customer support. The right strategy addresses the business's own needs rather than copying competitors.",
     },
 
     { type: "heading", text: "How Smotiva Digital Can Help Businesses Bridge the Digital Gap" },
@@ -253,43 +239,38 @@ export const digitalGapArticle: Article = {
       text: "A professional website, accurate online information, relevant content, and consistent customer communication provide a practical starting point. The future of your business does not depend on adopting every new technology. It depends on choosing the right digital tools and using them effectively.",
     },
 
-    { type: "heading", text: "Ready to Bridge Your Business’s Digital Gap?" },
+    { type: "heading", text: "Ready to Bridge Your Business' s Digital Gap?" },
     {
       type: "paragraph",
       text: "Your business deserves an online presence that reflects the quality of what you provide. Whether you are establishing your first digital presence or improving an existing one, Smotiva Digital can help you explore practical solutions. Visit https://www.smotiva.com to take the next step.",
     },
+
   ],
   faqHeading: "Frequently Asked Questions About the Digital Gap",
   faqs: [
     {
       question: "What is the digital gap in business?",
-      answer:
-        "It is the difference between businesses that effectively use digital technologies and those that lack the resources, skills, or systems needed to benefit from them. It can affect visibility, communication, efficiency, and competitiveness.",
+      answer: "It is the difference between businesses that effectively use digital technologies and those that lack the resources, skills, or systems needed to benefit from them. It can affect visibility, communication, efficiency, and competitiveness.",
     },
     {
       question: "Why is an online presence important for small businesses?",
-      answer:
-        "It makes it easier for potential customers to discover a business, evaluate its offerings, and make contact. It can support credibility, communication, and access to wider markets.",
+      answer: "It makes it easier for potential customers to discover a business, evaluate its offerings, and make contact. It can support credibility, communication, and access to wider markets.",
     },
     {
       question: "Can a small business succeed without a website?",
-      answer:
-        "Yes. Some succeed through referrals, physical locations, and social media. A professional website, however, offers a central, business-controlled source of information and can support search discovery.",
+      answer: "Yes. Some succeed through referrals, physical locations, and social media. A professional website, however, offers a central, business-controlled source of information and can support search discovery.",
     },
     {
       question: "What is the difference between having a website and having an online presence?",
-      answer:
-        "A website is one digital platform. An online presence includes visibility across websites, search engines, social media, business listings, and other digital channels.",
+      answer: "A website is one digital platform. An online presence includes visibility across websites, search engines, social media, business listings, and other digital channels.",
     },
     {
       question: "How can Nigerian small businesses improve online visibility?",
-      answer:
-        "Start with a mobile-friendly website, accurate business information, relevant social channels, search-friendly content, and convenient customer communication.",
+      answer: "Start with a mobile-friendly website, accurate business information, relevant social channels, search-friendly content, and convenient customer communication.",
     },
     {
       question: "Does every business need digital marketing?",
-      answer:
-        "Not every business needs a large campaign, but most can benefit from evaluating how customers use digital channels and identifying practical opportunities.",
+      answer: "Not every business needs a large campaign, but most can benefit from evaluating how customers use digital channels and identifying practical opportunities.",
     },
   ],
 };
