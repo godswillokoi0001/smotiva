@@ -195,7 +195,7 @@ export const digitalGapArticle: Article = {
       text: "Use Google Search Console and, where appropriately configured, Google Analytics. Track relevant search impressions, visits, customer inquiries, contact-form submissions, qualified leads, and completed purchases or bookings. Review the evidence regularly.",
     },
 
-    { type: "image", src: "/images/blog/five-steps-closing-digital-gap.webp", alt: "Five practical steps for closing a business' s digital gap, from evaluating online presence to monitoring results.", width: 1600, height: 900 },
+    { type: "image", src: "/images/blog/building-business-online-presence.webp", alt: "Five practical steps for closing a business' s digital gap, from evaluating online presence to monitoring results.", width: 1600, height: 900 },
 
     { type: "heading", text: "The Digital Gap Is Also an Opportunity" },
     {
