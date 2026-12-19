@@ -136,12 +136,16 @@ export const applyRouteMeta = ({
   if (keywords?.length) {
     setMeta({ attribute: "name", value: "keywords" }, keywords.join(", "));
   }
-  if (noindex) setMeta({ attribute: "name", value: "robots" }, "noindex, follow");
+  if (noindex) {
+    setMeta({ attribute: "name", value: "robots" }, "noindex, follow");
+  } else {
+    setMeta({ attribute: "name", value: "robots" }, "index, follow");
+  }
 
   setMeta({ attribute: "property", value: "og:title" }, title);
   setMeta({ attribute: "property", value: "og:type" }, type);
   setMeta({ attribute: "property", value: "og:url" }, url);
-  setMeta({ attribute: "property", value: "og:site_name" }, "Smotiva");
+  setMeta({ attribute: "property", value: "og:site_name" }, "Smotiva Digital");
   setMeta(
     { attribute: "name", value: "twitter:card" },
     imageUrl ? "summary_large_image" : "summary",

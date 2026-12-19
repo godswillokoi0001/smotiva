@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { Link } from "../../../lib/router";
 import type {
   Article,
@@ -55,17 +56,22 @@ const UrlText = ({ text }: { text: string }): JSX.Element => (
   <>
     {text.split(URL_PATTERN).map((part, index) => {
       if (!/^https?:\/\//.test(part)) return part;
+      const match = part.match(/^(https?:\/\/[^\s]*?)([.,;:!?)]*)$/);
+      if (!match) return part;
+      const [, href, trailing] = match;
       return (
-        <a
-          key={`${part}-${index}`}
-          className={linkClassName}
-          href={part}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {part}
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
+        <Fragment key={`${part}-${index}`}>
+          <a
+            className={linkClassName}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {href}
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          {trailing}
+        </Fragment>
       );
     })}
   </>

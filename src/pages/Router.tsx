@@ -20,6 +20,7 @@ import { articles } from "./blog/articles";
 import {
   buildArticleBreadcrumbJsonLd,
   buildArticleJsonLd,
+  buildFaqJsonLd,
 } from "./blog/articles/schema";
 import { PlaceholderPage } from "./PlaceholderPage";
 
@@ -54,10 +55,14 @@ const articleRoutes: RouteDefinition[] = articles.map((article) => ({
   modifiedTime: article.updatedDate ?? article.publishedDate,
   author: article.author,
   section: article.category,
-  jsonLd: (context) => [
-    buildArticleJsonLd(article, context),
-    buildArticleBreadcrumbJsonLd(article, context),
-  ],
+  jsonLd: (context) => {
+    const faqJsonLd = buildFaqJsonLd(article, context);
+    return [
+      buildArticleJsonLd(article, context),
+      buildArticleBreadcrumbJsonLd(article, context),
+      ...(faqJsonLd ? [faqJsonLd] : []),
+    ];
+  },
   render: () => <ArticlePage article={article} />,
 }));
 

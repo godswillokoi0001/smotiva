@@ -48,9 +48,32 @@ export const buildArticleJsonLd = (article: Article, context: SchemaContext) => 
   url: context.url,
   articleSection: article.category,
   keywords: article.seo.keywords.join(", "),
-  inLanguage: "en",
+  inLanguage: "en-NG",
   isAccessibleForFree: true,
 });
+
+/**
+ * FAQPage structured data built from the same FAQ entries that are shown on
+ * the page, so the visible answers and structured data cannot drift apart.
+ */
+export const buildFaqJsonLd = (article: Article, context: SchemaContext) => {
+  const faqs = article.faqs ?? [];
+  if (faqs.length === 0) return null;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${context.url}#faq`,
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+};
 
 /** Breadcrumb trail matching the article's place in the site hierarchy. */
 export const buildArticleBreadcrumbJsonLd = (article: Article, context: SchemaContext) => ({
