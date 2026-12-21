@@ -21,15 +21,15 @@ export const MoreThanDesignSection = (): JSX.Element => (
           </h2>
           <div className="flex flex-col gap-6 font-general text-base font-medium leading-[30px] text-ink lg:text-[18px]">
             <p>
-              We help businesses tell their story and connect with the people
-              they serve — not just with a logo or a website, but with a clear
-              direction behind everything.
+              We&apos;re here to help businesses tell their story, communicate
+              their value, and build stronger connections with the people they
+              want to reach.
             </p>
             <p>
-              Whether you are launching, refreshing your brand, improving your
-              website or expanding your presence, Smotiva Digital brings the
-              strategy, creativity and digital expertise to help you grow with
-              clarity and confidence.
+              Whether you&apos;re launching a new venture, refreshing your brand,
+              improving your website, or expanding your digital presence, Smotiva
+              Digital provides the strategy, creativity, and digital expertise to
+              help you grow with clarity and confidence.
             </p>
           </div>
         </div>

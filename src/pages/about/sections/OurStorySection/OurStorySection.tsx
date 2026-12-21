@@ -24,16 +24,22 @@ export const OurStorySection = (): JSX.Element => (
           </h3>
           <div className="flex flex-col gap-6 font-general text-base font-medium leading-[30px] text-ink lg:text-[18px]">
             <p>
-              Many good businesses struggle to communicate what makes them
-              different. Their branding feels disconnected, their website lacks
-              clarity, and their message changes depending on where people find
-              them — so real value goes unnoticed.
+              Many businesses offer valuable products and services, yet struggle
+              to communicate what makes them different. Their branding feels
+              disconnected, their website lacks clarity, and potential customers
+              leave without taking action.
             </p>
             <p>
-              Smotiva was founded on a simple belief: clear communication makes
-              growth easier. We combine strategy, design, technology and
-              communication so businesses can present themselves with confidence
-              and grow for the long term.
+              <strong className="font-bold">
+                Smotiva was founded on a simple belief: when businesses
+                communicate clearly, growth becomes easier.
+              </strong>
+            </p>
+            <p>
+              We bring together strategy, design, technology, and communication
+              to help businesses present themselves with confidence, connect with
+              the right audience, and create digital experiences that support
+              long-term growth.
             </p>
           </div>
         </div>

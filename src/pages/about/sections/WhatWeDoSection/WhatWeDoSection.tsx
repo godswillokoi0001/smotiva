@@ -16,37 +16,37 @@ const services: Service[] = [
     title: "Brand Strategy & Identity",
     icon: Compass,
     description:
-      "Positioning, messaging and visual identity that make your business clear, credible and memorable.",
+      "Build a strong foundation with a clear brand strategy, positioning, messaging, and visual identity that helps people recognize, trust, and remember your business.",
   },
   {
     title: "Website Design & Development",
     icon: MonitorSmartphone,
     description:
-      "Fast, accessible websites designed around your customers — easy to understand, easy to use, easy to choose.",
+      "Create websites that not only look professional but clearly communicate your value, improve user experience, and encourage visitors to take action.",
   },
   {
     title: "Search Engine Optimization (SEO)",
     icon: Search,
     description:
-      "Technical and content SEO that helps the right people find you when they are ready to buy.",
+      "Increase your visibility on search engines and help potential customers discover your business through technical SEO, on-page optimisation, keyword strategy, local SEO, and performance improvements.",
   },
   {
     title: "Content Creation",
     icon: PenTool,
     description:
-      "Words, visuals and video that explain your value and keep your brand present where your audience is.",
+      "Connect with your audience through engaging graphics, videos, photography, and written content that supports your brand message and marketing goals.",
   },
   {
     title: "Brand Communication",
     icon: FileText,
     description:
-      "A consistent voice and message across every touchpoint, so people always know what you stand for.",
+      "Maintain a consistent voice across your website, social media, marketing materials, and customer interactions to strengthen trust and recognition.",
   },
   {
     title: "Digital Marketing",
     icon: Megaphone,
     description:
-      "Campaigns and channels working together to turn attention into enquiries, sales and loyalty.",
+      "Reach the right people through targeted campaigns, social media marketing, paid advertising, and digital strategies designed to generate awareness, leads, and business growth.",
   },
 ];
 
@@ -62,9 +62,9 @@ export const WhatWeDoSection = (): JSX.Element => (
           </span>
         </h2>
         <p className="mx-auto mt-6 max-w-[760px] text-center font-general text-base font-medium leading-[30px] text-ink lg:text-[18px]">
-          We help businesses build a consistent, strategic and results-driven
-          presence by bringing branding, design, technology and marketing into
-          one clear direction.
+          We help businesses create a consistent, strategic, and results-driven
+          digital presence through a combination of branding, design,
+          technology, and marketing.
         </p>
       </div>
     </div>
@@ -89,8 +89,10 @@ export const WhatWeDoSection = (): JSX.Element => (
           ))}
         </ul>
         <p className="mx-auto mt-[52px] max-w-[820px] text-center font-general text-base font-medium leading-[30px] text-cream lg:text-[18px]">
-          Our services work together to create a cohesive presence — clear
-          communication, the right audience, and growth you can be confident in.
+          Every service works together to create a stronger, more cohesive brand
+          presence. By aligning strategy, design, content, SEO, and digital
+          marketing, we help businesses communicate clearly, attract the right
+          audience, and grow with confidence.
         </p>
       </div>
     </div>

@@ -5,27 +5,27 @@ const principles = [
   {
     title: "Strategy First",
     description:
-      "We understand the business and the challenge before recommending a solution.",
+      "We take the time to understand the challenge before creating solutions.",
   },
   {
     title: "Purposeful Design",
     description:
-      "Design should serve a business objective — every choice has a reason.",
+      "Every design decision should contribute to a meaningful business objective.",
   },
   {
     title: "Consistency Matters",
     description:
-      "Consistent brand experiences build recognition and trust at every touchpoint.",
+      "Strong brands create cohesive experiences wherever customers engage with them.",
   },
   {
     title: "Creative Problem Solving",
     description:
-      "We use creativity to solve real problems and help businesses stand out for the right reasons.",
+      "We use creativity to communicate ideas, solve challenges, and help businesses stand out for the right reasons.",
   },
   {
     title: "Long-Term Thinking",
     description:
-      "We build for value that lasts well beyond launch day.",
+      "We build solutions that continue creating value long after launch.",
   },
 ];
 

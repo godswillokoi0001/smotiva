@@ -54,7 +54,7 @@ export const Navbar = (): JSX.Element => {
           </nav>
 
           <Button
-            className="hidden shrink-0 md:inline-flex"
+            className="hidden shrink-0 xl:inline-flex"
             href={contactHref}
             onClick={() => captureCtaClick("contact_us", "navbar")}
           >

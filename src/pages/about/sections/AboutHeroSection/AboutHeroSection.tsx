@@ -47,10 +47,11 @@ export const AboutHeroSection = (): JSX.Element => {
 
           <div className="flex max-w-[700px] flex-col gap-[30px] font-general text-base font-medium leading-7 text-cream md:text-[17px] md:leading-[28px] xl:text-lg xl:leading-[30px]">
             <p>
-              Smotiva is a branding and digital agency. We combine strategy,
-              branding, website development, SEO, content and digital solutions
-              to strengthen your presence and help the right customers connect
-              with your business.
+              Smotiva is a branding and digital agency that helps businesses
+              communicate their value with clarity. Through strategic branding,
+              websites development, SEO, content, and digital solutions, we help
+              businesses strengthen their online presence and create meaningful
+              connections with the people they serve.
             </p>
           </div>
         </div>

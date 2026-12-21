@@ -1,11 +1,11 @@
 import { Brush } from "../../../../components/site/Brush";
 
 const reasons = [
-  "We understand your business before recommending anything.",
-  "Branding, websites, content, SEO and marketing aligned into one strategy.",
-  "A clear focus on communicating your value, not just looking good.",
-  "Practical solutions built for measurable growth.",
-  "Good design should serve a purpose — every decision earns its place.",
+  "We take the time to understand your business before recommending solutions.",
+  "We align branding, websites, content, SEO, and marketing into one cohesive strategy.",
+  "We focus on clarity, helping customers understand what makes your business valuable.",
+  "We create practical solutions that support measurable growth.",
+  "We believe good design should serve a purpose, not just look good.",
 ];
 
 export const WhyChooseSection = (): JSX.Element => (
