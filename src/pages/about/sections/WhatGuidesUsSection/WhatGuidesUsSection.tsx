@@ -78,11 +78,11 @@ export const WhatGuidesUsSection = (): JSX.Element => (
       </div>
 
       <div className="lg:h-[620px] lg:w-[527px] lg:shrink-0 lg:rounded-[40px] lg:p-[10px]">
-        <p className="font-lufga text-[18px] font-semibold leading-[25px] text-cream lg:h-[600px] lg:w-[439px] lg:text-xl lg:leading-[30px]">
+        <p className="font-lufga text-[18px] font-normal leading-[25px] text-cream lg:h-[600px] lg:w-[439px] lg:text-xl lg:leading-[30px]">
           {principles.map(([title, description], index) => (
             <span key={title} className="block">
-              <span className="block">{title}</span>
-              <span className="block">{description}</span>
+              <span className="block font-semibold">{title}</span>
+              <span className="block font-normal">{description}</span>
               {index < principles.length - 1 && (
                 <span className="block" aria-hidden="true">
                   &nbsp;

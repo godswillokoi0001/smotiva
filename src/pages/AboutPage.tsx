@@ -25,7 +25,11 @@ export const AboutPage = (): JSX.Element => {
     const main = mainRef.current;
     if (!main) return;
     const apply = () => {
-      const width = document.documentElement.clientWidth;
+      // innerWidth, not clientWidth: clientWidth excludes the scrollbar,
+      // which made a 1440 viewport zoom to 1425/1440 (total height 7353
+      // instead of the exact 7430) and a 1309 viewport scale by 1294/1440
+      // instead of 1309/1440.
+      const width = window.innerWidth;
       main.style.zoom =
         width >= 1024 && width < 1440 ? String(width / 1440) : "";
     };

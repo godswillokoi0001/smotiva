@@ -35,8 +35,10 @@ export const OurStorySection = (): JSX.Element => (
             leave without taking action.
           </p>
           <p>
-            Smotiva was founded on a simple belief: when businesses
-            communicate clearly, growth becomes easier.
+            <strong className="font-bold">
+              Smotiva was founded on a simple belief:
+            </strong>{" "}
+            when businesses communicate clearly, growth becomes easier.
           </p>
           <p>
             We bring together strategy, design, technology, and communication

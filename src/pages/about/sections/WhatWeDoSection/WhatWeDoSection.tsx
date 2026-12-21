@@ -21,6 +21,7 @@ const services = [
     title: "Brand Strategy & Identity",
     icon: "/images/icons/brand-building 1.svg",
     iconSize: 42,
+    bodyWidth: 286,
     flipY: false,
     mobileHeight: "min-[390px]:max-[767px]:h-[264px]",
     description:
@@ -30,6 +31,7 @@ const services = [
     title: "Website Design & Development",
     icon: "/images/icons/coding 1.svg",
     iconSize: 34,
+    bodyWidth: 286,
     flipY: false,
     mobileHeight: "min-[390px]:max-[767px]:h-[266px]",
     description:
@@ -39,6 +41,7 @@ const services = [
     title: "Search Engine Optimization (SEO)",
     icon: null,
     iconSize: 34,
+    bodyWidth: 286,
     flipY: false,
     mobileHeight: "min-[390px]:max-[767px]:h-[314px]",
     description:
@@ -48,6 +51,7 @@ const services = [
     title: "Content Creation",
     icon: "/images/icons/creative (1) 1.svg",
     iconSize: 36,
+    bodyWidth: 257,
     flipY: true,
     mobileHeight: "min-[390px]:max-[767px]:h-[240px]",
     description:
@@ -57,6 +61,7 @@ const services = [
     title: "Brand Communication",
     icon: "/images/icons/content-creator 1.svg",
     iconSize: 34,
+    bodyWidth: 286,
     flipY: false,
     mobileHeight: "min-[390px]:max-[767px]:h-[240px]",
     description:
@@ -66,6 +71,7 @@ const services = [
     title: "Digital Marketing",
     icon: "/images/icons/promotion 1.svg",
     iconSize: 34,
+    bodyWidth: 272,
     flipY: false,
     mobileHeight: "min-[390px]:max-[767px]:h-[264px]",
     description:
@@ -120,7 +126,10 @@ export const WhatWeDoSection = (): JSX.Element => (
                 <h3 className="font-lufga text-xl font-semibold leading-[26px] text-ink lg:leading-6">
                   {service.title}
                 </h3>
-                <p className="font-['DM_Sans',Helvetica] text-base font-normal leading-6 text-ink lg:font-general">
+                <p
+                    className="font-['DM_Sans',Helvetica] text-base font-normal leading-6 text-ink lg:max-w-[var(--bw)] lg:font-general"
+                    style={{ "--bw": `${service.bodyWidth}px` } as React.CSSProperties}
+                  >
                   {service.description}
                 </p>
               </div>

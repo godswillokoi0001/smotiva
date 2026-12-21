@@ -30,7 +30,7 @@ export const AboutCtaSection = (): JSX.Element => (
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "linear-gradient(181.56deg, rgba(6,16,38,0.18) 9.96%, rgba(2,5,13,0.82) 83.52%)",
+            "linear-gradient(180deg, rgba(2,5,13,0.62) 0%, rgba(6,16,38,0.74) 45%, rgba(2,5,13,0.88) 100%)",
         }}
       />
       <div className="relative z-[1] flex w-[306px] max-w-full flex-col items-center gap-8 text-center lg:w-[708px] lg:gap-6 lg:p-[10px]">
