@@ -115,6 +115,7 @@ export const ContactFormSection = (): JSX.Element => {
   const [errors, setErrors] = useState<ContactFormErrors>({});
   const [status, setStatus] = useState<FormStatus>({ state: "idle" });
   const startedAtRef = useRef(Date.now());
+  const idempotencyKeyRef = useRef(crypto.randomUUID());
   const submittingRef = useRef(false);
 
   const clearFieldError = (field: ContactField) => {
@@ -166,6 +167,7 @@ export const ContactFormSection = (): JSX.Element => {
           ...validation.values,
           website: typeof honeypot === "string" ? honeypot : "",
           startedAt: startedAtRef.current,
+          idempotencyKey: idempotencyKeyRef.current,
         }),
       });
 
@@ -205,9 +207,10 @@ export const ContactFormSection = (): JSX.Element => {
 
       form.reset();
       startedAtRef.current = Date.now();
+      idempotencyKeyRef.current = crypto.randomUUID();
       setStatus({
         state: "success",
-        message: "Thank you! Your enquiry has been sent. We'll get back to you within 24 hours.",
+        message: "Thank you for contacting Smotiva. Your message has been received successfully. Our team will review your enquiry and get back to you shortly.",
       });
     } catch {
       setStatus({ state: "error", message: DELIVERY_ERROR });
