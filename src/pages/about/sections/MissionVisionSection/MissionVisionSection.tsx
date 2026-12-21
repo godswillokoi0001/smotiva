@@ -32,7 +32,7 @@ export const MissionVisionSection = (): JSX.Element => {
             {pillars.map((pillar) => (
               <article
                 key={pillar.title}
-                className="flex w-full flex-1 flex-col items-start gap-6 rounded-[11px] border border-[#d8d8d8] bg-sky p-6 md:p-8 lg:h-[290px]"
+                className="flex w-full flex-1 flex-col items-start gap-4 rounded-[11px] border border-[#d8d8d8] bg-sky p-6 md:p-8 lg:h-[290px] lg:p-7"
               >
                 <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-cream">
                   <img

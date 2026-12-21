@@ -1,5 +1,4 @@
 import { Brush } from "../../../../components/site/Brush";
-import { HeroScrim } from "../../../../components/site/HeroScrim";
 import { RingCluster } from "../../../services/components/RingCluster";
 
 export const AboutHeroSection = (): JSX.Element => {
@@ -7,17 +6,12 @@ export const AboutHeroSection = (): JSX.Element => {
     <section className="w-full bg-cream px-5 pb-10 pt-3 lg:px-12 lg:pb-12">
       <div className="relative mx-auto flex min-h-[560px] w-full max-w-[1344px] flex-col overflow-hidden rounded-[24px] bg-ink lg:h-[730px] lg:rounded-[48px]">
         <img
-          className="absolute left-[-10.77%] top-[-21.97%] h-[135.19%] w-[147.69%] max-w-none object-cover lg:left-[-1.19%] lg:top-[-69.06%] lg:h-[270.09%] lg:w-[102.38%]"
+          className="absolute inset-0 h-full w-full object-cover object-[50%_32%]"
           alt="Business professionals examining a website together"
-          src="/images/hero-about.jpg"
-          style={{ filter: "brightness(0.8)" }}
+          src="/images/about/hero-cta-figma.jpg"
         />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#02050d]/35 via-[#02050d]/30 to-[#061026]/70" />
-        <HeroScrim
-          top="-107.48%"
-          height="256.74%"
-          mobile={{ left: "-52.31%", top: "-32.68%", width: "214.87%", height: "144.65%", rotate: "0deg" }}
-        />
+        {/* Figma overlay: linear gradient #02050D -> #061026, photo clearly visible */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1]" style={{ background: "linear-gradient(180deg, rgba(2,5,13,0.36) 0%, rgba(6,16,38,0.62) 100%)" }} />
 
         <RingCluster
           tone="#FF5757"

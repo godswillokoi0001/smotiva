@@ -10,15 +10,15 @@ export const AboutCtaSection = (): JSX.Element => {
   return (
     <section
       id="contact"
-      className="flex w-full justify-center bg-cream px-5 pb-16 pt-6 md:px-8 md:py-[72px] lg:px-[42px] lg:py-0"
+      className="flex w-full justify-center bg-cream px-5 pb-16 pt-6 md:px-8 md:py-[72px] lg:px-[42px] lg:py-[72px]"
     >
-      <div className="relative mx-auto w-full max-w-[1356px] overflow-hidden rounded-[32px] lg:h-[764px] lg:rounded-[48px]">
+      <div className="relative mx-auto w-full max-w-[1356px] overflow-hidden rounded-[32px] lg:h-[620px] lg:rounded-[48px]">
         <img
-          className="absolute inset-0 h-full w-full object-cover"
-          src="/images/cta-bg.jpg"
+          className="absolute inset-0 h-full w-full object-cover object-[50%_30%]"
+          src="/images/about/hero-cta-figma.jpg"
           alt="A team planning a brand and website project"
         />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-[#02050d]/55 to-[#061026]/70" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-[#02050d]/35 to-[#061026]/55" />
 
         <div className="relative z-10 mx-auto flex w-full max-w-[900px] flex-col items-center justify-center h-full gap-8 px-5 py-12 text-center md:px-12 md:py-16 lg:gap-12 lg:p-[72px]">
           <div className="mx-auto flex max-w-[708px] flex-col items-center justify-center gap-6 text-center">

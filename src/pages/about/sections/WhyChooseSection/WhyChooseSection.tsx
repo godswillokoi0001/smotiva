@@ -32,11 +32,11 @@ export const WhyChooseSection = (): JSX.Element => (
           </ul>
         </div>
         <img
-          className="aspect-[522/480] w-full rounded-[24px] object-cover lg:aspect-auto lg:h-[521px] lg:w-[522px] lg:shrink-0 lg:rounded-[32px]"
+          className="aspect-[549/393] w-full -scale-x-100 rounded-[24px] object-cover object-[88%_50%] lg:h-[393px] lg:w-[549px] lg:shrink-0 lg:rounded-[32px]"
           alt="Two professionals reviewing a product together on a laptop"
-          src="/images/about/what-we-believe.jpg"
-          width={522}
-          height={480}
+          src="/images/about/why-figma.jpg"
+          width={549}
+          height={393}
         />
       </div>
     </div>
