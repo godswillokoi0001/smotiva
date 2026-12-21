@@ -15,7 +15,7 @@ const pillars = [
 
 export const MissionVisionSection = (): JSX.Element => {
   return (
-    <section className="relative w-full overflow-hidden bg-ink">
+    <section className="relative w-full overflow-hidden bg-cream">
       {/* Figma darkens this photo with an exposure filter of -0.57 on the image fill itself. */}
       <img
         className="pointer-events-none absolute left-0 top-0 h-full w-full max-w-none object-cover lg:left-[-29.17%] lg:top-[-62.97%] lg:h-[258.21%] lg:w-[166.67%]"
@@ -25,9 +25,9 @@ export const MissionVisionSection = (): JSX.Element => {
         src="/images/about/mission-bg.jpg"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 py-10 md:px-8 md:py-20 lg:px-12 lg:py-24">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 py-14 md:px-8 md:py-24 lg:px-12 lg:py-28">
         {/* Figma places a solid cream panel over the darkened photo. */}
-        <div className="mx-auto flex w-full max-w-[1344px] items-center justify-center rounded-[24px] bg-cream px-4 py-8 md:px-10 md:py-16 lg:h-[502px] lg:rounded-[48px] lg:px-[10px] lg:py-24">
+        <div className="mx-auto flex w-full max-w-[1344px] items-center justify-center rounded-[24px] bg-cream px-4 py-8 md:px-10 md:py-16 shadow-[0_24px_60px_rgba(6,16,38,0.18)] lg:h-[502px] lg:rounded-[48px] lg:px-[10px] lg:py-24">
           <div className="flex w-full max-w-[1324px] flex-col gap-6 lg:flex-row lg:items-stretch lg:gap-8 lg:px-24">
             {pillars.map((pillar) => (
               <article

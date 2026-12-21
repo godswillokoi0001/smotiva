@@ -1,4 +1,3 @@
-import { Plus } from "lucide-react";
 import { Brush } from "../../../../components/site/Brush";
 
 const reasons = [
@@ -10,7 +9,7 @@ const reasons = [
 ];
 
 export const WhyChooseSection = (): JSX.Element => (
-  <section className="w-full bg-sky/50">
+  <section className="w-full bg-[#e9eff7]">
     <div className="mx-auto w-full max-w-[1440px] px-5 py-12 md:px-8 md:py-16 lg:px-[160px] lg:py-[96px]">
       <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-16">
         <div className="flex flex-col gap-8 lg:flex-1">
@@ -24,9 +23,7 @@ export const WhyChooseSection = (): JSX.Element => (
           <ul className="flex flex-col gap-5">
             {reasons.map((reason) => (
               <li key={reason} className="flex items-start gap-4">
-                <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-white">
-                  <Plus aria-hidden="true" className="h-4 w-4" strokeWidth={2.5} />
-                </span>
+                <span aria-hidden="true" className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center font-lufga text-[22px] font-semibold leading-none text-brand">+</span>
                 <p className="font-general text-base font-normal leading-[30px] text-ink lg:text-[18px]">
                   {reason}
                 </p>

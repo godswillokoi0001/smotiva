@@ -53,15 +53,15 @@ const services: Service[] = [
 export const WhatWeDoSection = (): JSX.Element => (
   <section className="w-full">
     <div className="bg-sky/60">
-      <div className="mx-auto w-full max-w-[1440px] px-5 pb-4 pt-12 md:px-8 md:pt-16 lg:px-[160px] lg:pt-[96px]">
-        <h2 className="w-fit font-lufga text-[32px] font-semibold leading-10 text-ink lg:text-[48px] lg:leading-[56px]">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center px-5 pb-10 pt-12 text-center md:px-8 md:pt-16 lg:px-[160px] lg:pb-12 lg:pt-[96px]">
+        <h2 className="mx-auto w-fit text-center font-lufga text-[32px] font-semibold leading-10 text-ink lg:text-[48px] lg:leading-[56px]">
           What We{" "}
           <span className="relative inline-block">
             Do
             <Brush className=" w-[70px] lg:w-[90px]" size="md" />
           </span>
         </h2>
-        <p className="mt-6 max-w-[760px] font-general text-base font-normal leading-[30px] text-ink lg:text-[18px]">
+        <p className="mx-auto mt-6 max-w-[760px] text-center font-general text-base font-normal leading-[30px] text-ink lg:text-[18px]">
           We help businesses build a consistent, strategic and results-driven
           presence by bringing branding, design, technology and marketing into
           one clear direction.
