@@ -1,98 +1,126 @@
-import {
-  Compass,
-  FileText,
-  Megaphone,
-  MonitorSmartphone,
-  PenTool,
-  Search,
-  type LucideIcon,
-} from "lucide-react";
-import { Brush } from "../../../../components/site/Brush";
-
-type Service = { title: string; icon: LucideIcon; description: string };
-
-const services: Service[] = [
+/**
+ * Literal Figma CSS.
+ * Desktop: 1440x1558 bg #EDEDED, column center, padding 96px 48px 0,
+ * gap 96. Intro 556x178 gap 32 center (H2 48/56, body 556 General 400
+ * 18/30 center). Navy panel 1514x1188 radius 48 padding 96px 10px gap 52
+ * (wider than frame, clipped). Rows 1356 padding 10 gap 32; cards 352
+ * padding 32 gap 24 radius 11 bg #DBE7FF — row 1 height 362 border
+ * #061026, row 2 height 338 border #D8D8D8. Icon wrap 56 radius 39
+ * padding 14px 4px bg #DBE7FF; title Lufga 600 20/24; body General 400
+ * 16/24. Closing 704 General 400 18/30 center cream.
+ * Mobile: 390x2318, padding 44px 0 0, gap 30; intro padding 24 gap 12
+ * left (H2 32/40, body DM 16/25); navy full-bleed padding 32px 24px 76px
+ * gap 38; cards column gap 32, padding 20 gap 12, heights
+ * 264/266/314/240/240/264, title 20/26, body DM 16/24; closing DM 16/25
+ * center. Circles groups display:none.
+ */
+const services = [
   {
     title: "Brand Strategy & Identity",
-    icon: Compass,
+    icon: "/images/icons/brand-building 1.svg",
+    iconSize: 42,
+    flipY: false,
+    mobileHeight: "min-[390px]:max-[767px]:h-[264px]",
     description:
       "Build a strong foundation with a clear brand strategy, positioning, messaging, and visual identity that helps people recognize, trust, and remember your business.",
   },
   {
     title: "Website Design & Development",
-    icon: MonitorSmartphone,
+    icon: "/images/icons/coding 1.svg",
+    iconSize: 34,
+    flipY: false,
+    mobileHeight: "min-[390px]:max-[767px]:h-[266px]",
     description:
       "Create websites that not only look professional but clearly communicate your value, improve user experience, and encourage visitors to take action.",
   },
   {
     title: "Search Engine Optimization (SEO)",
-    icon: Search,
+    icon: "/images/icons/print 1.svg",
+    iconSize: 34,
+    flipY: false,
+    mobileHeight: "min-[390px]:max-[767px]:h-[314px]",
     description:
       "Increase your visibility on search engines and help potential customers discover your business through technical SEO, on-page optimisation, keyword strategy, local SEO, and performance improvements.",
   },
   {
     title: "Content Creation",
-    icon: PenTool,
+    icon: "/images/icons/creative (1) 1.svg",
+    iconSize: 36,
+    flipY: true,
+    mobileHeight: "min-[390px]:max-[767px]:h-[240px]",
     description:
       "Connect with your audience through engaging graphics, videos, photography, and written content that supports your brand message and marketing goals.",
   },
   {
     title: "Brand Communication",
-    icon: FileText,
+    icon: "/images/icons/content-creator 1.svg",
+    iconSize: 34,
+    flipY: false,
+    mobileHeight: "min-[390px]:max-[767px]:h-[240px]",
     description:
       "Maintain a consistent voice across your website, social media, marketing materials, and customer interactions to strengthen trust and recognition.",
   },
   {
     title: "Digital Marketing",
-    icon: Megaphone,
+    icon: "/images/icons/promotion 1.svg",
+    iconSize: 34,
+    flipY: false,
+    mobileHeight: "min-[390px]:max-[767px]:h-[264px]",
     description:
       "Reach the right people through targeted campaigns, social media marketing, paid advertising, and digital strategies designed to generate awareness, leads, and business growth.",
   },
 ];
 
 export const WhatWeDoSection = (): JSX.Element => (
-  <section className="w-full bg-[#ededed] lg:min-h-[1558px]">
-    <div className="bg-[#ededed]">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center px-5 pb-10 pt-12 text-center md:px-8 md:pt-16 lg:px-12 lg:pb-[96px] lg:pt-[96px]">
-        <h2 className="mx-auto w-fit text-center font-lufga text-[32px] font-semibold leading-10 tracking-[-0.05em] text-ink lg:text-[48px] lg:leading-[56px]">
-          What We{" "}
-          <span className="relative inline-block">
-            Do
-            <Brush className=" w-[70px] lg:w-[90px]" size="md" />
-          </span>
+  <section className="w-full overflow-hidden bg-[#ededed] min-[390px]:max-[767px]:h-[2318px] min-[1440px]:h-[1558px]">
+    <div className="mx-auto flex w-full max-w-[1440px] flex-col items-stretch gap-[30px] pt-11 md:items-center md:gap-16 md:px-10 md:pt-16 lg:gap-24 lg:px-12 lg:pt-24">
+      <div className="flex flex-col gap-3 px-6 md:w-[556px] md:items-center md:gap-8 md:px-0 md:text-center">
+        <h2 className="font-lufga text-[32px] font-semibold leading-10 text-ink lg:h-14 lg:w-[299px] lg:text-[48px] lg:leading-[56px]">
+          What We Do
         </h2>
-        <p className="mx-auto mt-6 max-w-[760px] text-center font-general text-base font-medium leading-[30px] text-ink lg:text-[18px]">
-          We help businesses create a consistent, strategic, and results-driven
-          digital presence through a combination of branding, design,
-          technology, and marketing.
+        <p className="font-['DM_Sans',Helvetica] text-base font-normal leading-[25px] text-ink lg:h-[90px] lg:w-[556px] lg:font-general lg:text-[18px] lg:leading-[30px]">
+          We help businesses create a consistent, strategic, and
+          results-driven digital presence through a combination of branding,
+          design, technology, and marketing.
         </p>
       </div>
-    </div>
-    <div className="px-5 pb-12 md:px-8 lg:px-12 lg:pb-0">
-      <div className="mx-auto w-full max-w-[1344px] rounded-[48px] bg-ink px-5 py-12 md:px-8 md:py-16 lg:px-[112px] lg:py-[96px]">
-        <ul className="mx-auto grid max-w-[1120px] grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-          {services.map((service) => (
+
+      <div className="flex w-full flex-col items-center gap-[38px] bg-ink px-6 pb-[76px] pt-8 md:rounded-[48px] md:px-10 md:py-16 lg:w-[1514px] lg:shrink-0 lg:gap-[52px] lg:px-[10px] lg:py-24 min-[1440px]:h-[1188px]">
+        <ul className="flex w-full flex-col gap-8 lg:w-[1356px] lg:flex-row lg:flex-wrap lg:justify-center lg:gap-8 lg:p-[10px]">
+          {services.map((service, index) => (
             <li
               key={service.title}
-              className="flex flex-col items-start gap-6 rounded-[11px] border border-[#d8d8d8] bg-sky p-6 lg:h-[338px] lg:p-8"
+              className={`flex flex-col items-start gap-3 rounded-[11px] border bg-sky p-5 lg:w-[352px] lg:shrink-0 lg:gap-6 lg:p-8 ${service.mobileHeight} ${
+                index < 3
+                  ? "border-ink lg:h-[362px]"
+                  : "border-[#d8d8d8] lg:h-[338px]"
+              }`}
             >
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-cream text-ink">
-                <service.icon aria-hidden="true" className="h-7 w-7" strokeWidth={1.5} />
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[39px] bg-sky px-1 py-[14px]">
+                <img
+                  className={service.flipY ? "-scale-y-100" : ""}
+                  style={{ width: service.iconSize, height: service.iconSize }}
+                  alt=""
+                  aria-hidden="true"
+                  src={service.icon}
+                />
               </span>
-              <h3 className="font-lufga text-xl font-semibold leading-7 text-ink">
-                {service.title}
-              </h3>
-              <p className="font-general text-base font-medium leading-[30px] lg:text-[18px] text-ink">
-                {service.description}
-              </p>
+              <div className="flex flex-col gap-2 lg:gap-6">
+                <h3 className="font-lufga text-xl font-semibold leading-[26px] text-ink lg:leading-6">
+                  {service.title}
+                </h3>
+                <p className="font-['DM_Sans',Helvetica] text-base font-normal leading-6 text-ink lg:font-general">
+                  {service.description}
+                </p>
+              </div>
             </li>
           ))}
         </ul>
-        <p className="mx-auto mt-[52px] max-w-[820px] text-center font-general text-base font-medium leading-[30px] text-cream lg:text-[18px]">
-          Every service works together to create a stronger, more cohesive brand
-          presence. By aligning strategy, design, content, SEO, and digital
-          marketing, we help businesses communicate clearly, attract the right
-          audience, and grow with confidence.
+        <p className="text-center font-['DM_Sans',Helvetica] text-base font-normal leading-[25px] text-cream lg:h-[152px] lg:w-[704px] lg:font-general lg:text-[18px] lg:leading-[30px]">
+          Every service works together to create a stronger, more cohesive
+          brand presence. By aligning strategy, design, content, SEO, and
+          digital marketing, we help businesses communicate clearly, attract
+          the right audience, and grow with confidence.
         </p>
       </div>
     </div>

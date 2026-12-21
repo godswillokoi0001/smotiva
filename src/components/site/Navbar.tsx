@@ -21,21 +21,24 @@ export const Navbar = (): JSX.Element => {
 
   return (
     <header className="relative z-50 w-full bg-cream">
-      <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-6 px-5 py-[11px] md:px-8 lg:px-12 xl:h-[78px] xl:px-20 xl:py-6">
+      {/* Literal Figma: mobile 390x58 padding 11px 20px, logo 94x20,
+          hamburger 36; desktop 1440x78 padding 24px 80px, logo 175x37,
+          nav padding 10px 58px gap 50, right side gap 32. */}
+      <div className="mx-auto flex h-[58px] w-full max-w-[1440px] items-center justify-between gap-6 px-5 py-[11px] md:h-auto md:px-8 lg:px-12 xl:h-[78px] xl:px-20 xl:py-6">
         <Link
           className="flex shrink-0 items-center"
           href="/"
           aria-label="Smotiva home"
         >
           <img
-            className="h-5 w-auto md:h-[30px] xl:h-[30px]"
+            className="h-5 w-[94px] object-contain object-left md:h-[30px] md:w-auto xl:h-[37px] xl:w-[175px]"
             alt="Smotiva"
             src="/images/v2/logo-primary.png"
           />
         </Link>
 
         <div className="flex items-center gap-8">
-          <nav aria-label="Main navigation" className="hidden xl:block xl:pr-[58px]">
+          <nav aria-label="Main navigation" className="hidden xl:block xl:px-[58px] xl:py-[10px]">
             <ul className="flex items-center gap-[50px]">
               {primaryNav.map((item) => (
                 <li key={item.path}>
@@ -54,7 +57,7 @@ export const Navbar = (): JSX.Element => {
           </nav>
 
           <Button
-            className="hidden shrink-0 xl:inline-flex"
+            className="hidden h-[60px] w-[141px] shrink-0 rounded-[12px] px-7 text-base font-semibold leading-7 shadow-[0px_2px_8px_rgba(0,0,0,0.08)] xl:inline-flex"
             href={contactHref}
             onClick={() => captureCtaClick("contact_us", "navbar")}
           >
@@ -70,20 +73,22 @@ export const Navbar = (): JSX.Element => {
             className="relative flex h-9 w-9 shrink-0 items-center justify-center text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand xl:hidden"
           >
             <span className="sr-only">Menu</span>
+            {/* Figma nav icon 36x36: top bar 22x2 at left 5 top 10,
+                bottom bar 16x2 at left 5 bottom 10, radius 10. */}
             <span
               aria-hidden="true"
               className={cn(
-                "absolute left-1/2 h-[2px] w-[22px] -translate-x-1/2 rounded-[10px] bg-ink transition-all duration-300",
-                menuOpen ? "top-1/2 w-[20px] -translate-y-1/2 rotate-45" : "top-[12px]",
+                "absolute left-[5px] h-[2px] w-[22px] rounded-[10px] bg-ink transition-all duration-300",
+                menuOpen ? "top-1/2 w-[20px] -translate-y-1/2 rotate-45" : "top-[10px]",
               )}
             />
             <span
               aria-hidden="true"
               className={cn(
-                "absolute left-1/2 h-[2px] -translate-x-1/2 rounded-[10px] bg-ink transition-all duration-300",
+                "absolute left-[5px] h-[2px] rounded-[10px] bg-ink transition-all duration-300",
                 menuOpen
                   ? "top-1/2 w-[20px] -translate-y-1/2 -rotate-45"
-                  : "top-[22px] w-[16px]",
+                  : "bottom-[10px] w-[16px]",
               )}
             />
           </button>

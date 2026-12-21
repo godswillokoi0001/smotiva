@@ -1,53 +1,60 @@
-import { Brush } from "../../../../components/site/Brush";
-import { RingCluster } from "../../../services/components/RingCluster";
-
+/**
+ * Literal Figma CSS.
+ * Desktop (1440): section 1440x790 padding 12px 48px 48px; wrapper 1344x730
+ * radius 48; image 1376x1842 at left -16 top -471; overlay 1390x1735.6 at
+ * left -30 top -733, linear-gradient(181.56deg, #02050D 16.48%,
+ * rgba(6,16,38,0) 90.04%) rotate(-179.37deg); text frame absolute
+ * left 138 top 206, 1040x510, gap 72; underline 301x7 left 176 top 226
+ * border 5px #E6AD00; H1 954px Lufga 700 64/72 -0.05em; body 700px
+ * General Sans 500 18/30.
+ * Mobile (390): section 390x672; wrapper padding 72px 20px; image 576x972
+ * left -42 top -158; overlay linear-gradient(180deg, rgba(2,5,13,.52),
+ * rgba(2,5,13,.94)); text gap 48; H1 Lufga 600 36/48 -0.05em white;
+ * body 316px General Sans 500 16/30. Underline display:none on mobile.
+ * Circles group is display:none in Figma at both sizes.
+ */
 export const AboutHeroSection = (): JSX.Element => {
   return (
-    <section className="w-full bg-cream px-5 pb-10 pt-3 lg:px-12 lg:pb-12">
-      <div className="relative mx-auto flex min-h-[560px] w-full max-w-[1344px] flex-col overflow-hidden rounded-[24px] bg-ink lg:h-[730px] lg:rounded-[48px]">
+    <section className="w-full bg-cream lg:px-12 lg:pb-12 lg:pt-3 min-[1440px]:h-[790px]">
+      <div className="relative mx-auto flex w-full flex-col overflow-hidden bg-ink px-5 py-[72px] min-[390px]:max-[767px]:h-[672px] md:min-h-[600px] md:px-10 lg:h-[730px] lg:max-w-[1344px] lg:rounded-[48px] lg:p-0 min-[1440px]:w-[1344px]">
         <img
-          className="absolute inset-0 h-full w-full object-cover object-[50%_32%]"
+          className="absolute left-[-42px] top-[-158px] h-[972px] w-[576px] max-w-none object-cover md:left-0 md:top-0 md:h-full md:w-full lg:left-[-16px] lg:top-[-471px] lg:h-[1842px] lg:w-[1376px]"
           alt="Business professionals examining a website together"
           src="/images/about/hero-cta-figma.jpg"
         />
-        {/* Figma overlay: linear gradient #02050D -> #061026, photo clearly visible */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1]" style={{ background: "linear-gradient(180deg, rgba(2,5,13,0.36) 0%, rgba(6,16,38,0.62) 100%)" }} />
-
-        <RingCluster
-          tone="#FF5757"
-          className="left-[51.56%] top-[65.4%] hidden lg:block"
-          rotation="rotate(-0.96deg)"
-          width={1136}
-          height={1126}
-          ringWidth={901}
-          ringHeight={901}
-          rings={[
-            { left: 82, top: 0 },
-            { left: 103, top: 66 },
-            { left: 129, top: 145 },
-            { left: 154, top: 225 },
-          ]}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[1] lg:hidden"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(2,5,13,0.52) 0%, rgba(2,5,13,0.94) 100%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute z-[1] hidden lg:left-[-30px] lg:top-[-733px] lg:block lg:h-[1735.6px] lg:w-[1390px] lg:rotate-[-179.37deg]"
+          style={{
+            background:
+              "linear-gradient(181.56deg, #02050D 16.48%, rgba(6,16,38,0) 90.04%)",
+          }}
         />
 
-        <div className="relative z-10 flex w-full flex-col items-start gap-10 px-5 pb-12 pt-16 lg:gap-20 lg:px-[138px] lg:pb-0 lg:pt-[172px]">
-          <h1 className="max-w-[954px] font-lufga text-[32px] font-bold leading-[43px] tracking-[-0.05em] text-cream md:text-[44px] md:leading-[54px] lg:text-[64px] lg:leading-[72px]">
+        <div className="relative z-[2] flex w-full flex-col items-start gap-12 lg:absolute lg:left-[138px] lg:top-[206px] lg:h-[510px] lg:w-[1040px] lg:gap-[72px]">
+          <span
+            aria-hidden="true"
+            className="absolute left-[176px] top-[226px] hidden h-[7px] w-[301px] border-[5px] border-gold lg:block"
+          />
+          <h1 className="w-full max-w-[350px] font-lufga text-[36px] font-semibold leading-[48px] tracking-[-0.05em] text-white md:max-w-[640px] md:text-[48px] md:leading-[56px] lg:h-[216px] lg:w-[954px] lg:max-w-none lg:text-[64px] lg:font-bold lg:leading-[72px] lg:text-cream">
             Helping businesses become easier to understand, easier to find, and
-            easier to{" "}
-            <span className="relative inline-block">
-              choose.
-              <Brush className=" w-[120px] lg:w-[190px] xl:w-[230px]" size="lg" />
-            </span>
+            easier to choose.
           </h1>
-
-          <div className="flex max-w-[700px] flex-col gap-[30px] font-general text-base font-medium leading-7 text-cream md:text-[17px] md:leading-[28px] xl:text-lg xl:leading-[30px]">
-            <p>
-              Smotiva is a branding and digital agency that helps businesses
-              communicate their value with clarity. Through strategic branding,
-              websites development, SEO, content, and digital solutions, we help
-              businesses strengthen their online presence and create meaningful
-              connections with the people they serve.
-            </p>
-          </div>
+          <p className="w-[316px] max-w-full font-general text-base font-medium leading-[30px] text-cream md:w-[560px] lg:h-[222px] lg:w-[700px] lg:text-[18px]">
+            Smotiva is a branding and digital agency that helps businesses
+            communicate their value with clarity. Through strategic branding,
+            websites development, SEO, content, and digital solutions, we help
+            businesses strengthen their online presence and create meaningful
+            connections with the people they serve.
+          </p>
         </div>
       </div>
     </section>
