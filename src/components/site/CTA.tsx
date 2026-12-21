@@ -52,21 +52,13 @@ export const CTA = ({
             {body}
           </p>
         </Reveal>
-        <Reveal delay={0.18} className="mt-10 flex w-full flex-col items-start gap-4 md:flex-row md:items-center md:justify-center md:gap-8 lg:mt-[58px]">
+        <Reveal delay={0.18} className="mt-10 flex w-full flex-col items-center justify-center lg:mt-[58px]">
           <Button
             variant="secondary"
             className="w-fit hover:-translate-y-0.5 md:w-[285px]"
             href={contactHref}
           >
             Let’s Talk About Your Business
-          </Button>
-          <Button
-            variant="outline"
-            size="lg"
-            className="w-fit border-white text-white shadow-none hover:bg-white hover:text-ink md:w-[200px]"
-            href={contactHref}
-          >
-            Contact Our Team
           </Button>
         </Reveal>
       </div>

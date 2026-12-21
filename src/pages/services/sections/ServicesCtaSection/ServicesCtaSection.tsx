@@ -40,17 +40,9 @@ export const ServicesCtaSection = (): JSX.Element => {
             </p>
           </div>
 
-          <div className="flex w-full flex-col items-center justify-center gap-4 md:flex-row md:gap-8">
+          <div className="flex w-full flex-col items-center justify-center">
             <Button variant="secondary" className="w-[285px] px-4" href={contactHref}>
               Let&apos;s Talk About Your Business
-            </Button>
-            <Button
-              variant="outline"
-              size="lg"
-              className="w-[200px] border-white text-white hover:bg-white/10"
-              href={contactHref}
-            >
-              Contact Our Team
             </Button>
           </div>
         </div>

@@ -33,8 +33,8 @@ export const WhyChooseSection = (): JSX.Element => (
         </h2>
         <p className="font-['DM_Sans',Helvetica] text-base font-normal leading-[25px] text-ink lg:h-[330px] lg:w-[466px] lg:font-general lg:text-[18px] lg:leading-[30px]">
           {reasons.map((reason) => (
-            <span key={reason} className="block">
-              + {reason}
+            <span key={reason} className="block pl-[1.1em] -indent-[1.1em]">
+              •&nbsp; {reason}
             </span>
           ))}
         </p>

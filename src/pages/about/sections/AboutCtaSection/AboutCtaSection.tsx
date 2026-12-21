@@ -7,12 +7,11 @@ import { Button } from "../../../../components/ui/button";
  * radius 48, column center, padding 80px 48px, gap 48; image 1476x824
  * at left -60 top -72 (no overlay in Figma); header 708 padding 10
  * gap 24; H2 688 Lufga 600 56/64 center white; body 570 General 400
- * 18/27 center; buttons row padding 16px 0 gap 32 — primary 285x60
- * #FF5757 radius 12 padding 16px 28px, secondary 200x63 border 1.5px
- * white radius 12; labels Lufga 600 16/28.
+ * 18/27 center; single primary button 285x60 #FF5757 radius 12 padding 16px 28px,
+ * centered, row padding 16px 0; label Lufga 600 16/28.
  * Mobile: 390x646, padding 0 20px 32px; card 350x614 radius 24,
  * padding 48px 22px, gap 26, space-between; copy 306 gap 32; H2 32/40
- * center; body 324 DM 16/25 center; buttons column gap 12.
+ * center; body 324 DM 16/25 center; single centered button.
  */
 export const AboutCtaSection = (): JSX.Element => (
   <section
@@ -44,21 +43,13 @@ export const AboutCtaSection = (): JSX.Element => (
           next step.
         </p>
       </div>
-      <div className="relative z-[2] flex flex-col items-center gap-3 lg:flex-row lg:gap-8 lg:py-4">
+      <div className="relative z-[2] flex flex-col items-center justify-center lg:py-4">
         <Button
           variant="secondary"
           className="h-[60px] w-[285px] rounded-[12px] px-7 text-base font-semibold leading-7"
           href={contactHref}
         >
           Let&apos;s Talk About Your Business
-        </Button>
-        <Button
-          variant="outline"
-          size="lg"
-          className="h-[63px] w-[200px] rounded-[12px] border-[1.5px] border-white px-7 text-base font-semibold leading-7 text-white hover:bg-white/10"
-          href={contactHref}
-        >
-          Contact Our Team
         </Button>
       </div>
     </div>

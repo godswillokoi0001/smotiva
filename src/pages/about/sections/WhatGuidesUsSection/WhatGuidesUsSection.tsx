@@ -7,7 +7,7 @@
  * Circles group visible opacity .5 at left -545 top 439; ellipses 892
  * bg #DBE7FF opacity .18/.2 at offsets below.
  * Mobile: 390x676.7, column, padding 48px 24px 56px, gap 26; H2 32/40;
- * underline 106.4 border 3.5px right-aligned; values Lufga 600 18/25;
+ * underline 106.4 border 3.5px right-aligned; values titles Lufga 600, body General Sans 400;
  * corner circles 490.5x517.5 left -240 bottom -337.5, ellipses 401.4.
  */
 const principles = [
@@ -82,7 +82,7 @@ export const WhatGuidesUsSection = (): JSX.Element => (
           {principles.map(([title, description], index) => (
             <span key={title} className="block">
               <span className="block font-semibold">{title}</span>
-              <span className="block font-normal">{description}</span>
+              <span className="block font-general text-[16px] font-normal leading-[25px] lg:text-[18px] lg:leading-[30px]">{description}</span>
               {index < principles.length - 1 && (
                 <span className="block" aria-hidden="true">
                   &nbsp;
