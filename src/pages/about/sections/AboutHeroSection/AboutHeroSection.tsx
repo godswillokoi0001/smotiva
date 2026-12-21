@@ -35,24 +35,20 @@ export const AboutHeroSection = (): JSX.Element => {
 
         <div className="relative z-10 flex w-full flex-col items-start gap-12 px-5 pb-10 pt-[128px] lg:px-[138px] lg:pb-0 lg:pt-[206px]">
           <h1 className="max-w-[778px] font-lufga text-[32px] font-medium leading-[43px] tracking-[-0.05em] text-cream md:text-[44px] md:leading-[54px] lg:text-[52px] lg:leading-[62px] xl:text-[64px] xl:leading-[72px]">
-            Good businesses deserve to be{" "}
+            Helping businesses become easier to understand, easier to find, and
+            easier to{" "}
             <span className="relative inline-block">
-              understood.
-              <Brush className=" w-[180px] lg:w-[230px] xl:w-[301px]" size="lg" />
+              choose.
+              <Brush className=" w-[150px] lg:w-[190px] xl:w-[230px]" size="lg" />
             </span>
           </h1>
 
           <div className="flex max-w-[700px] flex-col gap-[30px] font-general text-base font-medium leading-7 text-cream md:text-[17px] md:leading-[28px] xl:text-lg xl:leading-[30px]">
             <p>
-              Smotiva is a digital agency helping businesses communicate their
-              value, strengthen their online presence and connect with more
-              customers through branding, website design and digital solutions.
-            </p>
-            <p>
-              When people understand what your business offers and can reach you
-              easily, it becomes easier for them to take the next step. That&apos;s
-              why we believe your branding, website and communication should
-              work together.
+              Smotiva is a branding and digital agency. We combine strategy,
+              branding, website development, SEO, content and digital solutions
+              to strengthen your presence and help the right customers connect
+              with your business.
             </p>
           </div>
         </div>

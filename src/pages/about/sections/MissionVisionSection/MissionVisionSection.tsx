@@ -3,13 +3,13 @@ const pillars = [
     title: "Our mission",
     icon: "/images/icons/brand-building 1.svg",
     description:
-      "To help businesses communicate their value, reach more customers and make it easier for those customers to connect with them through thoughtful strategy, creative work and practical digital solutions.",
+      "To help businesses communicate their value clearly, reach the right audience and build meaningful connections through branding, strategy and better online experiences.",
   },
   {
     title: "Our vision",
     icon: "/images/icons/print 1.svg",
     description:
-      "To become a trusted digital partner for businesses looking to strengthen their brands, reach wider audiences and build more accessible, effective digital presences.",
+      "To become a trusted digital partner known for stronger brands, greater visibility, deeper customer connection and sustainable growth.",
   },
 ];
 

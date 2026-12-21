@@ -22,11 +22,11 @@ export const AboutCtaSection = (): JSX.Element => {
 
         <div className="relative z-10 flex w-full flex-col items-center gap-8 px-5 py-12 text-center md:px-12 md:py-16 lg:gap-12 lg:py-20">
           <div className="flex max-w-[708px] flex-col items-center gap-6">
-            <h2 className="relative max-w-[526px] text-center font-lufga text-[32px] font-medium leading-[43px] text-white md:text-[44px] md:leading-[56px] xl:text-[56px] xl:leading-[72px]">
-              Let&apos;s talk about{" "}
+            <h2 className="relative max-w-[640px] text-center font-lufga text-[32px] font-medium leading-[43px] text-white md:text-[44px] md:leading-[56px] xl:text-[56px] xl:leading-[72px]">
+              Ready to strengthen your brand and grow your digital{" "}
               <span className="relative inline-block whitespace-nowrap">
-                your business
-                <Brush className=" w-[210px] xl:w-[289px]" size="lg" />
+                presence?
+                <Brush className=" w-[190px] xl:w-[250px]" size="lg" />
               </span>
             </h2>
             <p className="max-w-[570px] font-general text-base font-normal leading-[27px] text-white md:text-lg">

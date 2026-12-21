@@ -3,29 +3,29 @@ import { SectionBackgroundGraphics } from "../../../../components/site/SectionBa
 
 const principles = [
   {
-    title: "Clarity",
+    title: "Strategy First",
     description:
-      "We take time to understand the problem before deciding how to solve it.",
+      "We understand the business and the challenge before recommending a solution.",
   },
   {
-    title: "Intentionality",
+    title: "Purposeful Design",
     description:
-      "We want every decision to serve a purpose, whether it’s a design choice, a message or a website feature.",
+      "Design should serve a business objective — every choice has a reason.",
   },
   {
-    title: "Structure",
+    title: "Consistency Matters",
     description:
-      "We connect the pieces so the work feels consistent rather than scattered.",
+      "Consistent brand experiences build recognition and trust at every touchpoint.",
   },
   {
-    title: "Creativity",
+    title: "Creative Problem Solving",
     description:
-      "We use creative thinking to communicate ideas, solve problems and help businesses stand out for the right reasons.",
+      "We use creativity to solve real problems and help businesses stand out for the right reasons.",
   },
   {
-    title: "Long-term value",
+    title: "Long-Term Thinking",
     description:
-      "We consider how the work will serve the business beyond the day it is delivered.",
+      "We build for value that lasts well beyond launch day.",
   },
 ];
 
