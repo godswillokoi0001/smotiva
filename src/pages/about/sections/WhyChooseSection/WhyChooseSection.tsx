@@ -18,7 +18,7 @@ export const WhyChooseSection = (): JSX.Element => (
             Why Should Businesses Choose{" "}
             <span className="relative inline-block">
               Smotiva
-              <Brush className=" w-[170px] lg:w-[230px]" size="md" />
+              <Brush className=" w-[130px] lg:w-[230px]" size="md" />
             </span>
           </h2>
           <ul className="flex flex-col gap-5">

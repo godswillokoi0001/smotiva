@@ -4,8 +4,8 @@ import { RingCluster } from "../../../services/components/RingCluster";
 
 export const AboutHeroSection = (): JSX.Element => {
   return (
-    <section className="w-full bg-cream lg:px-12 lg:pb-12 lg:pt-3">
-      <div className="relative mx-auto flex h-[719px] w-full max-w-[1344px] flex-col overflow-hidden bg-ink lg:h-[682px] lg:rounded-[48px]">
+    <section className="w-full bg-cream px-5 pb-10 pt-3 lg:px-12 lg:pb-12">
+      <div className="relative mx-auto flex min-h-[560px] w-full max-w-[1344px] flex-col overflow-hidden rounded-[24px] bg-ink lg:h-[682px] lg:rounded-[48px]">
         <img
           className="absolute left-[-10.77%] top-[-21.97%] h-[135.19%] w-[147.69%] max-w-none object-cover lg:left-[-1.19%] lg:top-[-69.06%] lg:h-[270.09%] lg:w-[102.38%]"
           alt="Business professionals examining a website together"
@@ -33,13 +33,13 @@ export const AboutHeroSection = (): JSX.Element => {
           ]}
         />
 
-        <div className="relative z-10 flex w-full flex-col items-start gap-12 px-5 pb-10 pt-[128px] lg:px-[138px] lg:pb-0 lg:pt-[206px]">
+        <div className="relative z-10 flex w-full flex-col items-start gap-10 px-5 pb-12 pt-16 lg:px-[138px] lg:pb-0 lg:pt-[206px]">
           <h1 className="max-w-[778px] font-lufga text-[32px] font-medium leading-[43px] tracking-[-0.05em] text-cream md:text-[44px] md:leading-[54px] lg:text-[52px] lg:leading-[62px] xl:text-[64px] xl:leading-[72px]">
             Helping businesses become easier to understand, easier to find, and
             easier to{" "}
             <span className="relative inline-block">
               choose.
-              <Brush className=" w-[150px] lg:w-[190px] xl:w-[230px]" size="lg" />
+              <Brush className=" w-[120px] lg:w-[190px] xl:w-[230px]" size="lg" />
             </span>
           </h1>
 

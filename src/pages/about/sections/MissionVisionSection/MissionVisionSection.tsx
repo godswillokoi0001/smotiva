@@ -27,8 +27,8 @@ export const MissionVisionSection = (): JSX.Element => {
 
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 py-10 md:px-8 md:py-20 lg:px-12 lg:py-24">
         {/* Figma places a solid cream panel over the darkened photo. */}
-        <div className="mx-auto flex w-full max-w-[1344px] items-center justify-center rounded-[24px] bg-cream px-5 py-10 md:px-10 md:py-16 lg:h-[502px] lg:rounded-[48px] lg:px-[10px] lg:py-24">
-          <div className="flex w-full max-w-[1324px] flex-col gap-8 sm:flex-row lg:items-stretch lg:gap-8 lg:px-24">
+        <div className="mx-auto flex w-full max-w-[1344px] items-center justify-center rounded-[24px] bg-cream px-4 py-8 md:px-10 md:py-16 lg:h-[502px] lg:rounded-[48px] lg:px-[10px] lg:py-24">
+          <div className="flex w-full max-w-[1324px] flex-col gap-6 lg:flex-row lg:items-stretch lg:gap-8 lg:px-24">
             {pillars.map((pillar) => (
               <article
                 key={pillar.title}

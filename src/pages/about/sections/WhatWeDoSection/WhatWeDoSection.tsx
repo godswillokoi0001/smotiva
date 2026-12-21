@@ -74,7 +74,7 @@ export const WhatWeDoSection = (): JSX.Element => (
           {services.map((service) => (
             <li
               key={service.title}
-              className="flex flex-col items-start gap-5 rounded-[24px] bg-sky p-7 lg:min-h-[280px] lg:p-8"
+              className="flex flex-col items-start gap-5 rounded-[24px] bg-sky p-6 lg:min-h-[280px] lg:p-8"
             >
               <span className="flex h-14 w-14 items-center justify-center rounded-full bg-cream text-ink">
                 <service.icon aria-hidden="true" className="h-7 w-7" strokeWidth={1.5} />

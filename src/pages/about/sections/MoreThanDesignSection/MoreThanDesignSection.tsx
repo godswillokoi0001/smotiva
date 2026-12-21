@@ -16,7 +16,7 @@ export const MoreThanDesignSection = (): JSX.Element => (
             More Than Design. More Than{" "}
             <span className="relative inline-block">
               Websites.
-              <Brush className=" w-[190px] lg:w-[250px]" size="md" />
+              <Brush className=" w-[150px] lg:w-[250px]" size="md" />
             </span>
           </h2>
           <div className="flex flex-col gap-6 font-general text-base font-normal leading-[30px] text-ink lg:text-[18px]">

@@ -26,7 +26,7 @@ export const AboutCtaSection = (): JSX.Element => {
               Ready to strengthen your brand and grow your digital{" "}
               <span className="relative inline-block whitespace-nowrap">
                 presence?
-                <Brush className=" w-[190px] xl:w-[250px]" size="lg" />
+                <Brush className=" w-[150px] md:w-[190px] xl:w-[250px]" size="lg" />
               </span>
             </h2>
             <p className="max-w-[570px] font-general text-base font-normal leading-[27px] text-white md:text-lg">
@@ -37,16 +37,13 @@ export const AboutCtaSection = (): JSX.Element => {
           </div>
 
           <div className="flex w-full flex-col items-center justify-center gap-4 py-0 md:flex-row md:gap-8">
-            <Button variant="secondary" className="w-[170px] px-4 md:w-[285px]" href={contactHref}>
-              <span className="md:hidden">Request Quote</span>
-              <span className="hidden md:inline">
-                Let&apos;s Talk About Your Business
-              </span>
+            <Button variant="secondary" className="w-full max-w-[320px] px-4 md:w-[285px]" href={contactHref}>
+              Let&apos;s Talk About Your Business
             </Button>
             <Button
               variant="outline"
               size="lg"
-              className="w-[200px] border-white text-white hover:bg-white/10"
+              className="w-full max-w-[320px] border-white text-white hover:bg-white/10 md:w-[200px]"
               href={contactHref}
             >
               Contact Our Team
