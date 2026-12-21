@@ -18,7 +18,7 @@ const reasons = [
 ];
 
 export const WhyChooseSection = (): JSX.Element => (
-  <section className="w-full bg-[#f2f2f7] min-[390px]:max-[767px]:h-[806px] min-[1440px]:h-[699px]">
+  <section className="w-full bg-[#f2f2f7] min-[390px]:max-[767px]:h-[806px] lg:h-[699px]">
     <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-6 py-12 md:px-10 md:py-16 lg:flex-row lg:items-center lg:justify-center lg:gap-[86px] lg:px-[160px] lg:py-[89px]">
       <div className="relative order-1 h-[245px] w-full shrink-0 overflow-hidden rounded-[20px] md:h-[360px] lg:order-2 lg:h-[393px] lg:w-[549px] lg:rounded-[32px]">
         <img

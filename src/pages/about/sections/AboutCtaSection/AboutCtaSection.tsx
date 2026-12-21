@@ -17,13 +17,21 @@ import { Button } from "../../../../components/ui/button";
 export const AboutCtaSection = (): JSX.Element => (
   <section
     id="contact"
-    className="flex w-full justify-center bg-cream px-5 pb-8 md:px-10 md:py-16 lg:px-[42px] lg:py-[72px] min-[390px]:max-[767px]:h-[646px] min-[1440px]:h-[764px]"
+    className="flex w-full justify-center bg-cream px-5 pb-8 md:px-10 md:py-16 lg:px-[42px] lg:py-[72px] min-[390px]:max-[767px]:h-[646px] lg:h-[764px]"
   >
     <div className="relative flex w-full max-w-[350px] flex-col items-center justify-between gap-[26px] overflow-hidden rounded-[24px] px-[22px] py-12 min-[390px]:max-[767px]:h-[614px] md:max-w-[900px] md:px-12 md:py-16 lg:h-[620px] lg:w-[1356px] lg:max-w-none lg:justify-center lg:gap-12 lg:rounded-[48px] lg:px-12 lg:py-20">
       <img
         className="absolute inset-0 h-full w-full max-w-none object-cover lg:left-[-60px] lg:top-[-72px] lg:h-[824px] lg:w-[1476px]"
         src="/images/about/hero-cta-figma.jpg"
         alt="A team planning a brand and website project"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(181.56deg, rgba(6,16,38,0.18) 9.96%, rgba(2,5,13,0.82) 83.52%)",
+        }}
       />
       <div className="relative z-[1] flex w-[306px] max-w-full flex-col items-center gap-8 text-center lg:w-[708px] lg:gap-6 lg:p-[10px]">
         <h2 className="font-lufga text-[32px] font-semibold leading-10 text-white md:text-[44px] md:leading-[52px] lg:h-48 lg:w-[688px] lg:text-[56px] lg:leading-[64px]">

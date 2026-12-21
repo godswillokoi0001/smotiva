@@ -10,17 +10,19 @@
  * padding 16 gap 32 radius 18 cream; cards 318x288 padding 20 gap 12,
  * title 20/26, body DM 16/24.
  */
+import { Sun, Target } from "lucide-react";
+
 const pillars = [
   {
     title: "Our mission",
-    icon: "/images/icons/brand-building 1.svg",
+    Icon: Target,
     iconSize: 42,
     description:
       "To help businesses communicate their value clearly, reach the right audience, and create meaningful customer connections through thoughtful branding, digital strategy, and effective online experiences.",
   },
   {
     title: "Our vision",
-    icon: "/images/icons/print 1.svg",
+    Icon: Sun,
     iconSize: 34,
     description:
       "To become a trusted digital partner for businesses seeking stronger brands, greater visibility, connect to more customers, and more effective digital experiences that drive sustainable growth.",
@@ -28,9 +30,9 @@ const pillars = [
 ];
 
 export const MissionVisionSection = (): JSX.Element => (
-  <section className="relative w-full overflow-hidden bg-cream min-[390px]:max-[767px]:h-[770px] min-[1440px]:h-[694px]">
+  <section className="relative w-full overflow-hidden bg-cream min-[390px]:max-[767px]:h-[770px] lg:h-[694px]">
     <img
-      className="pointer-events-none absolute inset-0 h-full w-full max-w-none object-cover lg:left-[-420px] lg:top-[-437px] lg:h-[1792px] lg:w-[2400px]"
+      className="pointer-events-none absolute left-0 top-0 h-full w-full max-w-none object-cover lg:left-[-420px] lg:top-[-437px] lg:h-[1792px] lg:w-[2400px]"
       alt=""
       aria-hidden="true"
       src="/images/about/mission-bg.jpg"
@@ -44,11 +46,11 @@ export const MissionVisionSection = (): JSX.Element => (
               className="flex flex-col items-start gap-3 rounded-[11px] border border-[#d8d8d8] bg-sky p-5 min-[390px]:max-[767px]:h-[288px] lg:h-[290px] lg:w-[550px] lg:shrink-0 lg:gap-6 lg:p-8"
             >
               <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[39px] bg-cream px-1 py-[14px]">
-                <img
-                  style={{ width: pillar.iconSize, height: pillar.iconSize }}
-                  alt=""
+                <pillar.Icon
+                  size={pillar.iconSize}
+                  strokeWidth={1.5}
+                  className="text-ink"
                   aria-hidden="true"
-                  src={pillar.icon}
                 />
               </span>
               <div className="flex flex-col gap-2 lg:gap-6">

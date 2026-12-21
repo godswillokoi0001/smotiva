@@ -15,8 +15,8 @@
  */
 export const AboutHeroSection = (): JSX.Element => {
   return (
-    <section className="w-full bg-cream lg:px-12 lg:pb-12 lg:pt-3 min-[1440px]:h-[790px]">
-      <div className="relative mx-auto flex w-full flex-col overflow-hidden bg-ink px-5 py-[72px] min-[390px]:max-[767px]:h-[672px] md:min-h-[600px] md:px-10 lg:h-[730px] lg:max-w-[1344px] lg:rounded-[48px] lg:p-0 min-[1440px]:w-[1344px]">
+    <section className="w-full bg-cream lg:px-12 lg:pb-12 lg:pt-3 lg:h-[790px]">
+      <div className="relative mx-auto flex w-full flex-col overflow-hidden bg-ink px-5 py-[72px] min-[390px]:max-[767px]:h-[672px] md:min-h-[600px] md:px-10 lg:h-[730px] lg:w-[1344px] lg:rounded-[48px] lg:p-0">
         <img
           className="absolute left-[-42px] top-[-158px] h-[972px] w-[576px] max-w-none object-cover md:left-0 md:top-0 md:h-full md:w-full lg:left-[-16px] lg:top-[-471px] lg:h-[1842px] lg:w-[1376px]"
           alt="Business professionals examining a website together"
@@ -40,9 +40,11 @@ export const AboutHeroSection = (): JSX.Element => {
         />
 
         <div className="relative z-[2] flex w-full flex-col items-start gap-12 lg:absolute lg:left-[138px] lg:top-[206px] lg:h-[510px] lg:w-[1040px] lg:gap-[72px]">
-          <span
+          <img
             aria-hidden="true"
-            className="absolute left-[176px] top-[226px] hidden h-[7px] w-[301px] border-[5px] border-gold lg:block"
+            alt=""
+            src="/images/brushes/brush-289.svg"
+            className="absolute left-[176px] top-[226px] hidden w-[301px] max-w-none lg:block"
           />
           <h1 className="w-full max-w-[350px] font-lufga text-[36px] font-semibold leading-[48px] tracking-[-0.05em] text-white md:max-w-[640px] md:text-[48px] md:leading-[56px] lg:h-[216px] lg:w-[954px] lg:max-w-none lg:text-[64px] lg:font-bold lg:leading-[72px] lg:text-cream">
             Helping businesses become easier to understand, easier to find, and

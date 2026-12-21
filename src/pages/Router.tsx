@@ -153,7 +153,7 @@ export const Router = (): JSX.Element => {
           {pageContent}
         </AnimatedRoute>
       </AnimatePresence>
-      <BackToTop />
+      {path !== "/about" && <BackToTop />}
     </>
   );
 };

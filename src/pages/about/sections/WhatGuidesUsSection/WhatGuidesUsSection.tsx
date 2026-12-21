@@ -33,7 +33,7 @@ const mobileEllipses = [
 ];
 
 export const WhatGuidesUsSection = (): JSX.Element => (
-  <section className="relative w-full overflow-hidden bg-ink min-[390px]:max-[767px]:h-[676.7px] min-[1440px]:h-[804px]">
+  <section className="relative w-full overflow-hidden bg-ink min-[390px]:max-[767px]:h-[676.7px] lg:h-[804px]">
     {/* Desktop circles group: 1090x1150 at left -545 top 439, opacity .5 */}
     <div
       aria-hidden="true"
@@ -60,18 +60,20 @@ export const WhatGuidesUsSection = (): JSX.Element => (
         />
       ))}
     </div>
-    <span
+    <img
       aria-hidden="true"
-      className="absolute left-[527px] top-[156px] z-[2] hidden h-px w-[152px] border-[5px] border-gold lg:block"
+      alt=""
+      src="/images/brushes/brush-152.svg"
+      className="absolute left-[527px] top-[156px] z-[2] hidden w-[152px] max-w-none lg:block"
     />
 
     <div className="relative z-[1] mx-auto flex w-full max-w-[1440px] flex-col gap-[26px] px-6 pb-14 pt-12 md:px-10 md:py-16 lg:flex-row lg:items-start lg:justify-center lg:gap-[86px] lg:px-[160px] lg:py-[92px]">
       <div className="flex flex-col gap-[5px] lg:w-[507px] lg:shrink-0">
-        <h2 className="font-lufga text-[32px] font-semibold leading-10 text-cream lg:h-14 lg:w-[500px] lg:text-[48px] lg:leading-[56px]">
+        <h2 className="font-lufga text-[32px] font-semibold leading-10 text-cream lg:h-14 lg:w-[500px] lg:whitespace-nowrap lg:text-[48px] lg:leading-[56px]">
           What guides our work
         </h2>
         <span aria-hidden="true" className="flex justify-end pr-3 lg:hidden">
-          <span className="h-[0.7px] w-[106.4px] border-[3.5px] border-gold" />
+          <img alt="" src="/images/brushes/brush-152.svg" className="w-[106.4px] max-w-none" />
         </span>
       </div>
 

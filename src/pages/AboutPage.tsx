@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Navbar } from "../components/site/Navbar";
 import { Footer } from "../components/site/Footer";
 import { AboutHeroSection } from "./about/sections/AboutHeroSection/AboutHeroSection";
@@ -9,10 +10,39 @@ import { WhyChooseSection } from "./about/sections/WhyChooseSection/WhyChooseSec
 import { MoreThanDesignSection } from "./about/sections/MoreThanDesignSection/MoreThanDesignSection";
 import { AboutCtaSection } from "./about/sections/AboutCtaSection/AboutCtaSection";
 
+/**
+ * The About page is built to the literal 1440px Figma artboard (desktop)
+ * and 390px artboard (mobile). Between 1024px and 1439px the desktop
+ * geometry is scaled proportionally (CSS zoom = viewport / 1440) so type,
+ * margins and section proportions match Figma at every width instead of
+ * the fixed-px layout overflowing a narrower viewport. At >=1440px and
+ * below 1024px no scaling is applied: 1440 and 390 stay pixel-exact.
+ */
 export const AboutPage = (): JSX.Element => {
+  const mainRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const main = mainRef.current;
+    if (!main) return;
+    const apply = () => {
+      const width = document.documentElement.clientWidth;
+      main.style.zoom =
+        width >= 1024 && width < 1440 ? String(width / 1440) : "";
+    };
+    apply();
+    window.addEventListener("resize", apply);
+    return () => {
+      window.removeEventListener("resize", apply);
+      main.style.zoom = "";
+    };
+  }, []);
+
   return (
-    <main className="relative flex min-h-screen w-full flex-col items-center overflow-x-clip bg-cream">
-      <Navbar />
+    <main
+      ref={mainRef}
+      className="relative flex min-h-screen w-full flex-col items-center overflow-x-clip bg-cream"
+    >
+      <Navbar desktopFromLg />
       <AboutHeroSection />
       <OurStorySection />
       <WhatWeDoSection />
@@ -21,7 +51,7 @@ export const AboutPage = (): JSX.Element => {
       <WhyChooseSection />
       <MoreThanDesignSection />
       <AboutCtaSection />
-      <Footer />
+      <Footer desktopFromLg />
     </main>
   );
 };

@@ -14,6 +14,8 @@
  * 264/266/314/240/240/264, title 20/26, body DM 16/24; closing DM 16/25
  * center. Circles groups display:none.
  */
+import { Search } from "lucide-react";
+
 const services = [
   {
     title: "Brand Strategy & Identity",
@@ -35,7 +37,7 @@ const services = [
   },
   {
     title: "Search Engine Optimization (SEO)",
-    icon: "/images/icons/print 1.svg",
+    icon: null,
     iconSize: 34,
     flipY: false,
     mobileHeight: "min-[390px]:max-[767px]:h-[314px]",
@@ -72,7 +74,7 @@ const services = [
 ];
 
 export const WhatWeDoSection = (): JSX.Element => (
-  <section className="w-full overflow-hidden bg-[#ededed] min-[390px]:max-[767px]:h-[2318px] min-[1440px]:h-[1558px]">
+  <section className="w-full overflow-hidden bg-[#ededed] min-[390px]:max-[767px]:h-[2318px] lg:h-[1558px]">
     <div className="mx-auto flex w-full max-w-[1440px] flex-col items-stretch gap-[30px] pt-11 md:items-center md:gap-16 md:px-10 md:pt-16 lg:gap-24 lg:px-12 lg:pt-24">
       <div className="flex flex-col gap-3 px-6 md:w-[556px] md:items-center md:gap-8 md:px-0 md:text-center">
         <h2 className="font-lufga text-[32px] font-semibold leading-10 text-ink lg:h-14 lg:w-[299px] lg:text-[48px] lg:leading-[56px]">
@@ -85,7 +87,7 @@ export const WhatWeDoSection = (): JSX.Element => (
         </p>
       </div>
 
-      <div className="flex w-full flex-col items-center gap-[38px] bg-ink px-6 pb-[76px] pt-8 md:rounded-[48px] md:px-10 md:py-16 lg:w-[1514px] lg:shrink-0 lg:gap-[52px] lg:px-[10px] lg:py-24 min-[1440px]:h-[1188px]">
+      <div className="flex w-full flex-col items-center gap-[38px] bg-ink px-6 pb-[76px] pt-8 md:rounded-[48px] md:px-10 md:py-16 lg:w-[1514px] lg:shrink-0 lg:gap-[52px] lg:px-[10px] lg:py-24 lg:h-[1188px]">
         <ul className="flex w-full flex-col gap-8 lg:w-[1356px] lg:flex-row lg:flex-wrap lg:justify-center lg:gap-8 lg:p-[10px]">
           {services.map((service, index) => (
             <li
@@ -97,13 +99,22 @@ export const WhatWeDoSection = (): JSX.Element => (
               }`}
             >
               <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[39px] bg-sky px-1 py-[14px]">
-                <img
-                  className={service.flipY ? "-scale-y-100" : ""}
-                  style={{ width: service.iconSize, height: service.iconSize }}
-                  alt=""
-                  aria-hidden="true"
-                  src={service.icon}
-                />
+                {service.icon ? (
+                  <img
+                    className={service.flipY ? "-scale-y-100" : ""}
+                    style={{ width: service.iconSize, height: service.iconSize }}
+                    alt=""
+                    aria-hidden="true"
+                    src={service.icon}
+                  />
+                ) : (
+                  <Search
+                    size={service.iconSize}
+                    strokeWidth={1.5}
+                    className="text-ink"
+                    aria-hidden="true"
+                  />
+                )}
               </span>
               <div className="flex flex-col gap-2 lg:gap-6">
                 <h3 className="font-lufga text-xl font-semibold leading-[26px] text-ink lg:leading-6">
