@@ -25,7 +25,7 @@ export const MissionVisionSection = (): JSX.Element => {
         src="/images/about/mission-bg.jpg"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 py-14 md:px-8 md:py-24 lg:px-12 lg:py-28">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 py-14 md:px-8 md:py-24 lg:min-h-[694px] lg:px-12 lg:py-[96px]">
         {/* Figma places a solid cream panel over the darkened photo. */}
         <div className="mx-auto flex w-full max-w-[1344px] items-center justify-center rounded-[24px] bg-cream px-4 py-8 md:px-10 md:py-16 shadow-[0_24px_60px_rgba(6,16,38,0.18)] lg:h-[502px] lg:rounded-[48px] lg:px-[10px] lg:py-24">
           <div className="flex w-full max-w-[1324px] flex-col gap-6 lg:flex-row lg:items-stretch lg:gap-8 lg:px-24">
@@ -45,7 +45,7 @@ export const MissionVisionSection = (): JSX.Element => {
                 <h3 className="font-lufga text-xl font-semibold leading-6 text-ink">
                   {pillar.title}
                 </h3>
-                <p className="font-general text-base font-normal leading-6 text-ink">
+                <p className="font-general text-base font-medium leading-[30px] lg:text-[18px] text-ink">
                   {pillar.description}
                 </p>
               </article>

@@ -52,7 +52,7 @@ export const HeroScrim = ({ top, height, mobile }: HeroScrimProps): JSX.Element 
         height,
         transform: "rotate(-3.13deg)",
         background:
-          "linear-gradient(180.2deg, rgba(6,16,38,0) 8.9%, #02050d 84.42%)",
+          "linear-gradient(180.2deg, rgba(2,5,13,0) 8.9%, #02050d 55%, #061026 100%)",
       }}
     />
   </>

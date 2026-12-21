@@ -44,9 +44,9 @@ export const WhatGuidesUsSection = (): JSX.Element => {
         ]}
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 py-12 md:px-8 md:py-16 lg:px-[160px] lg:py-[96px]">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 py-12 md:px-8 md:py-16 lg:min-h-[804px] lg:px-[160px] lg:py-[92px]">
         <div className="flex w-full flex-col gap-10 lg:flex-row lg:items-start lg:justify-center lg:gap-[86px]">
-          <h2 className="w-full font-lufga text-[32px] font-semibold leading-10 text-cream lg:max-w-[507px] lg:text-[44px] lg:leading-[52px] xl:text-[48px] xl:leading-[56px]">
+          <h2 className="w-full font-lufga text-[32px] font-semibold leading-10 tracking-[-0.05em] text-cream lg:max-w-[507px] lg:text-[44px] lg:leading-[52px] xl:text-[48px] xl:leading-[56px]">
             What guides our{" "}
             <span className="relative inline-block">
               work
@@ -60,7 +60,7 @@ export const WhatGuidesUsSection = (): JSX.Element => {
                 <h3 className="font-lufga text-xl font-semibold leading-[30px] text-cream">
                   {principle.title}
                 </h3>
-                <p className="font-general text-base font-normal leading-[30px] text-cream lg:text-[18px] lg:leading-[30px]">
+                <p className="font-general text-base font-medium leading-[30px] text-cream lg:text-[18px] lg:leading-[30px]">
                   {principle.description}
                 </p>
               </li>

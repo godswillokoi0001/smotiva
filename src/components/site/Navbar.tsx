@@ -21,14 +21,14 @@ export const Navbar = (): JSX.Element => {
 
   return (
     <header className="relative z-50 w-full bg-cream">
-      <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-6 px-5 py-[11px] md:px-8 lg:px-12 xl:px-20 xl:py-[9px]">
+      <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-6 px-5 py-[11px] md:px-8 lg:px-12 xl:h-[78px] xl:px-20 xl:py-6">
         <Link
           className="flex shrink-0 items-center"
           href="/"
           aria-label="Smotiva home"
         >
           <img
-            className="h-5 w-auto md:h-[30px] xl:h-[37px]"
+            className="h-5 w-auto md:h-[30px] xl:h-[30px]"
             alt="Smotiva"
             src="/images/v2/logo-primary.png"
           />

@@ -5,12 +5,14 @@ import { RingCluster } from "../../../services/components/RingCluster";
 export const AboutHeroSection = (): JSX.Element => {
   return (
     <section className="w-full bg-cream px-5 pb-10 pt-3 lg:px-12 lg:pb-12">
-      <div className="relative mx-auto flex min-h-[560px] w-full max-w-[1344px] flex-col overflow-hidden rounded-[24px] bg-ink lg:h-[682px] lg:rounded-[48px]">
+      <div className="relative mx-auto flex min-h-[560px] w-full max-w-[1344px] flex-col overflow-hidden rounded-[24px] bg-ink lg:h-[730px] lg:rounded-[48px]">
         <img
           className="absolute left-[-10.77%] top-[-21.97%] h-[135.19%] w-[147.69%] max-w-none object-cover lg:left-[-1.19%] lg:top-[-69.06%] lg:h-[270.09%] lg:w-[102.38%]"
           alt="Business professionals examining a website together"
           src="/images/hero-about.jpg"
+          style={{ filter: "brightness(0.8)" }}
         />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#02050d]/35 via-[#02050d]/30 to-[#061026]/70" />
         <HeroScrim
           top="-107.48%"
           height="256.74%"
@@ -33,8 +35,8 @@ export const AboutHeroSection = (): JSX.Element => {
           ]}
         />
 
-        <div className="relative z-10 flex w-full flex-col items-start gap-10 px-5 pb-12 pt-16 lg:px-[138px] lg:pb-0 lg:pt-[206px]">
-          <h1 className="max-w-[778px] font-lufga text-[32px] font-medium leading-[43px] tracking-[-0.05em] text-cream md:text-[44px] md:leading-[54px] lg:text-[52px] lg:leading-[62px] xl:text-[64px] xl:leading-[72px]">
+        <div className="relative z-10 flex w-full flex-col items-start gap-10 px-5 pb-12 pt-16 lg:gap-20 lg:px-[138px] lg:pb-0 lg:pt-[172px]">
+          <h1 className="max-w-[954px] font-lufga text-[32px] font-bold leading-[43px] tracking-[-0.05em] text-cream md:text-[44px] md:leading-[54px] lg:text-[64px] lg:leading-[72px]">
             Helping businesses become easier to understand, easier to find, and
             easier to{" "}
             <span className="relative inline-block">
