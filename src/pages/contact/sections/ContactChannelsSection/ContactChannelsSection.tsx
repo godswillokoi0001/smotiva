@@ -11,14 +11,14 @@ const ringOffsets = [
 const channels = [
   {
     label: "For General Inquiries",
-    value: "info@smotivadigital.com",
-    href: "mailto:info@smotivadigital.com",
+    value: "contact@smotiva.com",
+    href: "mailto:contact@smotiva.com",
     icon: Mail,
   },
   {
     label: "Phone Number",
-    value: "+234 81 5658 4987, +234 81 3703 8180",
-    href: "tel:+2348156584987",
+    value: "+2349014382016, +234 81 3703 8180",
+    href: "tel:+2349014382016",
     icon: Phone,
   },
 ];
